@@ -1,0 +1,24 @@
+{
+  "rewrites": [
+    {
+      "source": "/home/opt-in",
+      "destination": "/home/index.html"
+    },
+    {
+      "source": "/home/thank-you",
+      "destination": "/home/index.html"
+    },
+    {
+      "source": "/mentorship/opt-in",
+      "destination": "/mentorship/index.html"
+    },
+    {
+      "source": "/mentorship/thank-you",
+      "destination": "/mentorship/index.html"
+    },
+    {
+      "source": "/link/:rep",
+      "destination": "/link/index.html"
+    }
+  ]
+}
