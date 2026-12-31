@@ -648,6 +648,7 @@ var CONFIG = {
   guaranteeDays: 30,                            /* same as Bronson's /ai. Backed by /refunds */
   showGuarantee: true,
   leadEndpoint: 'https://kauaoliveira06.app.n8n.cloud/webhook/aaron-remote-quiz-optin',                             /* n8n webhook for opt-ins */
+  crmTrialUrl: 'https://affiliates.express/3ql1nlhoji', /* Aaron's GoHighLevel affiliate link, last step on the confirmation page */
   pixelId: '1279918600891348',                                  /* Meta pixel, loaded only when preview is false */
   deal: { price: 4000, rate: 0.10 }             /* example used in the reality math */
 };
@@ -1410,10 +1411,13 @@ function confirmed() {
   var p = role(), name = S.lead && S.lead.firstName ? ', ' + esc(S.lead.firstName) : '', li = function (t, s, c) { return '<li><span>' + t + '</span><em class="' + (c || 'ok') + '">' + s + '</em></li>'; };
   var st = function (n, l) { return '<div class="s ' + (n < 3 ? 'ok' : 'on') + '"><span class="d">' + (n < 3 ? '&#10003;' : n) + '</span>' + l + '</div>'; };
   screen('<div class="steps3">' + st(1, 'Order') + '<span class="ln"></span>' + st(2, 'Upgrade') + '<span class="ln"></span>' + st(3, 'Set up') + '</div>' +
-    '<div class="callbox mt20"><div style="font-size:24px">&#128222;</div><div><div class="t">Answer the call from Aaron\'s team</div><div class="s">In the next <b>5 to 10 minutes</b> a coach will call and text you from a number you don\'t recognize (it could come up as spam), make sure to pick up. On that call, we get you set up and map out your next steps to land a role.</div></div></div>' +
+    '<div class="callbox mt20"><div style="font-size:24px">&#128222;</div><div><div class="t">Answer the call from Aaron\'s team</div><div class="s">In the next <b>5 to 10 minutes</b> a coach will call and text you from a number you don\'t recognize (it could come up as spam), make sure to pick up. On that call, we set you up with everything you bought and map out your next steps to land a role.</div></div></div>' +
     '<div class="center mt20"><span class="pill green">' + (CONFIG.preview ? 'Payment confirmed (test)' : 'Payment confirmed') + '</span><h2 class="mt12">You\'re In' + name + '.</h2></div><div class="mt20">' + planPreview(p, true) + '</div>' +
     '<div class="card mt20"><ul class="checks">' + li('Role matched: ' + p.name, 'DONE') + li('Playbook built', 'DONE') + li(offerName(), 'PAID') + (S.up1 ? li(val(CONFIG.upsell1.name, 'UPSELL 1'), 'ADDED') : '') + (S.up2 ? li(val(CONFIG.upsell2.name, 'UPSELL 2'), 'ADDED') : '') + li('Pick up the call from the team', 'YOUR TURN', 'you') + '</ul></div>' +
-    '<p class="sub center mt20">Keep your phone close. A coach from Aaron\'s team will call you and set you up with everything you bought.</p>');
+    '<div class="center mt24"><span class="pill">Last step</span><h2 class="mt12">Practice Being A <span class="hl">Sales Rep</span> Before You Start</h2><p class="sub mt12">This is GoHighLevel, the kind of tool sales reps work in every day. Get in there now, so you already know your way around on day one.</p></div>' +
+    '<div class="card mt16"><ul class="checks">' + li('Add a lead and write notes', 'PRACTICE') + li('Book a call on the calendar', 'PRACTICE') + li('Move a lead from new to paid', 'PRACTICE') + '</ul></div>' +
+    '<div class="mt16"><a class="cta" id="crm" style="text-decoration:none" href="' + CONFIG.crmTrialUrl + '" target="_blank" rel="noopener">Start My Free Trial <span class="arr">&rarr;</span></a></div><p class="fine">Free for 14 days, then paid unless you cancel.</p>');
+  document.getElementById('crm').onclick = function () { px('SalesCrmTrialClick'); };
   bindCopy(); confetti(); SFX.jackpot();
 }
 
