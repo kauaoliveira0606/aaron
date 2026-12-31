@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Get Hired Quiz Funnel</title>
+<meta name="claude:search" content="A tap-through game quiz funnel for remote sales with XP, levels and sounds. It matches a visitor to a remote sales role, writes their first outreach message, then shows an offer, checkout with order bumps, two upsells and a confirmation page. The offer is a placeholder. White and blue arcade look, with a page picker at the bottom." />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="description" content="Answer a few quick questions. The AI matches you with a remote sales role and writes the first message you send to get hired." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Lilita+One&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0f1d;--bg2:#0f172a;--card:#141d33;--card2:#1c2742;--line:rgba(44,108,247,.22);
+  --text:#f1f4ff;--muted:#c2d2ff;--quiet:#9cb4f6;
+  --blue:#2c6cf7;--blue2:#4c7eff;--orange-d:#1c4298;--green:#2fd480;--red:#ff5d5d;--gold:#ffc24a;
+  --r:18px;
+}
+html,body{background:var(--bg);color:var(--text);font-family:'Montserrat',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{min-height:100dvh}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:var(--blue2)}
+.bgglow{position:fixed;inset:0;pointer-events:none;z-index:0;background:
+  radial-gradient(600px 400px at 50% -10%,rgba(44,108,247,.28),transparent 70%),
+  radial-gradient(500px 360px at 100% 100%,rgba(44,108,247,.10),transparent 70%)}
+.app{position:relative;z-index:1;min-height:100dvh;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:5;background:rgba(10,15,29,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topin{max-width:600px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:12px 16px}
+.back{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:var(--muted);font-size:20px}
+.back[hidden]{visibility:hidden;display:grid}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;letter-spacing:-.01em}
+.logo img{width:26px;height:26px;border-radius:7px}
+.logo .ai{font-size:10px;font-weight:800;background:var(--blue);color:#fff;border-radius:6px;padding:2px 6px}
+.streak{margin-left:auto;font-size:12px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:5px 10px}
+.bar{height:3px;background:rgba(255,255,255,.06)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--blue2));transition:width .5s ease}
+main{flex:1;width:100%;max-width:600px;margin:0 auto;padding:22px 18px 28px;display:flex;flex-direction:column;justify-content:center}
+.screen{animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--blue2);background:rgba(44,108,247,.12);border:1px solid rgba(44,108,247,.35);border-radius:99px;padding:6px 12px}
+.pill.green{color:var(--green);background:rgba(47,212,128,.1);border-color:rgba(47,212,128,.35)}
+.center{text-align:center}
+h1,h2{font-weight:800;letter-spacing:-.025em;line-height:1.08}
+h1{font-size:clamp(30px,8vw,44px)}
+h2{font-size:clamp(25px,6.6vw,34px)}
+.hl{background:linear-gradient(90deg,var(--blue2),#ffc24a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:15px;line-height:1.5;margin-top:12px}
+.sub b{color:var(--text)}
+.stack{display:flex;flex-direction:column;gap:12px}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt20{margin-top:20px}.mt24{margin-top:24px}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border-radius:16px;background:linear-gradient(180deg,#2b93ff,#1572d6);color:#fff;font-weight:800;font-size:17px;box-shadow:0 10px 30px -8px rgba(44,108,247,.6),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .15s}
+.cta:active{transform:scale(.98)}
+.cta[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.cta .arr{width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.22);display:grid;place-items:center;font-size:16px}
+.link{display:block;margin:14px auto 0;color:var(--quiet);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.fine{color:var(--quiet);font-size:11.5px;line-height:1.5;text-align:center;margin-top:12px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:rgba(44,108,247,.5)}
+.opt.sel{border-color:var(--blue);background:rgba(44,108,247,.12)}
+.opt .ic{width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:var(--card2);display:grid;place-items:center;font-size:20px}
+.opt .t{font-weight:700;font-size:15.5px}
+.opt .s{color:var(--muted);font-size:12.5px;margin-top:3px}
+.opt .dot{margin-left:auto;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:0 0 20px}
+.opt.sel .dot{border-color:var(--blue);background:var(--blue);box-shadow:inset 0 0 0 3px var(--card)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.row{display:flex;gap:12px;align-items:flex-start}
+.num{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:rgba(44,108,247,.15);color:var(--blue2);display:grid;place-items:center;font-weight:800;font-size:14px}
+.row .t{font-weight:700;font-size:15px}
+.row .s{color:var(--muted);font-size:13px;margin-top:3px;line-height:1.45}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:3px 7px;margin-top:8px}
+.tag.you{background:rgba(255,194,74,.12);color:var(--gold)}
+.tag.ai{background:rgba(47,212,128,.12);color:var(--green)}
+.notif{display:flex;gap:10px;align-items:center;background:#0b1220;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px}
+.notif .app{width:30px;height:30px;border-radius:8px;background:var(--green);display:grid;place-items:center;color:#06210f;font-weight:900;font-size:14px;min-height:0}
+.notif .nt{font-size:12.5px;font-weight:700}
+.notif .ns{font-size:11.5px;color:var(--muted)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp .col{border-radius:16px;padding:14px;border:1px solid var(--line);background:var(--card)}
+.cmp .col.win{border-color:var(--blue);background:rgba(44,108,247,.08)}
+.cmp h4{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.cmp .col.win h4{color:var(--blue2)}
+.cmp .k{font-size:10.5px;color:var(--quiet);text-transform:uppercase;letter-spacing:.06em;margin-top:10px}
+.cmp .v{font-size:13.5px;font-weight:700;margin-top:3px}
+.cmp .col:not(.win) .v{color:var(--muted)}
+.big{font-size:clamp(70px,22vw,104px);font-weight:900;letter-spacing:-.04em;line-height:1;background:linear-gradient(180deg,#fff,#7a9cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.circles{position:relative;width:250px;height:250px;margin:18px auto 6px}
+.circles span{position:absolute;width:130px;height:130px;border-radius:50%;border:1.5px solid rgba(76,126,255,.55);background:rgba(44,108,247,.07);display:flex;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--blue2);padding:18px}
+.circles .c1{left:60px;top:0;align-items:flex-start;justify-content:center}
+.circles .c2{left:0;top:60px;align-items:center;justify-content:flex-start}
+.circles .c3{left:120px;top:60px;align-items:center;justify-content:flex-end}
+.circles .c4{left:60px;top:120px;align-items:flex-end;justify-content:center}
+.circles .you{position:absolute;left:95px;top:95px;width:60px;height:60px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font-weight:900;font-size:13px;box-shadow:0 0 30px rgba(44,108,247,.7)}
+.scan li{list-style:none;display:flex;gap:10px;align-items:center;padding:9px 0;color:var(--quiet);font-size:14px;font-weight:600;transition:color .3s}
+.scan li.done{color:var(--text)}
+.scan li .ck{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:11px;flex:0 0 20px}
+.scan li.done .ck{background:var(--green);border-color:var(--green);color:#06210f}
+.scan li.on .ck{border-color:var(--blue2);border-top-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 4px 30px}
+.chips span{font-size:11px;font-weight:700;border-radius:99px;padding:4px 9px;background:var(--card2);color:var(--blue2);border:1px solid var(--line)}
+.prog{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .4s ease}
+@keyframes float{50%{transform:translateY(-8px)}}
+/* product card */
+.pcard{background:var(--card);border:1px solid rgba(44,108,247,.3);border-radius:24px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(44,108,247,.45)}
+.pcard .stage{height:210px;display:grid;place-items:center;background:radial-gradient(260px 180px at 50% 60%,rgba(44,108,247,.22),transparent 70%),var(--bg2);position:relative}
+.pcard .stage .badge{position:absolute;left:12px;top:12px}
+.pcard .stage .cnt{position:absolute;right:12px;top:12px;font-size:11px;font-weight:700;color:var(--muted);background:rgba(0,0,0,.45);border-radius:99px;padding:5px 9px}
+.pcard .info{padding:16px}
+.pcard .cat{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue2)}
+.pcard .nm{font-size:21px;font-weight:800;margin-top:5px;letter-spacing:-.02em}
+.pcard .bl{color:var(--muted);font-size:13.5px;line-height:1.45;margin-top:6px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.kv>div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px}
+.kv .k{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--quiet)}
+.kv .v{font-size:15px;font-weight:800;margin-top:4px}
+.statrow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.statrow span{font-size:11px;font-weight:800;border-radius:8px;padding:5px 8px;background:var(--bg2);border:1px solid var(--line)}.st-m{color:var(--green)}.st-t{color:var(--blue2)}.st-r{color:var(--gold)}
+.timer{position:sticky;top:64px;z-index:4;display:flex;align-items:center;justify-content:center;gap:8px;background:rgba(40,12,16,.92);border:1px solid rgba(255,93,93,.45);color:#ffb3b3;border-radius:12px;padding:10px;font-size:13px;font-weight:700}.timer b{color:#fff;font-variant-numeric:tabular-nums;font-size:15px}
+.addrate{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--green);background:rgba(47,212,128,.1);border:1px solid rgba(47,212,128,.35);border-radius:99px;padding:6px 12px;margin-top:12px}
+.price s{color:var(--quiet);font-size:20px;font-weight:700}
+.mtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mtags span{font-size:11px;font-weight:700;border-radius:99px;padding:4px 9px;background:rgba(47,212,128,.1);color:var(--green)}
+.mtags span.alt{background:var(--card2);color:var(--muted)}
+.btn2{width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card2);font-weight:700;font-size:15px}
+/* form */
+.field{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;min-height:54px}
+.field:focus-within{border-color:var(--blue)}
+.field input,.field select{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:16px;padding:14px 0}
+.field select{flex:0 0 auto;color:var(--muted);font-size:14px}
+.err{color:var(--red);font-size:12.5px;margin:-4px 2px 0;display:none}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:11.5px;line-height:1.5;color:var(--quiet);text-align:left}
+.consent input{margin-top:2px;width:18px;height:18px;accent-color:var(--blue);flex:0 0 18px}
+.mini{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.mini .lock{margin-left:auto;font-size:11px;font-weight:800;color:var(--green)}
+/* store preview */
+.phone{max-width:300px;margin:0 auto;border-radius:34px;border:8px solid #1c2537;background:#fff;color:#111;overflow:hidden;box-shadow:0 40px 80px -30px rgba(44,108,247,.55)}
+.phone .url{background:#eef1f6;font-size:10.5px;color:#556;padding:7px 10px;text-align:center;font-weight:600}
+.phone .nav{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #eee}
+.phone .nav b{font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.phone .nav span{font-size:10px;color:#777}
+.phone .hero{padding:18px 14px 4px;display:grid;place-items:center}
+.phone .pi{padding:6px 14px 16px}
+.phone .pt{font-size:16px;font-weight:800;letter-spacing:-.01em}
+.phone .pp{font-size:12px;color:#555;margin-top:4px}
+.phone .sub-opt{border:1.5px solid #111;border-radius:10px;padding:9px 10px;margin-top:10px;font-size:12px;display:flex;justify-content:space-between;font-weight:700}
+.phone .sub-opt.off{border-color:#ddd;color:#666;font-weight:600;margin-top:6px}
+.phone .atc{margin-top:10px;background:#111;color:#fff;border-radius:10px;text-align:center;padding:11px;font-size:13px;font-weight:800}
+.phone ul{margin-top:10px;font-size:11px;color:#444;padding-left:16px;line-height:1.7}
+.stackv li{list-style:none;display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.stackv li span:first-child{display:flex;gap:8px}
+.stackv li span:last-child{color:var(--muted);font-weight:700;white-space:nowrap}
+.total{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.total s{color:var(--quiet);font-weight:700}
+.total b{font-size:28px;font-weight:900}
+.steps3{display:flex;justify-content:center;gap:8px;align-items:center;font-size:11px;font-weight:700;color:var(--quiet);text-transform:uppercase;letter-spacing:.06em}
+.steps3 .s{display:flex;align-items:center;gap:6px}
+.steps3 .d{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font-size:11px}
+.steps3 .s.ok .d{background:var(--green);border-color:var(--green);color:#06210f}
+.steps3 .s.on{color:var(--text)}
+.steps3 .s.on .d{border-color:var(--blue);color:var(--blue2)}
+.steps3 .ln{width:22px;height:1.5px;background:var(--line)}
+.price{display:flex;align-items:baseline;justify-content:center;gap:10px;margin-top:14px}
+.price b{font-size:44px;font-weight:900;letter-spacing:-.03em}
+.checks li{list-style:none;display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
+.checks li em{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.06em}
+.checks .ok{color:var(--green)}.checks .you{color:var(--gold)}
+.callbox{display:flex;gap:12px;align-items:flex-start;border:1px solid rgba(255,194,74,.4);background:rgba(255,194,74,.07);border-radius:16px;padding:14px}
+.callbox .t{font-weight:800;font-size:15px}
+.callbox .s{color:var(--muted);font-size:13px;line-height:1.5;margin-top:4px}
+.callbox .s b{color:var(--text)}
+.wins{display:grid;gap:10px}
+.win{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.win .h{font-weight:800;font-size:16px}
+.win .w{color:var(--muted);font-size:13px;margin-top:4px}
+.stars{color:var(--gold);letter-spacing:2px}
+footer{position:relative;z-index:1;max-width:600px;margin:0 auto;padding:10px 18px 26px;color:var(--quiet);font-size:10.5px;line-height:1.55;text-align:center}
+footer a{color:var(--quiet)}
+
+/* ================= GAME THEME ================= */
+h1,h2{font-family:'Lilita One','Montserrat',sans-serif;font-weight:400;letter-spacing:.005em;line-height:1.06;text-shadow:0 3px 0 rgba(0,0,0,.45)}
+h1{font-size:clamp(34px,9vw,50px)}h2{font-size:clamp(27px,7vw,38px)}
+.hl{background:linear-gradient(180deg,#ffd07a 0%,#4c7eff 55%,#2c6cf7 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(44,108,247,.55));text-shadow:none}
+.pill,.tag,.hud span,.steps3,.pcard .cat,.cmp h4,.statrow span,.addrate,.spf,.cta,.toast .tl,.num,.opt .k,.timer{font-family:'Bungee','Montserrat',sans-serif;font-weight:400;letter-spacing:.03em}
+.pill{font-size:11px;text-transform:uppercase;color:#a6bdff;background:rgba(44,108,247,.14);border:1.5px solid rgba(44,108,247,.6);box-shadow:0 0 18px rgba(44,108,247,.25)}
+.pill.green{color:#8ff0bd;border-color:rgba(47,212,128,.6);box-shadow:0 0 18px rgba(47,212,128,.2)}
+a{color:#7a9cff}
+.cta{position:relative;overflow:hidden;background:linear-gradient(180deg,#5c88ff,#2c6cf7 60%,#1f5de4);color:#ffffff;font-size:16px;text-transform:uppercase;box-shadow:0 6px 0 var(--orange-d),0 18px 36px -10px rgba(44,108,247,.75),inset 0 2px 0 rgba(255,255,255,.35);transition:transform .08s,box-shadow .08s}
+.cta::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 2.8s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.cta:active{transform:translateY(5px);box-shadow:0 1px 0 var(--orange-d),0 8px 20px -10px rgba(44,108,247,.7)}
+.cta[disabled]{box-shadow:0 6px 0 #242a38}.cta[disabled]::after{display:none}
+.cta .arr{background:rgba(4,11,24,.2);color:#ffffff}
+.btn2{border:2px solid rgba(44,108,247,.45);background:var(--card2);box-shadow:0 5px 0 #070b16;color:#c2d2ff;font-weight:800;transition:transform .08s,box-shadow .08s}
+.btn2:active{transform:translateY(4px);box-shadow:0 1px 0 #070b16}
+.opt{border:2px solid rgba(44,108,247,.2);box-shadow:0 5px 0 #060a14;transition:transform .08s,box-shadow .08s,border-color .15s,background .15s}
+.opt:hover{border-color:rgba(44,108,247,.65);transform:translateY(-2px);box-shadow:0 7px 0 #060a14,0 0 22px rgba(44,108,247,.2)}
+.opt:active{transform:translateY(4px);box-shadow:0 1px 0 #060a14}
+.opt.sel{border-color:#4c7eff;background:linear-gradient(180deg,rgba(44,108,247,.26),rgba(44,108,247,.1));box-shadow:0 5px 0 var(--orange-d),0 0 28px rgba(44,108,247,.45);animation:pop .3s ease}
+@keyframes pop{40%{transform:scale(1.03)}}
+.opt .ic{background:linear-gradient(180deg,#26324f,#1a2440);box-shadow:inset 0 -3px 0 rgba(0,0,0,.3)}
+.opt .k{margin-left:auto;flex:0 0 26px;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:11px;color:#a6bdff;border:1.5px solid rgba(44,108,247,.5);background:rgba(0,0,0,.2)}
+.opt.sel .k{background:#2c6cf7;border-color:#2c6cf7;color:#ffffff}
+.optgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.optgrid .opt{position:relative;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:16px 10px 14px}
+.optgrid .opt .t{font-size:14.5px}.optgrid .opt .s{font-size:11.5px}
+.optgrid .opt .k{position:absolute;top:8px;right:8px;margin:0;width:22px;height:22px;flex:none;font-size:10px}
+.optgrid .opt:last-child:nth-child(odd){grid-column:1/-1}
+.card{background:linear-gradient(180deg,#17213b,#121b30);border-width:1.5px;box-shadow:0 4px 0 #060a14}
+.win,.cmp .col{box-shadow:0 4px 0 #060a14}
+.num{background:linear-gradient(180deg,#5c88ff,#2c6cf7);color:#ffffff;font-size:13px;box-shadow:0 3px 0 var(--orange-d)}
+.big{background:linear-gradient(180deg,#fff 10%,#7a9cff 60%,#2c6cf7);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 22px rgba(44,108,247,.5));font-family:'Lilita One',sans-serif;font-weight:400}
+.scan li{color:#9cb4f6}
+.scan li.done{color:#fff}
+/* HUD */
+.hud{margin-left:auto;display:flex;gap:6px;align-items:center}
+.hud[hidden]{display:none}
+.hud span{font-size:11px;border-radius:9px;padding:6px 8px;border:1.5px solid rgba(44,108,247,.5);background:rgba(44,108,247,.12);color:#c2d2ff;white-space:nowrap}
+.hud .lvl{background:linear-gradient(180deg,#5c88ff,#2c6cf7);color:#ffffff;border-color:#2c6cf7;box-shadow:0 3px 0 var(--orange-d)}
+.hud .xp b{color:#fff;font-weight:400}
+.hud span.bump{animation:bump .4s ease}
+@keyframes bump{40%{transform:scale(1.2)}}
+@media (max-width:400px){.hud .xp{display:none}}
+.bar{height:10px;background:#070b16;border-top:1px solid rgba(44,108,247,.3);border-bottom:1px solid rgba(44,108,247,.3);position:relative}
+.bar i{background:linear-gradient(90deg,#2c6cf7,#6fb0ff);box-shadow:0 0 14px rgba(44,108,247,.9)}
+.bar::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 26px,#070b16 26px 29px);pointer-events:none}
+/* XP float, toasts, confetti */
+.xpfloat{position:fixed;left:50%;top:92px;z-index:30;font-family:'Bungee',sans-serif;font-size:22px;color:#ffc24a;text-shadow:0 2px 0 var(--orange-d),0 0 18px rgba(255,194,74,.7);pointer-events:none;animation:xpup 1s ease-out forwards}
+@keyframes xpup{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}20%{opacity:1;transform:translate(-50%,0) scale(1.15)}100%{opacity:0;transform:translate(-50%,-44px) scale(1)}}
+.toast{position:fixed;left:50%;bottom:26px;z-index:31;display:flex;gap:12px;align-items:center;min-width:250px;max-width:92vw;background:linear-gradient(180deg,#22305a,#141d33);border:2px solid #ffc24a;border-radius:16px;padding:11px 16px;box-shadow:0 6px 0 #060a14,0 0 34px rgba(255,194,74,.4);pointer-events:none;animation:toast 2.6s ease forwards}
+.toast .ti{font-size:28px}.toast .tl{font-size:10px;color:#ffc24a}.toast .tt{font-weight:800;font-size:15px;color:#fff;margin-top:2px}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,30px) scale(.9)}10%,82%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,30px)}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:35}
+/* arcade floor + sparks */
+.floor{position:fixed;left:-50%;right:-50%;bottom:-8vh;height:46vh;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(44,108,247,.55) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(44,108,247,.55) 1.5px,transparent 1.5px);background-size:64px 64px;transform:perspective(320px) rotateX(62deg);transform-origin:50% 100%;animation:floor 2.4s linear infinite;-webkit-mask-image:linear-gradient(to top,#000 10%,transparent 80%);mask-image:linear-gradient(to top,#000 10%,transparent 80%);opacity:.26}
+@keyframes floor{to{background-position:0 64px}}
+.spark{position:fixed;width:3px;height:3px;border-radius:50%;background:#7a9cff;box-shadow:0 0 8px #4c7eff;z-index:0;pointer-events:none;opacity:0;animation:spark linear infinite}
+@keyframes spark{0%{opacity:0;transform:translateY(0)}10%{opacity:.9}100%{opacity:0;transform:translateY(-80vh)}}
+@media (prefers-reduced-motion:reduce){.floor,.cta::after,.packs .pack,.pcard .stage::before{animation:none!important}.spark{display:none}}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.trust{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:12.5px;font-weight:700;color:#c2d2ff}
+/* rarity */
+.pcard{border:2px solid rgba(44,108,247,.45)}
+.pcard.legendary{border-color:#ffc24a;box-shadow:0 0 0 1px rgba(255,194,74,.25),0 0 40px rgba(255,194,74,.25),0 30px 70px -30px rgba(255,194,74,.6)}
+.pcard.epic{border-color:#4c7eff;box-shadow:0 0 36px rgba(44,108,247,.3)}
+.pcard.rare{border-color:#2fd4c0;box-shadow:0 0 30px rgba(47,212,192,.22)}
+.st-rar.legendary{color:#ffc24a!important;border-color:rgba(255,194,74,.6)!important}.st-rar.epic{color:#4c7eff!important;border-color:rgba(44,108,247,.6)!important}.st-rar.rare{color:#2fd4c0!important;border-color:rgba(47,212,192,.6)!important}
+.pcard .stage{overflow:hidden}
+.pcard .stage::before{content:"";position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-115px 0 0 -115px;border-radius:50%;background:conic-gradient(from 0deg,transparent,rgba(44,108,247,.4),transparent 35%,transparent 50%,rgba(255,194,74,.3),transparent 85%);animation:spin 5s linear infinite}
+.pcard .stage .pack{z-index:1}
+.pcard .cat{font-size:11px;color:#7a9cff}
+.pcard .nm{font-family:'Lilita One',sans-serif;font-weight:400;font-size:25px;letter-spacing:.01em}
+footer{color:#9cb4f6}footer a{color:#7a9cff}
+
+/* ===== badges: reference look ===== */
+.pill{font-family:'Montserrat',sans-serif!important;font-weight:600;font-size:14px;letter-spacing:0;text-transform:none;color:#f3dcaa;background:linear-gradient(180deg,rgba(54,42,26,.75),rgba(26,21,14,.75));border:1.5px solid rgba(206,166,92,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 22px rgba(206,166,92,.14);padding:9px 18px 9px 14px;gap:10px;border-radius:99px}
+.pill::before{content:"";width:12px;height:12px;flex:0 0 12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9a0,#f2be3c 60%,#b8860f);box-shadow:0 0 10px rgba(242,190,60,.85)}
+.pill.green{color:#cdf3da;border-color:rgba(47,212,128,.6);background:linear-gradient(180deg,rgba(20,48,34,.75),rgba(12,26,19,.75));box-shadow:0 0 22px rgba(47,212,128,.12)}
+.pill.green::before{background:radial-gradient(circle at 35% 35%,#b8ffd8,#2fd480 60%,#14894f);box-shadow:0 0 10px rgba(47,212,128,.85)}
+.pcard .stage .badge.pill{font-size:12px;padding:6px 12px 6px 10px;z-index:2}
+.pcard .stage .badge.pill::before{width:9px;height:9px;flex-basis:9px}
+.hlt{color:#6fb0ff;font-weight:700;text-shadow:0 0 18px rgba(44,108,247,.45)}
+.pcard .stage{height:300px;padding:0}
+.pcard .stage::before{display:none}
+.pcard .stage::after{content:"";position:absolute;inset:auto 0 0 0;height:70px;background:linear-gradient(to top,rgba(20,29,51,.9),transparent);pointer-events:none}
+.pcard .stage .cnt{z-index:2;background:rgba(0,0,0,.6)}
+.phone .phimg{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.mini .pimg{border-radius:10px;flex:0 0 auto}
+
+/* store coverflow */
+.cf{position:relative;margin:26px -18px 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.cf-stage{position:relative;height:330px;perspective:1100px;transform-style:preserve-3d}
+.cf-card{position:absolute;left:50%;top:50%;width:220px;aspect-ratio:640/853;padding:0;border:0;background:none;cursor:pointer;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.22,1,.36,1),opacity .52s;will-change:transform}
+.cf-frame{display:block;width:100%;height:100%;padding:2px;border-radius:14px;background:rgba(255,255,255,.12);box-shadow:0 18px 40px -16px rgba(0,0,0,.9);transition:background .7s,box-shadow .7s}
+.cf-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:12px;background:#111}
+.cf-card.on .cf-frame{background:linear-gradient(160deg,#ffd27a,#2c6cf7 55%,#6fb0ff);box-shadow:0 26px 60px -18px rgba(0,0,0,.95),0 0 46px rgba(44,108,247,.45)}
+.cf-dots{display:flex;justify-content:center;gap:7px;margin-top:10px}
+.cf-dot{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:rgba(194,210,255,.3);transition:width .4s,background .4s;cursor:pointer}
+.cf-dot.on{width:22px;background:#2c6cf7}
+@media (max-width:420px){.cf-stage{height:290px}.cf-card{width:190px}}
+@media (prefers-reduced-motion:reduce){.cf-card{transition:none}}
+.trust span{display:inline-flex;align-items:center;gap:6px}
+.tic{width:15px;height:15px;flex:0 0 15px}
+.lic{width:22px;height:22px;color:#ffc24a}
+
+/* ===== day in the life ===== */
+.dl-h{font-size:clamp(30px,8vw,44px)}.dl-e{font-family:system-ui;font-size:.85em}
+.dl{position:relative;display:flex;flex-direction:column;gap:14px}
+.dl::before{content:"";position:absolute;left:39px;top:40px;bottom:60px;width:1.5px;background:linear-gradient(#2c6cf7,rgba(44,108,247,.15))}
+.dl-card{position:relative;display:flex;gap:14px;align-items:flex-start;background:#fff;border:1.5px solid #cbd6f6;border-radius:22px;padding:18px 18px 18px 14px;box-shadow:0 4px 0 #d6def6}
+.dl-ic{position:relative;z-index:1;width:52px;height:52px;flex:0 0 52px;border-radius:50%;display:grid;place-items:center;background:#eef2ff;border:1.5px solid #2c6cf7;box-shadow:0 0 16px rgba(44,108,247,.25)}
+.dl-ic .lic{color:#2c6cf7;width:24px;height:24px}
+.dl-b{flex:1;min-width:0;padding-top:4px}
+.dl-t{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.14em;color:#5f6a85}
+.dl-t b{color:#2c6cf7;font-weight:800}.dl-t i{width:5px;height:5px;border-radius:50%;background:#9cb1e8}
+.dl-m{font-size:16px;font-weight:600;color:#11141c;margin-top:8px}
+.dl-s{font-size:15px;color:#5f6a85;margin-top:4px}
+.dl-n{display:flex;gap:12px;align-items:center;margin-top:12px;background:#f2f5ff;border:1px solid #cbd6f6;border-radius:16px;padding:10px 12px}
+.dl-app{width:38px;height:38px;flex:0 0 38px;border-radius:10px;background:#5fd38d;display:grid;place-items:center}.dl-app svg{width:20px;height:20px}
+.dl-ns{font-size:12.5px;color:#5f6a85;letter-spacing:.03em}
+.dl-nt{font-size:15px;font-weight:800;color:#11141c;margin-top:2px}.dl-nt span{color:#16a34a}
+.dl-call{text-align:center;font-size:16px;line-height:1.5;color:#11141c;border:1.5px dashed #7d9ff2;background:#f2f5ff;border-radius:22px;padding:18px 16px}
+.dl-call span{color:#1f5de4;font-weight:700}
+
+/* ================= LIGHT THEME ================= */
+:root{--bg:#ffffff;--bg2:#f2f5ff;--card:#ffffff;--card2:#eaefff;--line:rgba(44,108,247,.25);--text:#11141c;--muted:#3f4a66;--quiet:#5f6a85;--gold:#c98a0b}
+html,body{background:#fff;color:var(--text)}
+.bgglow{background:radial-gradient(640px 420px at 50% -12%,rgba(44,108,247,.14),transparent 70%),radial-gradient(500px 360px at 100% 100%,rgba(44,108,247,.06),transparent 70%)}
+.top{background:rgba(255,255,255,.9)}
+h1,h2{color:#11141c;text-shadow:none}
+.hl{background:linear-gradient(180deg,#5c88ff 0%,#2c6cf7 60%,#1f5de4 100%);-webkit-background-clip:text;background-clip:text;filter:none}
+.pill{color:#8a5a10;background:linear-gradient(180deg,#fffaf0,#fff3dc);border-color:rgba(206,150,60,.7);box-shadow:0 2px 10px rgba(206,150,60,.15)}
+.pill.green{color:#15803d;background:linear-gradient(180deg,#f2fdf6,#e3f8eb);border-color:rgba(47,180,110,.6);box-shadow:none}
+a,footer a{color:#1f5de4}
+footer{color:#5f6a85}
+.cta[disabled]{box-shadow:0 6px 0 #c2cce7}
+.btn2{background:#eaefff;color:#1e4ab0;box-shadow:0 5px 0 #c9d3f1}.btn2:active{box-shadow:0 1px 0 #c9d3f1}
+.opt{background:#fff;box-shadow:0 5px 0 #d4dcf3}
+.opt:hover{box-shadow:0 7px 0 #d4dcf3,0 0 22px rgba(44,108,247,.15)}
+.opt:active{box-shadow:0 1px 0 #d4dcf3}
+.opt.sel{background:linear-gradient(180deg,#e6ecff,#d4e0ff);box-shadow:0 5px 0 #8faaf2,0 0 24px rgba(44,108,247,.25)}
+.opt .ic{background:#eaefff;box-shadow:inset 0 -2px 0 rgba(44,108,247,.12)}
+.opt .k{color:#1e4ab0;background:#fff;border-color:rgba(44,108,247,.45)}
+.opt.sel .k{color:#fff}
+.lic{color:#2c6cf7}
+.card{background:#fff;box-shadow:0 4px 0 #d4dcf3}
+.win,.cmp .col{box-shadow:0 4px 0 #d4dcf3}
+.num{color:#fff}
+.notif{background:#f2f5ff}
+.big{background:linear-gradient(180deg,#7a9cff 10%,#2c6cf7 60%,#1e4ab0);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 6px 18px rgba(44,108,247,.25))}
+.scan li{color:#7a87a8}.scan li.done{color:#11141c}
+.circles .you{color:#fff}
+.hud span{color:#1e4ab0;background:#eaefff}
+.hud .lvl{color:#fff}.hud .xp b{color:#11141c}
+.bar{background:#dae3fb}.bar::after{background:repeating-linear-gradient(90deg,transparent 0 26px,#fff 26px 29px)}
+.toast{background:#fff;box-shadow:0 6px 0 #d4dcf3,0 0 34px rgba(255,194,74,.35)}.toast .tt{color:#11141c}.toast .tl{color:#c98a0b}
+.floor{opacity:.28}
+.timer{background:#fff1f0;border-color:rgba(220,60,60,.4);color:#b42318}.timer b{color:#7a1010}
+.tag.you{color:#a16207}.st-r{color:#b7791f}
+.hlt{color:#1f5de4;text-shadow:none}
+.trust{color:#3f4a66}
+.pcard{background:#fff}.pcard .stage::after{display:none}.pcard .cat{color:#1f5de4}
+.pcard .stage .cnt{color:#fff}
+.field input{color:#11141c}
+.cf-frame{background:rgba(0,0,0,.08);box-shadow:0 18px 40px -16px rgba(15,25,55,.45)}
+.cf-card.on .cf-frame{box-shadow:0 26px 60px -18px rgba(15,25,55,.55),0 0 40px rgba(44,108,247,.35)}
+.cf-dot{background:rgba(44,108,247,.25)}
+.xpfloat{text-shadow:0 2px 0 #fff,0 0 12px rgba(255,194,74,.6)}
+
+/* shopify notification */
+.spn-l{text-align:center;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#5f6a85}
+.spn{display:flex;gap:14px;align-items:center;margin-top:10px;background:#1e1e1e;border-radius:22px;padding:13px 16px;box-shadow:0 14px 34px -14px rgba(0,0,0,.45)}
+.spn-ic{width:46px;height:46px;flex:0 0 46px;border-radius:11px;background:#95BF47;display:grid;place-items:center}
+.spn-svg{width:26px;height:30px}
+.spn-b{flex:1;min-width:0}
+.spn-h{display:flex;justify-content:space-between;align-items:baseline}
+.spn-h b{color:#fff;font-size:16px;font-weight:700}.spn-h span{color:#9a9a9a;font-size:13px}
+.spn-t{color:#c9c9c9;font-size:14px;margin-top:2px;line-height:1.35}
+.proofshot{display:block;width:100%;max-width:400px;height:auto;margin:4px auto;border-radius:18px;box-shadow:0 18px 40px -16px rgba(15,25,55,.45),0 0 0 1.5px rgba(44,108,247,.3)}
+
+/* reality check */
+.rc{position:relative;text-align:center;background:linear-gradient(180deg,#f5f7ff,#fff);border:1.5px solid #b8c8f3;border-radius:28px;padding:30px 16px 34px;box-shadow:0 4px 0 #d4dcf3}
+.rc-n{font-family:'Lilita One',sans-serif;font-size:clamp(110px,30vw,170px);line-height:.95;background:linear-gradient(180deg,#7a9cff,#2c6cf7 60%,#1e4ab0);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 20px rgba(44,108,247,.25));font-variant-numeric:tabular-nums}
+.rc-l{font-size:24px;font-weight:700;color:#11141c;margin-top:6px}
+.rc-s{font-size:14px;color:#5f6a85;margin-top:6px}
+.rc-stamp{position:absolute;left:50%;bottom:-26px;z-index:3;white-space:nowrap;font-family:'Bungee',sans-serif;font-size:clamp(13px,3.6vw,17px);letter-spacing:.04em;text-transform:uppercase;color:#16a34a;background:#f0fdf4;border:2.5px solid #22c55e;border-radius:14px;padding:9px 16px;box-shadow:0 8px 24px -8px rgba(22,163,74,.45);opacity:0;transform:translateX(-50%) rotate(-8deg) scale(2.6)}
+.rc-stamp.on{animation:stamp .45s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes stamp{0%{opacity:0;transform:translateX(-50%) rotate(-14deg) scale(2.6)}60%{opacity:1;transform:translateX(-50%) rotate(-6deg) scale(.94)}100%{opacity:1;transform:translateX(-50%) rotate(-8deg) scale(1)}}
+.rc-rows{display:flex;flex-direction:column;gap:10px;margin-top:44px}
+.rc-row{display:flex;align-items:center;gap:12px;background:#f2f5ff;border:1px solid #cbd6f6;border-radius:16px;padding:14px 16px;font-size:15px;color:#5f6a85}
+.rc-row b{color:#11141c;font-weight:700}.rc-row .lic{width:20px;height:20px;flex:0 0 20px}
+.rc-row #live{font-variant-numeric:tabular-nums}
+.rc-dot{width:10px;height:10px;flex:0 0 10px;margin:0 5px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:ping 1.6s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+@media (prefers-reduced-motion:reduce){.rc-stamp.on{animation:none;opacity:1;transform:translateX(-50%) rotate(-8deg)}}
+
+/* market chart */
+.mk{position:relative;width:100%;aspect-ratio:340/190;margin-top:34px}
+.mk>svg:first-child{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mk-line{stroke-dasharray:400;stroke-dashoffset:400}
+.mk-area,.mk-end{opacity:0}
+.mk.on .mk-line{transition:stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1);stroke-dashoffset:0}
+.mk.on .mk-area{transition:opacity 1s .9s;opacity:1}
+.mk.on .mk-end{transition:opacity .3s 1.5s;opacity:1}
+.mk-yr{position:absolute;right:2%;top:-14%;font-size:12px;letter-spacing:.2em;color:#7a87a8;font-weight:600}
+.mk-big{position:absolute;right:4%;top:-4%;font-family:'Lilita One',sans-serif;font-size:clamp(30px,8vw,40px);color:#2c6cf7;opacity:0;transform:scale(.6)}
+.mk-big svg{position:absolute;left:-14%;top:-18%;width:128%;height:136%;stroke-dasharray:300;stroke-dashoffset:300}
+.mk.on .mk-big{transition:opacity .4s 1.5s,transform .5s 1.5s cubic-bezier(.2,1.5,.4,1);opacity:1;transform:none}
+.mk.on .mk-big svg{transition:stroke-dashoffset .7s 2s;stroke-dashoffset:0}
+.mk-here{position:absolute;left:19%;top:52%;font-family:'Bungee',sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#1e4ab0;background:#eaefff;border:1.5px solid #7d9ff2;border-radius:99px;padding:8px 14px;animation:herebob 2s ease-in-out infinite}
+@keyframes herebob{50%{transform:translateY(-4px)}}
+.mk-arrow{position:absolute;left:1%;top:62%;width:17%;height:auto;overflow:visible}
+.mk-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:22px;border-top:1px solid #c4d1f3;padding-top:18px}
+.mk-stats div{text-align:center;padding:0 6px}.mk-stats div+div{border-left:1px solid #c4d1f3}
+.mk-stats b{display:block;font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(26px,7vw,34px);color:#2c6cf7}
+.mk-stats span{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5f6a85;margin-top:4px}
+.mk-src{text-align:center;font-size:11px;color:#8c97b3;margin-top:12px}
+.mk-line2{text-align:center;font-size:16px;font-weight:600;color:#11141c;margin-top:16px;line-height:1.5}
+@media (prefers-reduced-motion:reduce){.mk-line{stroke-dashoffset:0}.mk-area,.mk-end,.mk-big{opacity:1;transform:none}.mk-big svg{stroke-dashoffset:0}.mk-here{animation:none}}
+.gp-ic{margin-left:auto;flex:0 0 auto}.gp-ic .lic{width:22px;height:22px}
+
+/* full cost */
+.fc{display:flex;flex-direction:column;gap:10px}
+.fc-row{display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid #cbd6f6;border-radius:20px;padding:14px 16px;box-shadow:0 4px 0 #d6def6}
+.fc-row.hot{background:linear-gradient(180deg,#fff8ee,#fff2e2);border-color:#f2b97a;box-shadow:0 4px 0 #f3d2ae,0 0 24px rgba(247,166,44,.18)}
+.fc-ic{width:48px;height:48px;flex:0 0 48px;border-radius:14px;background:#eaefff;display:grid;place-items:center}
+.fc-b{flex:1;min-width:0}
+.fc-t{font-size:16.5px;font-weight:700;color:#11141c;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.fc-t em{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-family:'Bungee',sans-serif;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#7a4a00;background:#ffc24a;border-radius:99px;padding:3px 9px 3px 7px}
+.fc-t em svg{width:12px;height:12px}
+.fc-s{font-size:13.5px;color:#5f6a85;margin-top:3px}
+.fc-p{text-align:right;flex:0 0 auto}
+.fc-p b{display:block;font-family:'Lilita One',sans-serif;font-weight:400;font-size:26px;color:#11141c;line-height:1}
+.fc-p b.free{color:#1f5de4}
+.fc-p span{display:block;font-size:12px;color:#5f6a85;margin-top:4px}
+.fc-total{margin-top:14px;text-align:center;border:1.5px dashed #7d9ff2;background:#f2f5ff;border-radius:22px;padding:18px 16px 20px}
+.fc-tl{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#5f6a85}
+.fc-tn{position:relative;display:inline-block;font-family:'Lilita One',sans-serif;font-size:clamp(60px,16vw,80px);line-height:1.05;color:#2c6cf7;padding:0 22px;margin-top:4px}
+.fc-tn svg{position:absolute;inset:-6% -4%;width:108%;height:112%}
+.fc-ts{font-size:15px;color:#5f6a85;margin-top:4px}
+@media (max-width:420px){.fc-row{padding:12px}.fc-ic{width:40px;height:40px;flex-basis:40px}.fc-t{font-size:15px}.fc-p b{font-size:22px}}
+
+/* guarantee */
+.gs{position:relative;height:300px;margin:18px 0 22px}
+.gs-seal{position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-115px 0 0 -115px;filter:drop-shadow(0 18px 30px rgba(44,108,247,.35));animation:sealin .7s cubic-bezier(.2,1.4,.4,1) both,sealfloat 4s 1s ease-in-out infinite}
+@keyframes sealin{from{opacity:0;transform:scale(.5) rotate(-30deg)}to{opacity:1;transform:none}}
+@keyframes sealfloat{50%{transform:translateY(-6px) rotate(2deg)}}
+.gs-chip,.gs-dot{position:absolute;display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid #a6baf2;border-radius:99px;box-shadow:0 6px 16px -8px rgba(44,108,247,.4);font-size:14px;font-weight:700;color:#11141c;animation:chip 3.4s ease-in-out infinite}
+.gs-chip{padding:9px 14px}.gs-dot{width:42px;height:42px;justify-content:center}
+.gs-chip .lic,.gs-dot .lic{width:18px;height:18px}
+.gs .c1{left:4%;top:20%}.gs .c2{right:4%;top:14%;animation-delay:-1s}.gs .c3{left:7%;top:68%;animation-delay:-2s}.gs .c4{right:2%;top:60%;animation-delay:-.5s}
+.gs .c5{left:22%;top:2%;animation-delay:-1.5s}.gs .c6{right:22%;top:84%;animation-delay:-2.5s}
+@keyframes chip{50%{transform:translateY(-7px)}}
+.gs-fine{text-align:center;font-size:13.5px;color:#5f6a85;margin-top:12px}
+@media (max-width:440px){.gs{height:330px}.gs-seal{width:190px;height:190px;margin:-95px 0 0 -95px}.gs-chip{font-size:12.5px;padding:7px 11px}.gs .c1{left:0;top:4%}.gs .c2{right:0;top:4%}.gs .c3{left:0;top:84%}.gs .c4{right:0;top:84%}.gs .c5{left:6%;top:42%}.gs .c6{right:6%;top:42%}}
+@media (prefers-reduced-motion:reduce){.gs-seal,.gs-chip,.gs-dot{animation:none}}
+.mini>div{flex:1;min-width:0;text-align:left}
+
+/* what's included */
+.wi-h{font-family:'Lilita One',sans-serif;font-weight:400;font-size:clamp(26px,7vw,34px);text-align:center;color:#11141c}
+.wi{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.wi-row{display:flex;align-items:center;gap:13px;background:#fff;border:1.5px solid #cbd6f6;border-radius:18px;padding:12px 14px;box-shadow:0 3px 0 #d6def6}
+.wi-ck{width:36px;height:36px;flex:0 0 36px;border-radius:50%;display:grid;place-items:center;background:#e9f9ef;border:1.5px solid #a7e3bd;color:#16a34a;font-weight:900;font-size:15px}
+.wi-b{flex:1;min-width:0}
+.wi-t{font-size:15.5px;font-weight:700;color:#11141c;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.wi-t em{font-style:normal;font-family:'Bungee',sans-serif;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#7a4a00;background:#ffc24a;border-radius:99px;padding:3px 9px}
+.wi-s{font-size:13px;color:#5f6a85;margin-top:2px}
+.wi-p{text-align:right;flex:0 0 auto}
+.wi-p s{font-size:17px;font-weight:700;color:#7a87a8;text-decoration-color:#e5484d;text-decoration-thickness:2px}
+.wi-p>span{font-size:12.5px;font-weight:700;color:#16a34a}
+.wi-row.bonus{background:linear-gradient(180deg,#fff8ee,#fff2e2);border-color:#f2b97a;box-shadow:0 3px 0 #f3d2ae,0 0 22px rgba(247,166,44,.18)}
+.wi-row.bonus .wi-ck{background:#ffc24a;border-color:#f2a52a}.wi-row.bonus .wi-ck svg{width:18px;height:18px;color:#7a4a00}
+.wi-row.bonus .wi-p b{display:block;font-family:'Lilita One',sans-serif;font-weight:400;font-size:24px;color:#1f5de4;line-height:1}
+.wi-row.bonus .wi-p>span{display:block;color:#5f6a85;font-weight:500;margin-top:3px}.wi-row.bonus .wi-p>span s{font-size:12.5px}
+.wi-total{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:14px 16px;border:1.5px dashed #7d9ff2;background:#f2f5ff;border-radius:18px}
+.wi-total span{font-weight:700;color:#3f4a66}.wi-total s{color:#7a87a8;text-decoration-color:#e5484d}
+.wi-total b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:32px;color:#2c6cf7}.wi-total small{font-family:Montserrat,sans-serif;font-size:14px;color:#5f6a85}
+@media (max-width:420px){.wi-t{font-size:14.5px}.wi-s{font-size:12px}}
+
+/* checkout sheet */
+.co-wrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.co-bg{position:absolute;inset:0;background:rgba(17,20,28,.45);backdrop-filter:blur(3px);opacity:0;transition:opacity .25s}
+.co{position:relative;width:100%;max-width:460px;max-height:92dvh;overflow-y:auto;background:#fff;border-radius:26px 26px 0 0;padding:20px 18px 18px;box-shadow:0 -20px 60px -20px rgba(15,25,55,.5);transform:translateY(40px);opacity:0;transition:transform .3s cubic-bezier(.2,1,.3,1),opacity .25s}
+.co-wrap.on .co-bg{opacity:1}.co-wrap.on .co{transform:none;opacity:1}
+@media (min-width:640px){.co-wrap{align-items:center}.co{border-radius:26px}}
+.co-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.co-hd h2{display:flex;align-items:center;gap:8px;font-family:'Lilita One',sans-serif;font-size:24px;color:#11141c}
+.co-hd h2 .lic{width:18px;height:18px;color:#2c6cf7}
+.co-x{width:34px;height:34px;border-radius:50%;font-size:24px;line-height:1;color:#5f6a85}.co-x:hover{background:#eaefff}
+.co-due{display:flex;justify-content:space-between;align-items:center;background:#f2f5ff;border:1px solid #cbd6f6;border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.co-due span{font-weight:700;color:#3f4a66}.co-due b{font-family:'Lilita One',sans-serif;font-weight:400;font-size:24px;color:#2c6cf7}
+.co-embed{position:relative;min-height:220px}
+.co-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;color:#5f6a85;font-size:14px;pointer-events:none}
+.co-load .lic{width:16px;height:16px}
+#whopEmbed:not(:empty)+.co-load{display:none}
+.co-fine{text-align:center;font-size:11.5px;color:#5f6a85;margin-top:10px}
+.co-pw{text-align:center;font-size:11.5px;color:#7a87a8;margin-top:4px}.co-pw b{color:#11141c}
+.co-alt{display:block;text-align:center;font-size:13px;font-weight:700;color:#1f5de4;margin-top:10px;text-decoration:underline;text-underline-offset:3px}
+
+/* ================= OTO pages (DPAI layout) ================= */
+.ot{width:100%;max-width:470px;margin:0 auto;text-align:center;padding-bottom:28px}
+.ot-steps{display:flex;align-items:flex-start;justify-content:center;margin:6px auto 0;max-width:330px}
+.ot-st{display:flex;flex-direction:column;align-items:center;gap:6px;width:64px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8b97b5}
+.ot-st i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;border:1.5px solid #c8d1ea;background:#fff;color:#8b97b5}
+.ot-st.ok i{background:#eaefff;border-color:#7d9ff2;color:#1f5de4}
+.ot-st.on{color:#1f5de4}.ot-st.on i{background:linear-gradient(180deg,#5c88ff,#2c6cf7);border-color:#2c6cf7;color:#fff;box-shadow:0 0 0 4px rgba(44,108,247,.15),0 0 18px rgba(44,108,247,.45)}
+.ot-ln{flex:1;height:1.5px;background:#c8d1ea;margin-top:14px}.ot-ln.ok{background:linear-gradient(90deg,#7d9ff2,#2c6cf7)}
+.ot .pill{margin-top:14px}
+.ot h2{margin-top:12px;font-size:clamp(28px,7.4vw,38px);line-height:1.05}
+.ot-sub{margin:10px auto 0;max-width:420px;font-size:14.5px;line-height:1.45;color:#3f4a66}
+.ot-vis{margin:16px auto 0;position:relative}
+/* phone notifications (oto-1) */
+.ot-phone{position:relative;max-width:380px;margin:0 auto;border-radius:30px;padding:16px 12px 14px;background:linear-gradient(160deg,#141a28,#0a0c11 70%);box-shadow:0 22px 50px -20px rgba(15,25,55,.6),0 0 0 1.5px rgba(44,108,247,.35);overflow:hidden}
+.ot-phone::before{content:"";position:absolute;inset:-40% -20% auto;height:70%;background:radial-gradient(closest-side,rgba(44,108,247,.35),transparent);pointer-events:none}
+.ot-clock{position:relative;color:#fff;font-family:'Lilita One',sans-serif;font-size:38px;line-height:1}.ot-date{position:relative;color:#b6c0d9;font-size:11.5px;letter-spacing:.06em;margin:2px 0 10px}
+.ot-n{position:relative;display:flex;gap:10px;align-items:center;text-align:left;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border-radius:16px;padding:9px 11px;margin-top:7px;opacity:0;transform:translateY(10px) scale(.97);animation:otIn .5s cubic-bezier(.2,.9,.3,1.2) forwards}
+.ot-n.d1{animation-delay:.3s}.ot-n.d2{animation-delay:1.1s}.ot-n.d3{animation-delay:1.9s}
+@keyframes otIn{to{opacity:1;transform:none}}
+.ot-ic{width:34px;height:34px;flex:0 0 34px;border-radius:9px;display:grid;place-items:center;font-size:17px}
+.ot-ic svg{width:20px;height:22px}
+.ot-ic.sms{background:#34c759}.ot-ic.mail{background:#3b82f6}.ot-ic.shop{background:#95BF47}
+.ot-nb{flex:1;min-width:0}.ot-nh{display:flex;justify-content:space-between;gap:8px}
+.ot-nh b{color:#fff;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ot-nh span{color:#9ca6bf;font-size:11.5px;flex:none}
+.ot-nt{color:#d2d8ea;font-size:12.5px;line-height:1.3;margin-top:1px}.ot-nt em{font-style:normal;color:#7ee2a8;font-weight:700}
+.ot-chip{position:relative;display:inline-block;margin-bottom:8px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8a5a10;background:linear-gradient(180deg,#fffaf0,#ffe9c2);border:1.5px solid rgba(206,150,60,.8);border-radius:99px;padding:4px 9px}
+/* chapter wall (oto-2) */
+.ot-wall{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.ot-row{display:flex;gap:8px;width:max-content;animation:otScroll 28s linear infinite}.ot-row.r2{animation-direction:reverse;margin-top:8px}
+@keyframes otScroll{to{transform:translateX(-50%)}}
+.ot-ch{width:96px;height:118px;flex:none;border-radius:12px;padding:9px 8px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;color:#fff;box-shadow:0 8px 18px -10px rgba(15,25,55,.55)}
+.ot-ch .n{font-family:'Lilita One',sans-serif;font-size:22px;line-height:1;opacity:.9}.ot-ch .t{font-size:11.5px;font-weight:800;line-height:1.15}.ot-ch .k{font-size:8.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.ot-wallchip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;white-space:nowrap;font-size:13px;font-weight:700;color:#fff;background:rgba(17,20,28,.86);backdrop-filter:blur(6px);border:1.5px solid rgba(44,108,247,.7);border-radius:99px;padding:8px 14px;box-shadow:0 0 24px rgba(44,108,247,.35)}
+/* compare */
+.ot-cmp{display:grid;grid-template-columns:1fr 1.06fr;margin:16px auto 0;max-width:400px;align-items:stretch}
+.ot-c{text-align:left;border-radius:14px;padding:10px 0 4px}
+.ot-c h4{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;text-align:center;color:#8b97b5;padding-bottom:8px;border-bottom:1px solid #d8def1}
+.ot-c div{display:flex;gap:7px;align-items:center;font-size:12.5px;font-weight:600;padding:7px 10px;border-bottom:1px solid #e4e9f6;color:#5f6a85}.ot-c div:last-child{border-bottom:0}
+.ot-c div b{flex:none;font-size:13px;color:#e5484d}
+.ot-c.bad{background:#f3f5fa;border:1px solid #d8def1;border-right:0;border-radius:14px 0 0 14px;margin:8px 0}
+.ot-c.good{position:relative;background:linear-gradient(180deg,#f1f4ff,#fff);border:2px solid #2c6cf7;box-shadow:0 0 0 4px rgba(44,108,247,.1),0 14px 30px -14px rgba(44,108,247,.55)}
+.ot-c.good h4{color:#1e4ab0;border-color:#c5d4fb}
+.ot-c.good div{color:#11141c;font-weight:700;border-color:#dce5fd}.ot-c.good div b{color:#16a34a}
+.ot-tag{position:absolute;left:50%;top:-10px;transform:translateX(-50%);white-space:nowrap;font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:linear-gradient(180deg,#5c88ff,#2c6cf7);border-radius:99px;padding:3px 9px}
+.ot-anchor{margin:14px auto 0;max-width:420px;font-size:13px;line-height:1.45;color:#5f6a85}.ot-anchor b{color:#11141c}
+.ot-price{margin-top:8px;font-family:'Lilita One',sans-serif;font-size:clamp(34px,9vw,44px);line-height:1;color:#11141c}
+.ot-price s{color:#a2adc9;text-decoration-color:#e5484d;text-decoration-thickness:3px;margin-right:8px;font-size:.8em}.ot-price span{color:#2c6cf7}
+.ot-btnw{position:relative;margin:22px auto 0;max-width:430px}
+.ot-badge{position:absolute;left:50%;top:-11px;transform:translateX(-50%);z-index:2;white-space:nowrap;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:#e5484d;border-radius:99px;padding:4px 11px;box-shadow:0 4px 12px -4px rgba(229,72,77,.7)}
+.ot-btn{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:66px;border:0;border-radius:99px;padding:0 70px 0 24px;cursor:pointer;font-family:'Lilita One',sans-serif;font-size:clamp(18px,5vw,22px);color:#ffffff;background:linear-gradient(180deg,#7a9cff,#2c6cf7 62%,#1f5de4);box-shadow:0 0 0 4px rgba(44,108,247,.18),0 6px 0 #1c4298,0 20px 44px -12px rgba(44,108,247,.8),inset 0 2px 0 rgba(255,255,255,.45);animation:otPulse 2.2s ease-in-out infinite;transition:transform .08s}
+.ot-btn:active{transform:translateY(4px);box-shadow:0 0 0 4px rgba(44,108,247,.18),0 2px 0 #1c4298}
+.ot-btn .kn{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;background:#11141c;color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12)}
+@keyframes otPulse{50%{box-shadow:0 0 0 9px rgba(44,108,247,.08),0 6px 0 #1c4298,0 24px 54px -10px rgba(44,108,247,.95),inset 0 2px 0 rgba(255,255,255,.45)}}
+.ot-fine{margin-top:12px;font-size:12px;font-weight:600;color:#1e4ab0}
+.ot-no{display:inline-block;margin-top:8px;font-size:13px;color:#5f6a85;text-decoration:underline;text-underline-offset:3px}
+
+/* ================= REMOTE SALES additions ================= */
+[hidden]{display:none!important}.back[hidden]{display:grid!important}
+.ph{display:inline-block;font-family:Montserrat,sans-serif;font-weight:800;font-size:.72em;line-height:1.25;letter-spacing:0;text-transform:none;color:#7a4a00;background:#fff4cf;border:1.5px dashed #d99a1c;border-radius:7px;padding:2px 7px;vertical-align:middle;-webkit-text-fill-color:#7a4a00;text-align:left}
+.fc-p .ph,.ot-price .ph,.wi-total b .ph,.co-due b .ph{font-size:.7em}.fc-tn .ph{font-size:.5em}.wi-p s:has(.ph){text-decoration:none}.ot-price s:has(.ph){text-decoration:none;font-size:.7em}
+.by{display:inline-flex;align-items:center;gap:12px;text-align:left}.by img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2.5px solid var(--blue)}
+.by span{font-size:17px;color:var(--muted)}.by b{color:var(--text)}.by i{display:block;font-style:normal;font-size:12.5px;font-weight:600;color:var(--quiet);margin-top:1px}.by.sm img{width:42px;height:42px}.by.sm span{font-size:15px}
+.trust .tic.b{color:var(--blue)}
+/* drawn work screens */
+.ws{position:absolute;inset:0;display:flex;flex-direction:column;gap:9px;padding:14px;text-align:left;background:linear-gradient(180deg,#fff,#eef4ff);color:#0b1a3c;font-family:Montserrat,sans-serif;font-size:12.5px;line-height:1.35}
+.ws.dark{background:radial-gradient(120% 80% at 50% 0,#2454c9,#0b1a45 75%);color:#fff}
+.ws-h{display:flex;gap:9px;align-items:center;padding-bottom:9px;border-bottom:1px solid #d5e1fa}.ws-h i{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--blue)}.ws-h .lic{color:#fff;width:17px;height:17px}
+.ws-h b{display:block;font-size:13px}.ws-h span{font-size:11px;color:#5a6c96}
+.ws-c{display:flex;flex-direction:column;gap:6px;flex:1;justify-content:center}.ws-c p{max-width:84%;padding:7px 11px;border-radius:15px}.ws-c .in{background:#e2e9f8;border-bottom-left-radius:4px}.ws-c .out{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
+.ws-f{font-weight:800;font-size:11.5px;border-radius:10px;padding:8px 10px;text-align:center;background:#dcf7e6;color:#116b34}
+.ws-call{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px}.ws-call i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);margin-bottom:5px}.ws-call .lic{color:#fff}.ws-call b{font-size:17px}.ws-call span{font-size:11.5px;color:#cfdcff}
+.ws-note{background:rgba(255,255,255,.13);border-radius:12px;padding:9px 11px}.ws-note em{display:block;font-style:normal;font-size:11px;color:#bccfff;margin-bottom:2px}
+.ws-btns{display:flex;justify-content:center;gap:46px}.ws-btns u{width:38px;height:38px;border-radius:50%}.ws-btns .no{background:#e5484d}.ws-btns .yes{background:#22c55e}
+.ws-l{flex:1;display:flex;flex-direction:column;gap:7px;justify-content:center}.ws-l div{display:grid;grid-template-columns:1fr auto;align-items:center;background:#fff;border:1px solid #d5e1fa;border-radius:11px;padding:7px 10px}.ws-l span{grid-row:2;font-size:11px;color:#5a6c96}.ws-l em{grid-row:1/3;grid-column:2;font-style:normal;font-size:11px;font-weight:800;color:#8a5a10}.ws-l .g{color:#15803d}
+.ws-v{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px}.ws-v div{border-radius:12px;background:#33498c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:11px}.ws-v .me{background:#2c69f7}.ws-v i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;background:rgba(255,255,255,.22)}
+.cf-ws{position:relative;display:block;width:100%;height:100%;border-radius:12px;overflow:hidden;background:#fff}.cf-ws .ws{bottom:38px;font-size:11.5px;padding:11px;gap:7px}.cf-cap{position:absolute;left:0;right:0;bottom:0;height:38px;display:grid;place-items:center;background:#0b1a45;color:#fff;font-family:'Lilita One',sans-serif;font-size:16px}
+@media (max-width:420px){.cf-ws .ws{font-size:10.5px;padding:9px}.cf-ws .ws-c p{padding:5px 9px}}
+.pcard .stage{display:block;height:290px}.kv .v{font-size:13.5px;line-height:1.25}.st-t{color:var(--blue)}
+.spn-ic{background:#16a34a}.spn-ic .lic{color:#fff;width:26px;height:26px}
+.mini-ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--card2);flex:none!important}
+.optgrid .opt{justify-content:center;min-height:96px}
+.scan .chips{padding:2px 0 6px}
+.typing{display:flex;gap:9px;justify-content:center;align-items:center;width:110px;height:64px;margin-left:auto;margin-right:auto;border-radius:32px 32px 32px 8px;background:var(--blue)}.typing i{width:12px;height:12px;border-radius:50%;background:#fff;animation:dot 1.1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}@keyframes dot{0%,60%,100%{opacity:.4;transform:none}30%{opacity:1;transform:translateY(-6px)}}
+/* small-card and contrast fixes */
+.nw{white-space:nowrap}.cf-ws .ws-c p:nth-child(n+3){display:none}.st-rar.legendary{color:#8a5a00!important;background:#fff4d6}.mtags span{color:#15803d}
+/* first message */
+.phone{max-width:350px}.msg-to{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid #e6ecf8}.msg-to i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#e6eeff}.msg-to .lic{width:18px;height:18px}.msg-to b{display:block;font-size:14px}.msg-to span{font-size:12px;color:#5a6c96}
+.msg-b{padding:14px}.msg-b p{background:var(--blue);color:#fff;border-radius:20px 20px 5px 20px;padding:13px 15px;font-size:14.5px;line-height:1.5}
+.copy{display:block;margin:8px 0 0 auto;min-height:44px;padding:0 14px;border-radius:12px;font-size:13px;font-weight:700;color:#1d4fd0;background:#eaf1ff}
+.msg-l{position:relative;padding:4px 14px 18px;min-height:150px}.blur{display:flex;flex-direction:column;align-items:flex-end;gap:9px;filter:blur(5px);opacity:.6}.blur u{height:26px;border-radius:14px;background:#9db9f6}
+.lockcard{position:absolute;left:24px;right:24px;top:18px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;background:#fff;border:1.5px solid #c9d8fa;border-radius:16px;padding:14px;box-shadow:0 14px 30px -14px rgba(16,40,110,.5)}.lockcard b{font-size:15px}.lockcard span:not(.ph){font-size:12.5px;color:#5a6c96}.msg-l.open .lockcard{border-color:#8ad9a8}.msg-l.open .lic{color:#16a34a}
+/* checkout bumps */
+.bump-h{font-weight:800;font-size:14px;margin:4px 0 8px}.bump{display:flex;gap:12px;align-items:center;border:2px dashed #9db9f6;background:#f5f8ff;border-radius:14px;padding:12px;margin-bottom:9px;cursor:pointer}.bump:has(:checked){border-style:solid;border-color:var(--blue);background:#e8f0ff}.bump input{width:22px;height:22px;flex:none;accent-color:var(--blue)}.bump-b{flex:1;min-width:0;display:grid;gap:4px;font-size:13px;color:var(--muted);justify-items:start}.bump-b b{font-size:15px;color:var(--text)}.bump-p{font-weight:800;font-size:15px;flex:none}
+.co-due.tot{margin-top:12px}.co-due small{font-family:Montserrat,sans-serif;font-size:13px}.co-ph{display:flex;align-items:center;justify-content:center;gap:8px;min-height:84px;margin-bottom:14px;border:2px dashed #d99a1c;border-radius:14px;background:#fff9e6;color:#7a4a00;font-weight:700;font-size:14px}.co-ph .lic{width:17px;height:17px;color:#7a4a00}
+.ot-c div span{min-width:0}.ot-ic .lic{color:#fff;width:18px;height:18px}.ot-no{background:none;border:0;min-height:44px}
+.checks li{gap:12px;align-items:center}.checks li em{flex:none}.checks .ok{color:#15803d}.checks .you{color:#a16207}
+.num,.hud .lvl,.tag.ai{color:#fff}.tag.ai{background:var(--blue)}
+/* preview picker */
+#pager{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;gap:8px;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#0b1a45}
+#pager button{width:48px;height:44px;border-radius:10px;background:#2c69f7;color:#fff;font-size:18px;font-weight:800}#pager select{flex:1;max-width:340px;min-width:0;height:44px;border-radius:10px;border:0;padding:0 10px;font:700 16px Montserrat,sans-serif;background:#fff;color:#0b1a3c}
+.has-pager .app{padding-bottom:64px}.has-pager .toast{bottom:82px}.has-pager .co{margin-bottom:60px;max-height:calc(92dvh - 60px)}
+:focus-visible{outline:3px solid #0b1a45;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.typing i,.ot-row,.ot-btn,.scan li.on .ck{animation:none}.ot-n{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bgglow"></div>
+<div class="floor" aria-hidden="true"></div>
+<div class="app">
+  <header class="top">
+    <div class="topin">
+      <button class="back" id="back" aria-label="Go back" hidden>&#8249;</button>
+      <div class="logo"><img id="owl" alt="" />Remote Sales HQ</div>
+      <div class="hud" id="hud" hidden><span class="lvl" id="lvl">LVL 1</span><span class="xp" id="xp"><b>0</b> XP</span><span id="streak">&#128293; x0</span></div>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+  </header>
+  <main id="main"></main>
+  <footer>
+    &copy; <span id="yr"></span> Aaron Thomas &middot; <a href="https://remotesaleshq.io/terms">Terms</a> &middot; <a href="https://remotesaleshq.io/privacy">Privacy Policy</a><br />
+    INCOME DISCLAIMER: Results mentioned are not typical. Results vary based on effort, experience and market conditions. This is educational training, not a job offer or a guarantee of income.
+  </footer>
+</div>
+
+<script>
+(function () {
+'use strict';
+
+/* =====================================================================
+   CONFIG - edit this block
+   THE OFFER IS A PLACEHOLDER. Anything left '' or 0 shows on the page as a
+   dashed [PLACEHOLDER] tag. Fill it in here and every page updates.
+     whopPlan : Whop plan id (plan_...). Empty = placeholder checkout, no payment.
+     bumps    : shown on the placeholder checkout. Add or remove rows freely.
+   preview  : true = page picker at the bottom, no tracking, no leads sent.
+              Set to false only when the offer, checkout and lead webhook are in.
+   ===================================================================== */
+var CONFIG = {
+  preview: true,
+  offer: {
+    name: '', price: 0, value: 0, whopPlan: '',
+    line: '',                                   /* one line under the name on the cost page */
+    includes: [                                 /* "What's Included" on the reveal page: [title, line, value] */
+      ['', '', 0], ['', '', 0], ['', '', 0], ['', '', 0]
+    ],
+    bonuses: [['', ''], ['', '']],              /* cost page bonus rows: [title, line] */
+    bumps: [{ name: '', price: 0, line: '' }, { name: '', price: 0, line: '' }, { name: '', price: 0, line: '' }]
+  },
+  upsellsLive: true,                            /* false = checkout goes straight to the confirmation page */
+  upsell1: { name: '', price: 0, compare: 0, whopPlan: '', good: ['', '', ''] },
+  upsell2: { name: '', price: 0, compare: 0, whopPlan: '', good: ['', '', ''] },
+  guaranteeDays: 0,                             /* 0 = placeholder. The site terms say no refunds today: change them before setting this */
+  showGuarantee: true,
+  nextStepUrl: '',                              /* button on the confirmation page (portal login) */
+  leadEndpoint: '',                             /* n8n webhook for opt-ins */
+  pixelId: '',                                  /* Meta pixel, loaded only when preview is false */
+  deal: { price: 4000, rate: 0.10 }             /* example used in the reality math */
+};
+var IMG = /^\/remote/.test(location.pathname) ? '/assets/remote/' : 'img/';
+
+/* ---------------------------------------------------------------- icons */
+function SVG(d){ return '<svg class="lic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
+var ICON = {
+  wallet: SVG('<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>'),
+  door: SVG('<path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.56v16.16a.5.5 0 0 1-.61.49L5 20V5.56a2 2 0 0 1 1.52-1.94l4-1A2 2 0 0 1 13 4.56Z"/>'),
+  palm: SVG('<path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4"/><path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3"/><path d="M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35"/><path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14"/>'),
+  crown: SVG('<path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/>'),
+  sprout: SVG('<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>'),
+  retry: SVG('<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>'),
+  bag: SVG('<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>'),
+  store: SVG('<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/>'),
+  coffee: SVG('<path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/>'),
+  moon: SVG('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'),
+  laptop: SVG('<path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/>'),
+  flame: SVG('<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>'),
+  sun: SVG('<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'),
+  fork: SVG('<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>'),
+  zap: SVG('<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>'),
+  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="#0b3b1f" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/></svg>',
+  rocket: SVG('<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>'),
+  gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>',
+  phoneline: SVG('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>'),
+  mail: SVG('<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>'),
+  clock2: SVG('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'),
+  lock: SVG('<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'),
+  heart: SVG('<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>'),
+  spark: SVG('<path d="M9.94 14.06A2 2 0 0 0 8.5 12.6L2.4 11a.5.5 0 0 1 0-.96L8.5 8.4a2 2 0 0 0 1.44-1.43L11.5.9a.5.5 0 0 1 .96 0L14.06 7a2 2 0 0 0 1.43 1.44l6.1 1.57a.5.5 0 0 1 0 .96l-6.1 1.57a2 2 0 0 0-1.43 1.44L12.46 20a.5.5 0 0 1-.96 0z" transform="translate(0 2)"/>'),
+  check: SVG('<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/>'),
+  star: '<svg class="tic" viewBox="0 0 24 24" fill="#ffc24a" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>',
+  clock: '<svg class="tic" viewBox="0 0 24 24" fill="none" stroke="#7a9cff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  chat: SVG('<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>'),
+  dollar: SVG('<path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>'),
+  laptopT: '<svg class="tic b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v11H5z"/><path d="M2 20h20"/></svg>'
+};
+
+/* ---------------------------------------------------------------- questions */
+var JOBS = {
+  retail: { t: 'Retail or store', ic: '&#128717;&#65039;', msg: 'I work in retail, so helping people figure out what they actually need is my whole day' },
+  server: { t: 'Server or bartender', ic: '&#127869;&#65039;', msg: 'I work in a restaurant, so reading people fast and staying calm when it gets busy is my whole job' },
+  warehouse: { t: 'Warehouse or driving', ic: '&#128230;', msg: 'I work in a warehouse, so showing up on time and hitting a number every shift is normal for me' },
+  office: { t: 'Office or admin', ic: '&#128188;', msg: 'I work in an office, so staying organized and following up with people is what I do all day' },
+  health: { t: 'Healthcare', ic: '&#129658;', msg: 'I work in healthcare, so listening to people when it matters is what I do every day' },
+  trades: { t: 'Trades or construction', ic: '&#128119;', msg: 'I work in construction, so I am used to hard days and talking straight with people' },
+  student: { t: 'Student', ic: '&#127891;', msg: 'I am a student, so I learn fast and I take feedback well' },
+  sales: { t: 'Already in sales', ic: '&#128222;', msg: 'I already work in sales, so I am comfortable on calls and I track my numbers' },
+  other: { t: 'Something else', ic: '&#128172;', msg: 'I talk to people all day at work, and they tell me I am easy to talk to' }
+};
+var Q = [
+  { key: 'goal', pill: 'Question 1 of 5', title: 'What\'s Your <span class="hl">Main Goal</span> With Remote Sales?', sub: 'The AI uses this to pick the right role for you.',
+    opts: [
+      { ic: ICON.wallet, t: 'Consistent side income', s: 'An extra $1k-$3k/mo', tag: 'Side income' },
+      { ic: ICON.door, t: 'Replace my day job', s: 'Fully match my paycheck', tag: 'Replace my job' },
+      { ic: ICON.palm, t: 'Location freedom', s: 'Make \uD83D\uDCB0 from anywhere on earth', tag: 'Freedom' },
+      { ic: ICON.crown, t: 'Uncapped income', s: 'Get paid for what I close, not my hours', tag: 'Uncapped' }
+    ] },
+  { key: 'job', pill: 'Question 2 of 5', title: 'What Do You Do <span class="hl">Right Now</span>?', sub: 'Every job counts. The AI turns it into your first message.',
+    opts: Object.keys(JOBS).map(function (k) { return { ic: JOBS[k].ic, t: JOBS[k].t, s: '', tag: JOBS[k].t, job: k }; }) },
+  { key: 'time', pill: 'Question 3 of 5', title: 'When Could You <span class="hl">Take Calls</span>?', sub: 'Companies need reps at all hours, because their buyers have jobs too.',
+    opts: [
+      { ic: ICON.coffee, t: 'About an hour a day', s: 'Enough to learn the skill and apply', tag: 'About 1 hr/day' },
+      { ic: ICON.moon, t: 'Evenings & weekends', s: 'Around my job. When most buyers are home', tag: 'Evenings' },
+      { ic: ICON.laptop, t: '10 to 20 hours weekly', s: 'Solid focus to build momentum fast', tag: '10-20 hrs/week' },
+      { ic: ICON.flame, t: 'Whatever it takes', s: 'All-in energy. I want this full time', tag: 'All in' }
+    ] },
+  { key: 'industry', pill: 'Question 4 of 5', title: 'Which Kind Of Company Would You <span class="hl">Rather Work With</span>?', sub: 'Every one of these pays people to talk to its buyers.',
+    opts: [
+      { ic: '&#128170;', t: 'Fitness & health', s: 'Coaching and weight loss', tag: 'Fitness & health', ind: 'fitness' },
+      { ic: '&#128200;', t: 'Business coaching', s: 'Helping owners grow', tag: 'Business coaching', ind: 'business' },
+      { ic: '&#128227;', t: 'Marketing agencies', s: 'Ads and websites', tag: 'Marketing agencies', ind: 'agency' },
+      { ic: '&#127968;', t: 'Real estate', s: 'Investing programs', tag: 'Real estate', ind: 'realestate' },
+      { ic: '&#128185;', t: 'Trading education', s: 'Stock and trading programs', tag: 'Trading education', ind: 'trading' },
+      { ic: '&#129309;', t: 'Sobriety & recovery', s: 'Helping people quit drinking', tag: 'Sobriety & recovery', ind: 'recovery' },
+      { ic: '&#127909;', t: 'Creators & YouTube', s: 'Content programs', tag: 'Creators & YouTube', ind: 'creator' },
+      { ic: '&#10084;&#65039;', t: 'Dating & marriage', s: 'Relationship coaching', tag: 'Dating & marriage', ind: 'dating' },
+      { ic: '&#127922;', t: 'Not sure, match me', s: 'Let the AI pick from everything', tag: 'Open to anything', ind: 'any' }
+    ] },
+  { key: 'income', pill: 'Question 5 of 5 - the big one', title: 'What Monthly Income Would Feel Like A <span class="hl">Win</span>?', sub: 'Be honest. The AI is about to show you the math.',
+    opts: [
+      { ic: '&#128181;', t: '$3,000 / month', s: 'A serious side income', tag: '$3,000/mo', goal: 3000 },
+      { ic: '&#128640;', t: '$5,000 / month', s: 'Goodbye, day job', tag: '$5,000/mo', goal: 5000 },
+      { ic: '&#128142;', t: '$10,000 / month', s: 'A real career', tag: '$10,000/mo', goal: 10000 },
+      { ic: '&#128081;', t: '$20,000+ / month', s: 'Top rep territory', tag: '$20,000/mo', goal: 20000 }
+    ] },
+  { key: 'why', pill: 'Your big why', title: 'What Changes When You Hit <span class="hl">{amount} A Month</span>?', sub: 'What\'s the real reason you want this?',
+    opts: [
+      { ic: '&#128737;&#65039;', t: 'No more money stress', s: 'Bills paid without checking my account', tag: 'Money stress' },
+      { ic: '&#9200;', t: 'Leave my 9-to-5 behind', s: 'No commute, no clocking in', tag: 'Quit 9-to-5' },
+      { ic: '&#128106;', t: 'Take care of my family', s: 'Never say "we can\'t afford that"', tag: 'Family' },
+      { ic: '&#127942;', t: 'Prove I could do it', s: 'Show everyone who doubted me', tag: 'Prove it' }
+    ] },
+  { key: 'reward', pill: 'The first win', title: 'How Will You <span class="hl">Reward Yourself</span>?', sub: 'When your first commission lands, what\'s step one?',
+    opts: [
+      { ic: '&#9992;&#65039;', t: 'Book a real vacation', s: 'And bring the laptop', tag: 'Travel' },
+      { ic: '&#127873;', t: 'Spoil the people I love', s: 'Dinners and gifts without checking prices', tag: 'Generosity' },
+      { ic: '&#128717;&#65039;', t: 'Buy the thing I keep putting off', s: 'Finally', tag: 'Treat' },
+      { ic: '&#128274;', t: 'Lock it into savings', s: 'Kill debt, build a safety net', tag: 'Security' }
+    ] }
+];
+var GOAL_LINE = {
+  'Side income': 'Many of these buyers can only talk after work, so evening reps can fit this around a day job.',
+  'Replace my job': 'These companies already have the buyers. They need people who can talk to them.',
+  'Freedom': 'These companies run online, so the calls happen wherever you have a laptop and wifi.',
+  'Uncapped': 'You get paid a share of every sale you are part of, so your income follows your results.'
+};
+
+/* ---------------------------------------------------------------- roles x industries */
+var ROLES = [
+  { id: 'dm', name: 'DM Setter', cat: 'Chat role', how: 'Instagram DMs', start: 'No experience needed', job: 'Book the call', time: 'Flexible hours', ease: 3, eve: 1, why: 'People message the company. You reply, ask a few questions and book them a call.' },
+  { id: 'phone', name: 'Phone Setter', cat: 'Phone role', how: 'Short phone calls', start: 'No experience needed', job: 'Book the call', time: 'Set shifts', ease: 3, eve: 1, why: 'Someone fills out a form. You call them back, hear them out and book them with a closer.' },
+  { id: 'follow', name: 'Follow-Up Setter', cat: 'Text role', how: 'Texts and calls', start: 'No experience needed', job: 'Bring leads back', time: 'Evenings work well', ease: 3, eve: 2, why: 'Old leads went quiet. You check in, find out what changed and get them back on the calendar.' },
+  { id: 'renew', name: 'Renewals Rep', cat: 'Client role', how: 'Chat and calls', start: 'People skills first', job: 'Keep clients going', time: 'Daytime hours', ease: 2, eve: 0, why: 'You check in with happy clients and help them pick their next step with the company.' },
+  { id: 'closer', name: 'High-Ticket Closer', cat: 'Video role', how: 'Booked video calls', start: 'Some sales helps', job: 'Close the sale', time: 'Booked calls only', ease: 1, eve: 1, why: 'The call is already booked. You find out if the program fits, answer questions and take the payment.' }
+];
+var INDS = [
+  { id: 'fitness', label: 'Fitness & health', co: 'fitness coaching', lead: 'I\'ve tried 3 diets and nothing sticks', ask: 'That\'s frustrating. What usually makes it fall apart?', win: 'down 12 lbs' },
+  { id: 'business', label: 'Business coaching', co: 'business coaching', lead: 'I\'m stuck at the same revenue every month', ask: 'How long has it been stuck there?', win: 'first $20k month' },
+  { id: 'agency', label: 'Marketing agencies', co: 'marketing', lead: 'My website gets no calls', ask: 'How are you getting customers right now?', win: '14 new calls' },
+  { id: 'realestate', label: 'Real estate', co: 'real estate education', lead: 'I want my first rental but I\'m scared to pick wrong', ask: 'Makes sense. What have you looked at so far?', win: 'first rental closed' },
+  { id: 'trading', label: 'Trading education', co: 'trading education', lead: 'I keep watching videos and still feel lost', ask: 'What part feels the most confusing?', win: 'sticking to a plan' },
+  { id: 'recovery', label: 'Sobriety & recovery', co: 'sobriety coaching', lead: 'I want to stop drinking but I can\'t do it alone', ask: 'Thank you for telling me. What made today the day?', win: '60 days sober' },
+  { id: 'creator', label: 'Creators & YouTube', co: 'YouTube coaching', lead: 'I post every week and nobody watches', ask: 'What have you been posting about?', win: 'first 1,000 subs' },
+  { id: 'dating', label: 'Dating & marriage', co: 'relationship coaching', lead: 'We argue about the same thing every week', ask: 'That sounds exhausting. What does it start with?', win: 'talking again' }
+];
+var P = [];
+ROLES.forEach(function (r) { INDS.forEach(function (n) { P.push({ id: r.id + '-' + n.id, role: r, ind: n, name: r.name, ease: r.ease }); }); });
+
+/* one drawn "work screen" per role, filled with the industry's own conversation */
+function workScreen(p) {
+  var n = p.ind, r = p.role.id;
+  var head = function (ic, t, s) { return '<div class="ws-h"><i>' + ic + '</i><div><b>' + t + '</b><span>' + s + '</span></div></div>'; };
+  if (r === 'dm') return '<div class="ws">' + head(ICON.chat, 'New message', n.label) + '<div class="ws-c"><p class="in">' + n.lead + '</p><p class="out">' + n.ask + '</p><p class="in">Honestly, I need help with it</p><p class="out">Want to hop on a quick call with the team?</p></div><div class="ws-f ok">&#10003; Call booked, Thursday 6 PM</div></div>';
+  if (r === 'phone') return '<div class="ws dark"><div class="ws-call"><i>' + ICON.phoneline + '</i><b>Inbound lead</b><span>' + n.label + ' &middot; filled out the form 2 min ago</span></div><div class="ws-note"><em>What they wrote</em>&ldquo;' + n.lead + '&rdquo;</div><div class="ws-btns"><u class="no"></u><u class="yes"></u></div></div>';
+  if (r === 'follow') return '<div class="ws">' + head(ICON.retry, 'Follow-ups today', n.label) + '<div class="ws-l"><div><b>Marcus</b><span>Day 2 &middot; replied</span><em class="g">Warm</em></div><div><b>Dana</b><span>Day 4 &middot; asked about price</span><em class="g">Warm</em></div><div><b>Chris</b><span>Day 7 &middot; check in tonight</span><em>To do</em></div></div><div class="ws-f ok">&#10003; Dana is back on the calendar</div></div>';
+  if (r === 'renew') return '<div class="ws">' + head(ICON.heart, 'Client check-in', n.label) + '<div class="ws-c"><p class="in">Update: ' + n.win + '!</p><p class="out">Love that. What do you want to go after next?</p><p class="in">I don\'t want to stop now</p><p class="out">Let\'s map out the next 90 days</p></div><div class="ws-f ok">&#10003; Client renewed</div></div>';
+  return '<div class="ws dark"><div class="ws-v"><div><i>J</i><span>Jordan, buyer</span></div><div class="me"><i>You</i><span>At home</span></div></div><div class="ws-note"><em>On the call</em>&ldquo;' + n.lead + '&rdquo;</div><div class="ws-f ok">&#10003; Payment link sent</div></div>';
+}
+
+/* the free message: written from their job, role and industry */
+function firstMessage(p) {
+  var a = (S.answers || [])[1], k = a == null ? 'other' : Q[1].opts[a].job;
+  var me = (S.lead && S.lead.firstName) || 'Alex', n = p.ind.co, art = /^[aeiou]/i.test(n) ? 'an ' : 'a ';
+  return 'Hey [Name], I saw you run ' + art + n + ' company and I\'d love to be your next ' + p.role.name.toLowerCase().replace('dm', 'DM') + '. I\'m ' + me + '. ' + JOBS[k].msg + '.' +
+    (k === 'sales' ? ' ' : ' I\'m new to remote sales, but I\'m coachable and I follow up. ') +
+    'I recorded a 60-second video on why I\'d be a good fit. Can I send it over?';
+}
+
+/* ---------------------------------------------------------------- state */
+var LS = 'rshq_get_hired_v1', S = load(), HOLD_MS = 72 * 60 * 60 * 1000;
+function load() { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } }
+function save() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} }
+var qs = new URLSearchParams(location.search), TEST = CONFIG.preview;
+(function () { var got = {}, any = false; ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'fbclid'].forEach(function (k) { var v = qs.get(k); if (v) { got[k] = v; any = true; } }); if (any) { S.utm = got; save(); } })();
+document.getElementById('yr').textContent = new Date().getFullYear();
+document.getElementById('owl').src = IMG + 'owl.png';
+if (!CONFIG.preview && CONFIG.pixelId) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', CONFIG.pixelId); fbq('track', 'PageView');
+}
+
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function money(n) { return '$' + Number(n).toLocaleString('en-US'); }
+function px(ev, data) { try { if (window.fbq && !TEST) fbq('trackCustom', ev, data || {}); } catch (e) {} }
+function pxStd(ev, data) { try { if (window.fbq && !TEST) fbq('track', ev, data || {}); } catch (e) {} }
+
+
+var $main = document.getElementById('main');
+var $back = document.getElementById('back');
+var $bar = document.getElementById('bar');
+var $streak = document.getElementById('streak');
+var $hud = document.getElementById('hud'), $lvl = document.getElementById('lvl'), $xp = document.getElementById('xp');
+var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function () { if (REDUCED) return; for (var i = 0; i < 14; i++) { var d = document.createElement('i'); d.className = 'spark'; d.style.left = (Math.random() * 100) + 'vw'; d.style.bottom = (-5 - Math.random() * 10) + 'vh'; d.style.animationDuration = (6 + Math.random() * 8) + 's'; d.style.animationDelay = (-Math.random() * 12) + 's'; document.body.appendChild(d); } })();
+var toastQ = [], toastBusy = false;
+function toast(ic, label, text) { toastQ.push([ic, label, text]); if (!toastBusy) nextToast(); }
+function nextToast() {
+  var t = toastQ.shift(); if (!t) { toastBusy = false; return; } toastBusy = true;
+  var el = document.createElement('div'); el.className = 'toast';
+  el.innerHTML = '<span class="ti">' + t[0] + '</span><span><div class="tl">' + t[1] + '</div><div class="tt">' + esc(t[2]) + '</div></span>';
+  document.body.appendChild(el); setTimeout(function () { el.remove(); nextToast(); }, 2600);
+}
+function floatXP(txt) { var el = document.createElement('div'); el.className = 'xpfloat'; el.textContent = txt; document.body.appendChild(el); setTimeout(function () { el.remove(); }, 1000); }
+function bump(el) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+function confetti() {
+  if (REDUCED) return;
+  var c = document.createElement('canvas'); c.className = 'confetti'; c.width = innerWidth; c.height = innerHeight; document.body.appendChild(c);
+  var x = c.getContext('2d'), cols = ['#2c6cf7', '#4c7eff', '#ffc24a', '#2fd480', '#ffffff', '#95BF47'], ps = [];
+  for (var i = 0; i < 160; i++) ps.push({ x: c.width / 2 + (Math.random() - .5) * 140, y: c.height * .32, vx: (Math.random() - .5) * 15, vy: -Math.random() * 15 - 4, s: 5 + Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: cols[i % cols.length] });
+  var t0 = performance.now();
+  (function f(t) {
+    x.clearRect(0, 0, c.width, c.height);
+    ps.forEach(function (p) { p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); });
+    if (t - t0 < 2800) requestAnimationFrame(f); else c.remove();
+  })(t0);
+}
+
+/* --------------------------------------------------------------- sound effects
+   Generated in the browser, no audio files. Browsers only allow sound after the first tap,
+   so a blocked sound is dropped instead of playing late (the jackpot waits for the first tap).
+   VOLUME is the one number to change to make everything louder or quieter. */
+var SFX = (function () {
+  var VOLUME = 3.2;
+  var ctx = null, out = null, unlocked = false, silent = null;
+  function ac() {
+    if (!ctx) {
+      var C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+      ctx = new C(); out = ctx.createGain(); out.gain.value = VOLUME; out.connect(ctx.destination);
+    }
+    return ctx;
+  }
+  function play(fn, wait) {
+    try {
+      var c = ac(); if (!c) return;
+      if (c.state === 'running') { fn(); return; }
+      var t0 = Date.now();
+      c.resume().then(function () { if (wait || Date.now() - t0 < 1000) fn(); }).catch(function () {});
+    } catch (e) {}
+  }
+  function note(freq, at, dur, type, vol, to) {
+    var t = ctx.currentTime + at, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+    g.gain.setValueAtTime(1e-4, t); g.gain.exponentialRampToValueAtTime(vol, t + .006); g.gain.exponentialRampToValueAtTime(1e-4, t + dur);
+    o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + .03);
+  }
+  function ding(at, k) { note(988 * k, at, .07, 'square', .03); note(1319 * k, at + .07, .34, 'square', .03); }
+  /* a silent looping clip makes iPhones play the sounds even with the ringer switch off */
+  function silentWav() {
+    var b = new ArrayBuffer(1644), v = new DataView(b);
+    function s(o, x) { for (var i = 0; i < x.length; i++) v.setUint8(o + i, x.charCodeAt(i)); }
+    s(0, 'RIFF'); v.setUint32(4, 1636, true); s(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, 8000, true); v.setUint32(28, 16000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); s(36, 'data'); v.setUint32(40, 1600, true);
+    return URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
+  }
+  var EV = ['touchend', 'pointerdown', 'keydown'];
+  function unlock() {
+    if (!unlocked) {
+      unlocked = true;
+      try {
+        var c = ac();
+        if (c) { c.resume(); var n = c.createBufferSource(); n.buffer = c.createBuffer(1, 1, 22050); n.connect(c.destination); n.start(0); }
+        silent = silent || new Audio(silentWav()); silent.loop = true; silent.volume = .01; silent.setAttribute('playsinline', '');
+        silent.play().then(function () { EV.forEach(function (e) { window.removeEventListener(e, unlock); }); }).catch(function () { unlocked = false; });
+      } catch (e) {}
+    }
+  }
+  EV.forEach(function (e) { window.addEventListener(e, unlock, { passive: true }); });
+  return {
+    tap: function () { play(function () { note(520, 0, .06, 'sine', .06, 820); }); },
+    coin: function () { play(function () { ding(0, 1); }); },
+    tick: function () { play(function () { note(2000 + 300 * Math.random(), 0, .02, 'triangle', .03); }); },
+    spin: function (ms) { play(function () { for (var t = 0, gap = .035; t < ms / 1000; t += gap, gap *= 1.07) note(1800 + 400 * Math.random(), t, .02, 'triangle', .028); }); },
+    clunk: function () { play(function () { note(200, 0, .14, 'sine', .14, 80); ding(.04, 1.06); }); },
+    levelUp: function () { play(function () { note(330, 0, .25, 'sine', .06, 1320); }); },
+    jackpot: function () {
+      play(function () {
+        [523, 659, 784, 1047, 1319, 1568].forEach(function (f, i) { note(f, .07 * i, .2, 'square', .035); });
+        note(2093, .44, .5, 'triangle', .05);
+        for (var i = 0; i < 8; i++) ding(.5 + .085 * i, .9 + .3 * Math.random());
+      }, true);
+    }
+  };
+})();
+
+/* every answer and button makes a sound ("Next role" has its own spin) */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.opt, .cta, .btn2, .ot-btn, #back');
+  if (b && !b.disabled && b.id !== 'nextp') SFX.tap();
+}, true);
+
+
+/* ---------------------------------------------------------------- form checks */
+function showErr(id, msg) { var el = document.getElementById(id); if (!el) return; el.textContent = msg || ''; el.style.display = msg ? 'block' : 'none'; }
+
+var DISPOSABLE = 'mailinator.com guerrillamail.com guerrillamail.info grr.la sharklasers.com 10minutemail.com tempmail.com temp-mail.org yopmail.com throwawaymail.com trashmail.com getnada.com maildrop.cc dispostable.com fakeinbox.com example.com test.com'.split(' ');
+function checkEmail(raw) {
+  var s = String(raw || '').trim().toLowerCase();
+  var m = /^([a-z0-9._%+'\-]+)@((?:[a-z0-9](?:[a-z0-9\-]*[a-z0-9])?\.)+[a-z]{2,})$/.exec(s);
+  if (!m) return { ok: false, error: 'That email doesn\'t look right. Check it and try again.' };
+  if (/^(test|testing|asdf|qwerty|fake|none|noemail|1234|12345|123456)\d*$/.test(m[1])) return { ok: false, error: 'Use your real email so we can send your message.' };
+  if (DISPOSABLE.indexOf(m[2]) >= 0) return { ok: false, error: 'Use your real email so we can send your message.' };
+  return { ok: true, value: s };
+}
+function checkPhone(raw, cc) {
+  var s = String(raw || '').trim();
+  var BAD = 'That number isn\'t valid. Enter your real mobile number.';
+  if (!s || !/^\+?[\d\s().\-]+$/.test(s)) return { ok: false, error: BAD };
+  var d = s.replace(/\D/g, '');
+  if (/(\d)\1{6}/.test(d)) return { ok: false, error: BAD };
+  var intl = s.charAt(0) === '+' || (cc && cc !== '+1');
+  if (intl) {
+    var full = s.charAt(0) === '+' ? d : (cc.replace('+', '') + d);
+    if (full.length < 9 || full.length > 15) return { ok: false, error: BAD };
+    return { ok: true, value: '+' + full };
+  }
+  if (d.length === 11 && d.charAt(0) === '1') d = d.slice(1);
+  if (d.length !== 10) return { ok: false, error: BAD };
+  var area = d.slice(0, 3), mid = d.slice(3, 6);
+  if (/^(800|833|844|855|866|877|888|900)$/.test(area)) return { ok: false, error: 'Enter a mobile number, not a toll-free number.' };
+  if (/^[01]/.test(area) || /^[01]/.test(mid) || area.charAt(1) === '9') return { ok: false, error: BAD };
+  return { ok: true, value: '+1' + d };
+}
+
+
+/* ---------------------------------------------------------------- offer placeholders */
+function ph(label) { return '<span class="ph">' + label + '</span>'; }
+function val(v, label) { return v ? esc(v) : ph(label); }
+function cash(n, label) { return n > 0 ? money(n) : ph(label || '$XX'); }
+function offerName() { return val(CONFIG.offer.name, 'OFFER NAME'); }
+function days() { return CONFIG.guaranteeDays > 0 ? String(CONFIG.guaranteeDays) : 'XX'; }
+
+/* ================================================================ PAGES */
+var STEPS = ['hero', 'calibrate', 'q0', 'q1', 'q2', 'dayinlife', 'q3', 'howpaid', 'advantage', 'network', 'q4', 'q5', 'q6', 'reality', 'didyouknow', 'plan', 'cost', 'guarantee', 'scan', 'roles', 'email', 'build', 'reveal'];
+if (!CONFIG.showGuarantee) STEPS.splice(STEPS.indexOf('guarantee'), 1);
+var AFTER = ['upsell-1', 'upsell-2', 'confirmed'];
+var ALL = STEPS.concat(AFTER);
+var TITLES = { hero: 'Start page', calibrate: 'Quiz intro', q0: 'Q1 Goal', q1: 'Q2 Current job', q2: 'Q3 Time', dayinlife: 'Day in the life', q3: 'Q4 Industry', howpaid: 'How reps get paid', advantage: 'Business vs remote sales', network: 'Student wins', q4: 'Q5 Income goal', q5: 'Big why', q6: 'Reward', reality: 'Reality check math', didyouknow: 'Did you know', plan: 'Game plan', cost: 'Full cost', guarantee: 'Guarantee', scan: 'AI matching', roles: 'Role cards', email: 'Opt-in', build: 'AI writing', reveal: 'Reveal + offer', 'upsell-1': 'Upsell 1', 'upsell-2': 'Upsell 2', confirmed: 'Confirmation' };
+var NOBACK = { hero: 1, scan: 1, build: 1, reveal: 1 };
+
+/* a plan not claimed by its deadline is wiped and the quiz starts over */
+if (S.lead && !S.paid && S.leadAt && Date.now() >= S.leadAt + HOLD_MS) {
+  ['roleId', 'lead', 'leadAt', 'answers', 'ach'].forEach(function (k) { delete S[k]; }); save();
+}
+S.answers = S.answers || [null, null, null, null, null, null, null];
+var step = 'hero', pIndex = 0;
+
+function go(s) {
+  step = s;
+  if (CONFIG.preview || AFTER.indexOf(s) >= 0) { try { history.replaceState(null, '', '#' + s); } catch (e) {} }
+  render(); window.scrollTo(0, 0);
+}
+function next() { go(STEPS[STEPS.indexOf(step) + 1]); }
+$back.onclick = function () { var i = STEPS.indexOf(step); if (i > 0 && !NOBACK[step]) go(STEPS[i - 1]); };
+window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (ALL.indexOf(h) >= 0 && h !== step && (CONFIG.preview || S.paid)) go(h); });
+
+function goal() { var a = S.answers[4]; return a == null ? 5000 : Q[4].opts[a].goal; }
+function tag(i) { var a = S.answers[i]; return a == null ? null : Q[i].opts[a].tag; }
+function tags() { var out = []; for (var i = 0; i < Q.length; i++) { var t = tag(i); if (t) out.push(t); } return out; }
+
+/* scores every role from the answers. The label on the card is this score, nothing invented. */
+function ranked() {
+  var iA = S.answers[3], ind = iA == null ? 'any' : Q[3].opts[iA].ind;
+  var jA = S.answers[1], inSales = jA != null && Q[1].opts[jA].job === 'sales';
+  var tA = S.answers[2];
+  var list = P.map(function (p, k) {
+    var score = 0, why = [];
+    if (ind !== 'any' && p.ind.id === ind) { score += 100; why.push(p.ind.label); }
+    if (!inSales && p.ease === 3) { score += 20; why.push('Beginner-friendly'); }
+    if (inSales) { score += (4 - p.ease) * 8; if (p.ease === 1) why.push('Uses your experience'); }
+    if (tA != null && tA <= 1 && p.role.eve) { score += p.role.eve * 5; why.push('Fits your time'); }
+    if (tA === 3 && p.role.id === 'phone') { score += 8; why.push('Full shifts available'); }
+    return { p: p, k: k, score: score, why: why, match: ind === 'any' || p.ind.id === ind };
+  });
+  list.sort(function (a, b) { return b.score - a.score || a.k - b.k; });
+  return list;
+}
+function role() { for (var i = 0; i < P.length; i++) if (P[i].id === S.roleId) return P[i]; return ranked()[0].p; }
+
+var ACH = { q1: ['&#127919;', 'Goal Locked In'], dayinlife: ['&#9889;', 'Speed Runner'], howpaid: ['&#129517;', 'Industry Chosen'], reality: ['&#128176;', 'Big Dreamer'], scan: ['&#129504;', 'Profile Complete'], email: ['&#128737;&#65039;', 'Role Locked In'], reveal: ['&#127942;', 'First Message Unlocked'] };
+var lastI = -1, lastXp = 0, lastLvl = 1;
+function game(i, answered) {
+  var xp = answered * 100 + i * 25, lvl = 1 + Math.floor(i / 4);
+  $lvl.textContent = 'LVL ' + lvl; $xp.innerHTML = '<b>' + xp.toLocaleString('en-US') + '</b> XP';
+  if (lastI >= 0 && i > lastI) {
+    if (xp > lastXp) { floatXP('+' + (xp - lastXp) + ' XP'); bump($xp); }
+    if (lvl > lastLvl) { toast('&#11014;&#65039;', 'LEVEL UP', 'You reached level ' + lvl); bump($lvl); }
+    var a = ACH[step]; S.ach = S.ach || {};
+    if (a && !S.ach[step]) { S.ach[step] = 1; save(); toast(a[0], 'ACHIEVEMENT UNLOCKED', a[1]); }
+  }
+  lastI = i; lastXp = xp; lastLvl = lvl;
+}
+
+var cfTimer = null, SCREENS = { hero: hero, calibrate: calibrate, dayinlife: dayinlife, howpaid: howpaid, advantage: advantage, network: network, reality: reality, didyouknow: didyouknow, plan: plan, cost: cost, guarantee: guarantee, scan: scan, roles: roles, email: email, build: build, reveal: reveal, 'upsell-1': upsell1, 'upsell-2': upsell2, confirmed: confirmed };
+function render() {
+  var i = STEPS.indexOf(step), after = i < 0;
+  $bar.style.width = after ? '100%' : Math.round(i / (STEPS.length - 1) * 100) + '%';
+  $back.hidden = after || !!NOBACK[step] || i <= 0;
+  var streak = S.answers.filter(function (a) { return a != null; }).length;
+  $hud.hidden = after || step === 'hero';
+  $streak.innerHTML = '&#128293; x' + streak;
+  document.onkeydown = null; clearInterval(cfTimer);
+  document.querySelector('footer').hidden = step !== 'hero';
+  var sh = document.getElementById('coSheet'); if (sh) { sh.remove(); document.body.style.overflow = ''; }
+  if (!after) game(i, streak);
+  px('SalesQuizStep', { step: step, n: ALL.indexOf(step) + 1 });
+  if (/^q\d$/.test(step)) renderQ(Number(step.slice(1))); else SCREENS[step]();
+  pager();
+}
+function screen(html) { $main.innerHTML = '<div class="screen">' + html + '</div>'; }
+function cta(label, id) { return '<button class="cta" id="' + (id || 'next') + '">' + label + ' <span class="arr">&rarr;</span></button>'; }
+function bindNext(fn) { var b = document.getElementById('next'); if (b) b.onclick = fn || next; }
+function byAaron(small) { return '<div class="by' + (small ? ' sm' : '') + '"><img src="' + IMG + 'aaron.jpg" alt="Aaron Thomas" width="52" height="52" /><span>with <b>Aaron Thomas</b><i>200+ reps trained and hired</i></span></div>'; }
+
+/* 1 */
+function hero() {
+  var pick = ['dm-fitness', 'closer-business', 'follow-realestate', 'phone-recovery', 'renew-creator', 'dm-agency', 'closer-dating'].map(function (id) { return P.filter(function (p) { return p.id === id; })[0]; });
+  screen('<div class="center">' + byAaron() + '<div class="mt16"><span class="pill">Get Hired With AI</span></div>' +
+    '<h1 class="mt16">AI Builds Your <span class="hl">Remote Sales Plan</span> <span class="nw">(Before You Pay)</span></h1>' +
+    '<p class="sub">Answer a few quick questions. The AI matches you with a remote sales role that <b>fits your life</b>, and writes the first message you send to get hired. <span class="hlt">Read it before you pay a single cent.</span></p>' +
+    '<div class="cf" id="cf"><div class="cf-stage">' + pick.map(function (p, k) { return '<button class="cf-card" data-k="' + k + '" aria-label="' + p.name + ', ' + esc(p.ind.label) + '"><span class="cf-frame"><span class="cf-ws">' + workScreen(p) + '<span class="cf-cap">' + p.name + '</span></span></span></button>'; }).join('') + '</div><div class="cf-dots">' + pick.map(function (p, k) { return '<button class="cf-dot" data-k="' + k + '" aria-label="Show role ' + (k + 1) + '"></button>'; }).join('') + '</div></div>' +
+    '<div class="mt24">' + cta('Build My Plan') + '</div>' +
+    '<div class="trust"><span>' + ICON.laptopT + 'Work from anywhere</span><span>' + ICON.star + 'No experience needed</span><span>' + ICON.clock + 'About 2 minutes</span></div>' +
+    '<p class="fine">No card needed to see your plan</p></div>');
+  bindNext(); coverflow();
+}
+function coverflow() {
+  var root = document.getElementById('cf'); if (!root) return;
+  var cards = root.querySelectorAll('.cf-card'), dots = root.querySelectorAll('.cf-dot'), n = cards.length, cur = 0, paused = false;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function lay() {
+    Array.prototype.forEach.call(cards, function (c, k) {
+      var d = k - cur; if (d > n / 2) d -= n; if (d < -n / 2) d += n;
+      var a = Math.abs(d), sg = d < 0 ? -1 : 1;
+      c.style.transform = 'translate(-50%,-50%) translateX(' + (d * 56) + '%) translateZ(' + (-a * 130) + 'px) rotateY(' + (a ? -sg * 16 : 0) + 'deg) scale(' + (a ? Math.max(0.62, 0.9 - (a - 1) * 0.12) : 1) + ')';
+      c.style.opacity = a === 0 ? 1 : a === 1 ? 0.92 : a === 2 ? 0.6 : 0; c.style.filter = a ? 'brightness(.93) saturate(.9)' : 'none';
+      c.style.zIndex = 20 - a;
+      c.style.pointerEvents = a > 2 ? 'none' : 'auto';
+      c.classList.toggle('on', a === 0);
+    });
+    Array.prototype.forEach.call(dots, function (d, k) { d.classList.toggle('on', k === cur); });
+  }
+  function go(k) { cur = (k + n) % n; lay(); }
+  Array.prototype.forEach.call(cards, function (c) { c.onclick = function () { go(+c.getAttribute('data-k')); restart(); }; });
+  Array.prototype.forEach.call(dots, function (d) { d.onclick = function () { go(+d.getAttribute('data-k')); restart(); }; });
+  root.onmouseenter = function () { paused = true; }; root.onmouseleave = function () { paused = false; };
+  var x0 = null;
+  root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; paused = true; }, { passive: true });
+  root.addEventListener('touchend', function (e) { if (x0 != null) { var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 35) go(cur + (dx < 0 ? 1 : -1)); } x0 = null; paused = false; restart(); }, { passive: true });
+  function restart() { clearInterval(cfTimer); if (!reduce) cfTimer = setInterval(function () { if (!paused && document.getElementById('cf')) go(cur + 1); }, 2400); }
+  lay(); restart();
+}
+
+/* 2 */
+function calibrate() {
+  screen('<div class="center"><span class="pill">Quick matching</span><h2 class="mt16">Before The AI Starts <span class="hl">Building Your Plan</span></h2>' +
+    '<p class="sub">It needs <b>a few quick answers</b> about your goals and your situation. No typing. Just tap.</p>' +
+    '<div class="circles"><span class="c1">GOALS</span><span class="c2">SKILLS</span><span class="c3">TIME</span><span class="c4">INTERESTS</span><div class="you">YOU</div></div>' + cta('Start The Quiz') + '</div>');
+  bindNext();
+}
+/* questions */
+function renderQ(n) {
+  var q = Q[n];
+  screen('<div class="center"><span class="pill">' + q.pill + '</span><h2 class="mt16">' + q.title.replace('{amount}', money(goal())) + '</h2><p class="sub">' + q.sub + '</p></div><div class="' + (q.opts.length > 5 ? 'optgrid' : 'stack') + ' mt20">' +
+    q.opts.map(function (o, k) { return '<button class="opt' + (S.answers[n] === k ? ' sel' : '') + '" data-k="' + k + '"><span class="ic">' + o.ic + '</span><span><div class="t">' + esc(o.t) + '</div>' + (o.s ? '<div class="s">' + esc(o.s) + '</div>' : '') + '</span><span class="k">' + (k + 1) + '</span></button>'; }).join('') + '</div>');
+  var btns = $main.querySelectorAll('.opt'), done = false;
+  Array.prototype.forEach.call(btns, function (b) {
+    b.onclick = function () {
+      if (done) return; done = true;
+      var k = Number(b.getAttribute('data-k')); if (S.answers[n] !== k) { delete S.roleId; pIndex = 0; }
+      S.answers[n] = k; save();
+      Array.prototype.forEach.call(btns, function (x) { x.classList.toggle('sel', x === b); });
+      var at = step; setTimeout(function () { if (step === at) next(); }, 220);
+    };
+  });
+  document.onkeydown = function (e) { if (e.metaKey || e.ctrlKey || e.altKey) return; var d = parseInt(e.key, 10); if (d >= 1 && d <= btns.length) btns[d - 1].click(); };
+}
+/* day in the life */
+function dayinlife() {
+  var c = money(CONFIG.deal.price * CONFIG.deal.rate);
+  screen('<div class="center"><h2 class="dl-h"><span class="dl-e">&#127965;&#65039;</span> Imagine Working <span class="hl">Without A Commute.</span></h2><p class="sub">A typical Tuesday as a remote rep:</p></div><div class="dl mt20">' +
+    '<div class="dl-card"><div class="dl-ic">' + ICON.sun + '</div><div class="dl-b"><div class="dl-t"><b>9:15 AM</b><i></i>AT HOME</div><div class="dl-m">Coffee, laptop, calendar.</div><div class="dl-s">Three people already booked a time to talk to you.</div></div></div>' +
+    '<div class="dl-card"><div class="dl-ic">' + ICON.fork + '</div><div class="dl-b"><div class="dl-t"><b>1:30 PM</b><i></i>LONG LUNCH</div><div class="dl-m">Catching up with a friend @ Starbucks.</div><div class="dl-s">No manager walking past your desk.</div></div></div>' +
+    '<div class="dl-card"><div class="dl-ic">' + ICON.zap + '</div><div class="dl-b"><div class="dl-t"><b>4:45 PM</b><i></i>LAST CALL</div><div class="dl-m">The buyer says yes. Your phone buzzes.</div><div class="dl-n"><div class="dl-app">' + ICON.phone + '</div><div><div class="dl-ns">(1) new notification</div><div class="dl-nt">Deal closed. <span>+' + c + ' commission.</span></div></div></div></div></div></div>' +
+    '<div class="dl-call mt20">No more getting paid the same for a great day and a slow one &ndash; you own <span>a skill that pays you per sale.</span></div><div class="mt20">' + cta('Show Me How This Works') + '</div>');
+  bindNext();
+}
+/* how reps get paid */
+function howpaid() {
+  var d = CONFIG.deal, c = d.price * d.rate;
+  screen('<div class="center"><span class="pill">How do I earn?</span><h2 class="mt16">How Remote Sales Works, <span class="hl">In Plain English</span></h2></div><div class="stack mt20">' +
+    '<div class="card"><div class="row"><div class="num">1</div><div><div class="t">Someone asks for help</div><div class="s">They see a company\'s ad and fill out a form. No cold calling. They came to you.</div></div></div></div>' +
+    '<div class="card"><div class="row"><div class="num">2</div><div><div class="t">You talk to them</div><div class="s">By chat, phone or video. You ask questions and find out if the program is right for them.</div></div></div></div>' +
+    '<div class="card"><div class="row"><div class="num">3</div><div><div class="t">They join, you get paid</div><div class="s">Example math: a ' + money(d.price) + ' program at ' + Math.round(d.rate * 100) + '% commission is ' + money(c) + ' for you from one sale.</div></div></div></div>' +
+    '</div><div class="spn-l mt20">What a commission notification looks like</div><div class="spn"><div class="spn-ic">' + ICON.dollar + '</div><div class="spn-b"><div class="spn-h"><b>Deal closed</b><span>now</span></div><div class="spn-t">' + money(d.price) + ' coaching program &middot; your commission: ' + money(c) + '</div></div></div><div class="mt20">' + cta('Got It') + '</div>');
+  bindNext();
+}
+/* comparison */
+function advantage() {
+  var row = function (k, v) { return '<div class="k">' + k + '</div><div class="v">' + v + '</div>'; };
+  screen('<div class="center"><span class="pill">The difference</span><h2 class="mt16">Starting A Business vs <span class="hl">Remote Sales</span></h2><p class="sub">Why most online ideas feel like starting from zero.</p></div><div class="cmp mt20">' +
+    '<div class="col"><h4>&#10005; Start a business</h4>' + row('The product', 'You build it') + row('The customers', 'You find them') + row('The ads', 'You pay for them') + row('If it flops', 'You lose the money') + '</div>' +
+    '<div class="col win"><h4>&#10003; Remote sales</h4>' + row('The product', 'Already exists') + row('The customers', 'Already asking for help') + row('The ads', 'The company pays') + row('If it flops', 'You keep the skill') + '</div></div>' +
+    '<div class="card mt16 center"><b>Same hours. Different job.</b> <span style="color:var(--muted)">One asks you to build everything first. The other plugs you into a company that already works.</span></div><div class="mt20">' + cta('That Makes Sense') + '</div>');
+  bindNext();
+}
+/* student wins: all from Aaron's own student results */
+function network() {
+  screen('<div class="center"><span class="pill">Aaron\'s students</span><h2 class="mt16">People With Normal Jobs Are <span class="hl">Already Getting Hired</span></h2><p class="sub">Some started with no sales experience and no resume.</p></div><div class="wins mt20">' +
+    '<div class="win"><div class="h">Construction to a $5,000 month</div><div class="w">Albert &middot; landed a role in about a week and a half</div></div>' +
+    '<div class="win"><div class="h">Hired 2 days after recording a Loom</div><div class="w">Mohamed &middot; used Aaron\'s framework from a free training</div></div>' +
+    '<div class="win"><div class="h">$21,000 in commission in one month</div><div class="w">Zorad &middot; had already tried other programs</div></div>' +
+    '<img class="proofshot" src="' + IMG + 'win-hired.jpg" alt="Comment from Mohamed: got hired after 2 days with Aaron\'s framework" loading="lazy" />' +
+    '<p class="fine">Their results, not a promise. Results aren\'t typical.</p></div><div class="mt20">' + cta('Continue') + '</div>');
+  bindNext();
+}
+/* the math */
+function reality() {
+  var g = goal(), c = CONFIG.deal.price * CONFIG.deal.rate, n = Math.max(1, Math.ceil(g / c)), wk = n / 4.33;
+  var pace = wk < 1.5 ? 'about ' + n + ' a month' : 'about ' + Math.round(wk) + ' a week';
+  screen('<div class="center"><span class="pill">Reality check</span><h2 class="mt16">' + money(g) + '/Month Sounds Huge. Here\'s What It <span class="hl">Actually Takes</span>:</h2></div>' +
+    '<div class="rc mt20"><div class="rc-n" id="cnt">0</div><div class="rc-l">sales per month.</div><div class="rc-s">at a ' + money(c) + ' example commission &middot; ' + pace + '</div><div class="rc-stamp" id="stamp">The math works &mdash; now will you?</div></div>' +
+    '<div class="rc-rows"><div class="rc-row">' + ICON.zap + '<span><b>The company brings the buyers</b> &ndash; no ads, no cold calling</span></div><div class="rc-row">' + ICON.retry + '<span><b>The skill stays with you</b> &ndash; take it to any company</span></div><div class="rc-row"><i class="rc-dot"></i><span><b>Better offers pay more</b> &ndash; so picking the right one matters</span></div></div><div class="mt20">' + cta('Tell Me More') + '</div>');
+  var el = document.getElementById('cnt'), st = document.getElementById('stamp'), t0 = null;
+  if (REDUCED) { el.textContent = n; st.classList.add('on'); }
+  else {
+    SFX.spin(1200);
+    requestAnimationFrame(function tick(t) { if (!el.isConnected) return; if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); else { SFX.clunk(); setTimeout(function () { st.classList.add('on'); }, 250); } });
+  }
+  bindNext();
+}
+/* market */
+function didyouknow() {
+  var line = GOAL_LINE[tag(0)] || GOAL_LINE['Replace my job'];
+  screen('<div class="center"><span class="pill">Did you know?</span><h2 class="mt16">Coaching Is <span class="hl">Moving Online</span> &mdash; Fast.</h2><p class="sub">Fitness, business, relationships, sobriety. People now buy help online, and they want to talk to a real person before they spend thousands.</p></div>' +
+    '<div class="mk mt20" id="mk"><svg viewBox="0 0 340 190" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mkf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c69f7" stop-opacity=".28"/><stop offset="1" stop-color="#2c69f7" stop-opacity="0"/></linearGradient></defs><line x1="6" y1="176" x2="334" y2="176" stroke="#c4d3f3"/><path class="mk-area" d="M8 160 C 110 158, 190 140, 300 44 L 300 176 L 8 176 Z" fill="url(#mkf)"/><path class="mk-line" d="M8 160 C 110 158, 190 140, 300 44" fill="none" stroke="#2c69f7" stroke-width="2.6" stroke-linecap="round"/><circle cx="8" cy="160" r="4" fill="#fff" stroke="#2c69f7" stroke-width="2"/><circle class="mk-end" cx="300" cy="44" r="5.5" fill="#ffc24a" stroke="#fff" stroke-width="2"/></svg>' +
+    '<div class="mk-yr">2032</div><div class="mk-big">$11.7B<svg viewBox="0 0 120 50" preserveAspectRatio="none"><path d="M10 30 C 8 10, 60 4, 100 8 C 122 12, 118 40, 80 45 C 45 49, 6 44, 14 24" fill="none" stroke="#e5484d" stroke-width="2.4" stroke-linecap="round"/></svg></div><div class="mk-here">You are here!</div><svg class="mk-arrow" viewBox="0 0 60 40" aria-hidden="true"><path d="M56 4 C 34 6, 16 16, 6 34" fill="none" stroke="#2c69f7" stroke-width="2" stroke-dasharray="4 4"/><path d="M2 28 L 6 36 L 13 31" fill="none" stroke="#2c69f7" stroke-width="2"/></svg></div>' +
+    '<div class="mk-stats"><div><b>14%</b><span>Growth per year</span></div><div><b>$11.7B</b><span>Market by 2032</span></div><div><b>$3.2B</b><span>Market in 2022</span></div></div><p class="mk-src">Online coaching market. Source: Allied Market Research</p><p class="mk-line2">' + esc(line) + '</p><div class="mt20">' + cta('Show Me The Game Plan') + '</div>');
+  setTimeout(function () { var m = document.getElementById('mk'); if (m) m.classList.add('on'); }, 120);
+  bindNext();
+}
+/* game plan */
+function plan() {
+  screen('<div class="center"><span class="pill">Your game plan</span><h2 class="mt16">Your <span class="hl">Exact Path</span> To A Remote Sales Role</h2><p class="sub">Three steps. AI does the hard one.</p></div><div class="stack mt20">' +
+    '<div class="card"><div class="row"><div class="num">1</div><div><div class="t">Pick your role</div><div class="s">The AI shows roles that match your answers. Tap the one you like.</div><span class="tag you">You do this</span></div></div></div>' +
+    '<div class="card"><div class="row"><div class="num">2</div><div><div class="t">AI writes your first message</div><div class="s">Built from your job and your answers, even if you\'ve never sold anything.</div><span class="tag ai">AI does this</span></div></div></div>' +
+    '<div class="card"><div class="row"><div class="num">3</div><div><div class="t">Unlock ' + offerName() + ' &amp; start applying</div><div class="s">' + cash(CONFIG.offer.price) + ' one-time. Use it to land your first role.</div><span class="tag you">You do this</span></div><span class="gp-ic">' + ICON.rocket + '</span></div></div>' +
+    '</div><div class="card mt16 center" style="border-color:rgba(47,212,128,.5)"><b style="color:#15803d">You read your message first.</b> <span style="color:var(--muted)">Only pay if you want the rest.</span></div><div class="mt20">' + cta('Okay, What\'s It Cost?') + '</div>');
+  bindNext();
+}
+/* cost */
+function cost() {
+  var o = CONFIG.offer;
+  var row = function (ic, t, s, p, sub, hot) { return '<div class="fc-row' + (hot ? ' hot' : '') + '"><div class="fc-ic">' + ic + '</div><div class="fc-b"><div class="fc-t">' + t + (hot ? ' <em>' + ICON.gift + 'Bonus</em>' : '') + '</div><div class="fc-s">' + s + '</div></div><div class="fc-p">' + p + '<span>' + sub + '</span></div></div>'; };
+  screen('<div class="center"><span class="pill">The full cost &middot; no surprises</span><h2 class="mt16">Everything It Takes To <span class="hl">Get Started</span>:</h2></div><div class="fc mt20">' +
+    row(ICON.zap, offerName(), val(o.line, 'One line: what it does'), '<b>' + cash(o.price) + '</b>', 'one-time') +
+    o.bonuses.map(function (b, i) { return row(i ? ICON.phoneline : ICON.sprout, val(b[0], 'BONUS ' + (i + 1)), val(b[1], 'One line about it'), '<b class="free">FREE</b>', 'included', true); }).join('') +
+    row(ICON.laptop, 'Laptop, wifi, quiet room', 'That\'s the whole office', '<b>$0</b>', 'you have it') +
+    '</div><div class="fc-total"><div class="fc-tl">Total to start</div><div class="fc-tn">' + cash(o.price) + '<svg viewBox="0 0 160 70" preserveAspectRatio="none" aria-hidden="true"><path d="M14 40 C 10 14, 80 4, 130 10 C 160 16, 158 56, 100 62 C 50 67, 4 58, 18 30" fill="none" stroke="#22c55e" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="fc-ts">No inventory. No ads. No store.</div></div><div class="mt16">' + cta('Let\'s Find My Role') + '</div>');
+  bindNext();
+}
+/* guarantee */
+function guarantee() {
+  var d = days(), dd = CONFIG.guaranteeDays > 0 ? d : ph('XX');
+  screen('<div class="center"><span class="pill">Risk-free &middot; ' + d + '-day guarantee</span><h2 class="mt16">Your Purchase Is Backed By Our <span class="hl">Unconditional ' + d + '-Day Guarantee.</span></h2><p class="sub">If you don\'t like it for <b>any</b> reason and want your money back, send us a <b>one-line email</b> any time in the first ' + dd + ' days and we\'ll refund you.</p></div>' +
+    '<div class="gs">' + '<svg class="gs-seal" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="gsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset=".55" stop-color="#ffa63d"/><stop offset="1" stop-color="#2c6cf7"/></linearGradient><path id="gst" d="M 40 100 A 60 60 0 0 1 160 100"/><path id="gsb" d="M 34 100 A 66 66 0 0 0 166 100"/></defs><g fill="url(#gsg)"><circle cx="186.0" cy="100.0" r="11"/><circle cx="184.1" cy="117.9" r="11"/><circle cx="178.6" cy="135.0" r="11"/><circle cx="169.6" cy="150.5" r="11"/><circle cx="157.5" cy="163.9" r="11"/><circle cx="143.0" cy="174.5" r="11"/><circle cx="126.6" cy="181.8" r="11"/><circle cx="109.0" cy="185.5" r="11"/><circle cx="91.0" cy="185.5" r="11"/><circle cx="73.4" cy="181.8" r="11"/><circle cx="57.0" cy="174.5" r="11"/><circle cx="42.5" cy="163.9" r="11"/><circle cx="30.4" cy="150.5" r="11"/><circle cx="21.4" cy="135.0" r="11"/><circle cx="15.9" cy="117.9" r="11"/><circle cx="14.0" cy="100.0" r="11"/><circle cx="15.9" cy="82.1" r="11"/><circle cx="21.4" cy="65.0" r="11"/><circle cx="30.4" cy="49.5" r="11"/><circle cx="42.5" cy="36.1" r="11"/><circle cx="57.0" cy="25.5" r="11"/><circle cx="73.4" cy="18.2" r="11"/><circle cx="91.0" cy="14.5" r="11"/><circle cx="109.0" cy="14.5" r="11"/><circle cx="126.6" cy="18.2" r="11"/><circle cx="143.0" cy="25.5" r="11"/><circle cx="157.5" cy="36.1" r="11"/><circle cx="169.6" cy="49.5" r="11"/><circle cx="178.6" cy="65.0" r="11"/><circle cx="184.1" cy="82.1" r="11"/><circle cx="100" cy="100" r="88"/></g><circle cx="100" cy="100" r="76" fill="#fff8ef" stroke="#2c6cf7" stroke-width="2"/><circle cx="100" cy="100" r="50" fill="none" stroke="#7d9ff2" stroke-width="1" stroke-dasharray="2 3"/><text font-family="Bungee,sans-serif" font-size="12" fill="#1e4ab0" letter-spacing="2"><textPath href="#gst" startOffset="50%" text-anchor="middle">UNCONDITIONAL</textPath></text><text font-family="Bungee,sans-serif" font-size="12" fill="#1e4ab0" letter-spacing="2"><textPath href="#gsb" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">MONEY BACK</textPath></text><text x="100" y="104" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="46" fill="#2c6cf7">'+d+'</text><text x="100" y="120" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="700" font-size="10" letter-spacing="3" fill="#11141c">DAY</text><text x="100" y="134" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="600" font-size="7.5" letter-spacing="2.5" fill="#5f6a85">GUARANTEE</text></svg>' + '<span class="gs-chip c1">' + ICON.mail + 'One email</span><span class="gs-chip c2">' + ICON.clock2 + d + ' days</span><span class="gs-chip c3">' + ICON.lock + 'Secure</span><span class="gs-chip c4">' + ICON.heart + 'No questions</span><span class="gs-dot c5">' + ICON.spark + '</span><span class="gs-dot c6">' + ICON.check + '</span></div>' + cta('I\'m Reassured!') + '<p class="gs-fine">No forms. No questions. No hoops. One email.</p>');
+  bindNext();
+}
+/* checklists that tick themselves off, then move on */
+function runList(prefix, count, barId, ms, sound, end) {
+  var k = 0, at = step;
+  (function tick() {
+    if (step !== at) return;
+    var prev = k > 0 && document.getElementById(prefix + (k - 1)); if (prev) { prev.classList.remove('on'); prev.classList.add('done'); }
+    var b = document.getElementById(barId); if (b) b.style.width = (k / count * 100) + '%';
+    if (k >= count) { end(function () { if (step === at) next(); }); return; }
+    sound(k); var cur = document.getElementById(prefix + k); if (cur) cur.classList.add('on');
+    k++; setTimeout(tick, ms);
+  })();
+}
+/* AI matching */
+function scan() {
+  var t = tags(), total = P.length, items = ['Checking ' + total + ' role and industry matches', 'Filtering for the companies you like', 'Matching your answers', 'Ranking by fit with your time and experience', 'Locking in your top matches'];
+  screen('<div class="center"><span class="pill">AI matching</span><h2 class="mt16" id="scanh">Finding Your <span class="hl">Best Role</span>&hellip;</h2><p class="sub"><b id="scnt">0</b> of ' + total + ' matches checked</p></div><ul class="scan card mt20">' +
+    items.map(function (it, k) { return '<li id="si' + k + '"><span class="ck">&#10003;</span>' + it + '</li>' + (k === 2 && t.length ? '<li class="chips">' + t.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</li>' : ''); }).join('') + '</ul><div class="prog mt16"><i id="sp"></i></div>');
+  var t0 = Date.now();
+  (function count() { var el = document.getElementById('scnt'); if (!el) return; var pr = Math.min(1, (Date.now() - t0) / 5000); el.textContent = Math.round(total * pr); if (pr < 1) requestAnimationFrame(count); })();
+  runList('si', items.length, 'sp', 1000, function (k) { if (k) SFX.tick(); }, function (done) {
+    setTimeout(SFX.jackpot, 120);
+    document.getElementById('scanh').innerHTML = '<span class="hl">' + ranked().filter(function (x) { return x.match; }).length + ' Matches Found</span>'; setTimeout(done, 800);
+  });
+}
+/* role cards */
+function roles() {
+  var list = ranked(), i = pIndex % list.length, cur = list[i], p = cur.p, r = p.role;
+  var rar = cur.match && i === 0 ? 'legendary' : cur.match && cur.score >= list[0].score - 12 ? 'epic' : 'rare';
+  var lab = { legendary: 'BEST FIT', epic: 'GREAT FIT', rare: cur.match ? 'GOOD FIT' : 'WORTH A LOOK' }[rar];
+  screen('<div class="center"><span class="pill green">Matched to your answers</span><h2 class="mt12">Your <span class="hl">Top Roles</span> Are Ready</h2><p class="sub" style="font-size:13px">Tap "Next" to see more. Tap the blue button to write your message.</p></div>' +
+    '<div class="pcard mt16 ' + rar + '"><div class="stage">' + workScreen(p) + '</div><div class="info"><div class="statrow"><span class="st-rar ' + rar + '">&#9733; ' + lab + '</span><span class="st-t">' + esc(p.ind.label) + '</span></div><div class="cat">' + r.cat + '</div><div class="nm">' + r.name + '</div><div class="bl">' + r.why + '</div>' +
+    '<div class="kv"><div><div class="k">How you talk</div><div class="v">' + r.how + '</div></div><div><div class="k">Your job</div><div class="v">' + r.job + '</div></div><div><div class="k">Experience</div><div class="v">' + r.start + '</div></div><div><div class="k">Schedule</div><div class="v">' + r.time + '</div></div></div>' +
+    '<div class="mtags">' + (cur.why.length ? cur.why.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join('') : '<span class="alt">Outside your pick, still a real path in</span>') + '</div></div></div>' +
+    '<div class="stack mt16">' + cta('Write My Message For This', 'pick') + '<button class="btn2" id="nextp">Next role &rarr;</button></div>');
+  document.getElementById('pick').onclick = function () { S.roleId = p.id; save(); px('SalesRolePicked', { role: p.id }); next(); };
+  document.getElementById('nextp').onclick = function () { SFX.spin(420); pIndex++; roles(); };
+}
+/* opt-in */
+function email() {
+  var p = role(), L = S.draft || S.lead || {};
+  screen('<div class="center"><span class="pill">Role saved for you</span><h2 class="mt16"><span class="hl">Great Pick.</span> Where Should We Send Your Message?</h2></div>' +
+    '<div class="mini mt20"><span class="mini-ic">' + ICON.chat + '</span><div><div style="font-weight:800;font-size:14px">' + p.name + '</div><div style="color:var(--muted);font-size:12px">' + esc(p.ind.label) + '</div></div><span class="lock">&#10003; Locked</span></div>' +
+    '<form id="f" class="stack mt16" novalidate><label class="field"><span>&#128100;</span><input id="fn" autocomplete="given-name" aria-label="First name" placeholder="First name" value="' + esc(L.firstName || '') + '" /></label>' +
+    '<label class="field"><span>&#9993;&#65039;</span><input id="em" type="email" inputmode="email" autocomplete="email" aria-label="Email address" placeholder="Email address" value="' + esc(L.email || '') + '" /></label><div class="err" id="eme"></div>' +
+    '<div class="field"><select id="cc" aria-label="Country code"><option value="+1">&#127482;&#127480; +1</option><option value="+44">&#127468;&#127463; +44</option><option value="+61">&#127462;&#127482; +61</option><option value="+">Other +</option></select><input id="ph" type="tel" inputmode="tel" autocomplete="tel-national" aria-label="Mobile number" placeholder="Mobile number" value="' + esc(L.phoneRaw || '') + '" /></div><div class="err" id="phe"></div>' + cta('Write My Message', 'sub') +
+    '</form><p class="fine">By continuing you agree to be contacted by Aaron\'s team by call, text or email. Unsubscribe anytime. <a href="https://remotesaleshq.io/privacy">Privacy Policy</a></p>' + (CONFIG.preview ? '<button class="link" id="sample">Preview only: skip with a sample name</button>' : ''));
+  var $ = function (i) { return document.getElementById(i); }, fn = $('fn'), em = $('em'), pn = $('ph'), cc = $('cc'), btn = $('sub');
+  if (L.cc) cc.value = L.cc;
+  function upd() { btn.disabled = !(fn.value.trim() && checkEmail(em.value).ok && checkPhone(pn.value, cc.value).ok); S.draft = { firstName: fn.value, email: em.value, phoneRaw: pn.value, cc: cc.value }; save(); }
+  [fn, em, pn, cc].forEach(function (x) { x.addEventListener('input', upd); x.addEventListener('change', upd); });
+  em.addEventListener('blur', function () { var r = checkEmail(em.value); showErr('eme', em.value && !r.ok ? r.error : ''); });
+  pn.addEventListener('blur', function () { var r = checkPhone(pn.value, cc.value); showErr('phe', pn.value && !r.ok ? r.error : ''); });
+  upd();
+  $('f').onsubmit = function (e) {
+    e.preventDefault();
+    var er = checkEmail(em.value), pr = checkPhone(pn.value, cc.value);
+    showErr('eme', er.ok ? '' : er.error); showErr('phe', pr.ok ? '' : pr.error);
+    if (!fn.value.trim() || !er.ok || !pr.ok) return;
+    S.lead = { firstName: fn.value.trim(), email: er.value, phone: pr.value, phoneRaw: pn.value.trim(), cc: cc.value };
+    S.roleId = p.id; S.leadAt = S.leadAt || Date.now(); delete S.draft; save(); sendLead(); pxStd('Lead', { content_name: 'Remote Sales Plan', content_category: p.id }); next();
+  };
+  if ($('sample')) $('sample').onclick = function () { S.lead = { firstName: 'Alex', email: '', phone: '' }; S.roleId = p.id; S.leadAt = Date.now(); delete S.draft; save(); next(); };
+}
+function sendLead() {
+  if (CONFIG.preview || !CONFIG.leadEndpoint) return;
+  var L = S.lead, p = role(), ans = {}; Q.forEach(function (q, i) { var a = S.answers[i]; if (a != null) ans[q.key] = q.opts[a].tag; });
+  var body = JSON.stringify({ name: L.firstName, email: L.email, phone: L.phone, source: 'sales-quiz', role: p.name, industry: p.ind.label, answers: ans, utm: S.utm || null, pageUrl: location.href });
+  (function attempt(n) {
+    var again = function () { if (n < 2) setTimeout(function () { attempt(n + 1); }, 1500); };
+    fetch(CONFIG.leadEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true }).then(function (r) { if (!r.ok) again(); }).catch(again);
+  })(1);
+}
+/* AI writing */
+function build() {
+  var p = role(), items = ['Reading your background', 'Finding the skill your job already taught you', 'Picking the right opening line', 'Writing your first message', 'Checking it sounds like you'];
+  screen('<div class="center"><span class="pill">Writing your message</span><h2 class="mt16">Building Your <span class="hl">' + p.name + '</span> Plan</h2><p class="sub">Your job. Your answers. Watch it come together.</p></div><div class="typing mt20" aria-hidden="true"><i></i><i></i><i></i></div><ul class="scan card mt16">' +
+    items.map(function (it, k) { return '<li id="bi' + k + '"><span class="ck">&#10003;</span>' + it + '</li>'; }).join('') + '</ul><div class="prog mt16"><i id="bp"></i></div>');
+  runList('bi', items.length, 'bp', 1200, function (k) { SFX[['levelUp', 'tap', 'coin', 'tick', 'tap'][k]](); }, function (done) { SFX.coin(); setTimeout(done, 600); });
+}
+/* the phone with their free message and the locked rest */
+function planPreview(p, open) {
+  var bar = function (w) { return '<u style="width:' + w + '%"></u>'; };
+  return '<div class="phone"><div class="url">Your ' + p.name + ' plan</div><div class="msg-to"><i>' + ICON.chat + '</i><div><b>Hiring manager</b><span>' + esc(p.ind.label) + ' company</span></div></div><div class="msg-b"><p id="msg">' + esc(firstMessage(p)) + '</p><button class="copy" id="copy">Copy my message</button></div>' +
+    '<div class="msg-l' + (open ? ' open' : '') + '"><div class="blur" aria-hidden="true">' + bar(92) + bar(78) + bar(86) + bar(54) + '</div><div class="lockcard">' + (open ? ICON.check : ICON.lock) + '<b>' + offerName() + '</b><span>' + (open ? 'Unlocked. It\'s inside your portal.' : 'Unlocks everything after your first message') + '</span></div></div></div>';
+}
+function bindCopy() {
+  var b = document.getElementById('copy'); if (!b) return;
+  b.onclick = function () {
+    var ok = function () { b.textContent = 'Copied'; }, no = function () { var r = document.createRange(); r.selectNodeContents(document.getElementById('msg')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected, now copy it'; };
+    try { navigator.clipboard.writeText(document.getElementById('msg').textContent).then(ok, no); } catch (e) { no(); }
+    setTimeout(function () { b.textContent = 'Copy my message'; }, 2200);
+  };
+}
+/* reveal + offer */
+function reveal() {
+  var p = role(), o = CONFIG.offer; if (!S.leadAt) { S.leadAt = Date.now(); save(); }
+  pxStd('ViewContent', { content_name: 'Sales Plan Reveal', value: o.price, currency: 'USD' });
+  screen('<div class="timer">&#9201;&#65039; Your plan is saved for <b id="tmr">72:00:00</b></div><div class="center mt16">' + byAaron(true) + '<div class="mt12"><span class="pill green">First message written</span></div><h2 class="mt12">Your First Message Is <span class="hl">Ready</span>. Now Let\'s Get You Hired.</h2></div>' +
+    '<div class="mt20">' + planPreview(p) + '</div><h3 class="wi-h mt24">What\'s Included:</h3><div class="wi">' +
+    o.includes.map(function (r, i) { return '<div class="wi-row"><span class="wi-ck">&#10003;</span><div class="wi-b"><div class="wi-t">' + val(r[0], 'INCLUDED ITEM ' + (i + 1)) + '</div><div class="wi-s">' + val(r[1], 'What it does for them') + '</div></div><div class="wi-p"><s>' + cash(r[2]) + '</s></div></div>'; }).join('') +
+    o.bonuses.map(function (b, i) { return '<div class="wi-row bonus"><span class="wi-ck">' + ICON.gift + '</span><div class="wi-b"><div class="wi-t">' + val(b[0], 'BONUS ' + (i + 1)) + ' <em>Bonus</em></div><div class="wi-s">' + val(b[1], 'One line about it') + '</div></div><div class="wi-p"><b>FREE</b></div></div>'; }).join('') +
+    '</div><div class="wi-total"><span>Total value <s>' + cash(o.value) + '</s></span><b><small>Only </small>' + cash(o.price) + '</b></div><div class="mt16">' + cta('Unlock My Full Plan', 'claim') + '</div><p class="fine">One-time payment of ' + cash(o.price) + '.' + (CONFIG.showGuarantee ? ' ' + days() + '-day money-back guarantee.' : '') + '</p>');
+  confetti(); SFX.jackpot(); bindCopy();
+  (function tick() {
+    var el = document.getElementById('tmr'); if (!el) return;
+    var left = Math.max(0, Math.round((S.leadAt + HOLD_MS - Date.now()) / 1000));
+    el.textContent = pad(Math.floor(left / 3600)) + ':' + pad(Math.floor(left / 60) % 60) + ':' + pad(left % 60); if (left > 0) setTimeout(tick, 500);
+  })();
+  document.getElementById('claim').onclick = function () {
+    pxStd('InitiateCheckout', { value: o.price, currency: 'USD' });
+    var after = CONFIG.upsellsLive ? 'upsell-1' : 'confirmed';
+    checkout(o, 'offer', after, function () { S.paid = true; save(); bought('offer', o.price); go(after); });
+  };
+}
+
+/* ================================================================ CHECKOUT */
+function sheet(inner) {
+  var old = document.getElementById('coSheet'); if (old) old.remove();
+  var el = document.createElement('div'); el.id = 'coSheet'; el.className = 'co-wrap';
+  el.innerHTML = '<div class="co-bg"></div><div class="co" role="dialog" aria-modal="true" aria-labelledby="coT"><div class="co-hd"><h2 id="coT">' + ICON.lock + 'Secure checkout</h2><button class="co-x" aria-label="Close checkout">&times;</button></div>' + inner + '</div>';
+  document.body.appendChild(el); document.body.style.overflow = 'hidden';
+  function close() { el.classList.remove('on'); document.body.style.overflow = ''; setTimeout(function () { el.remove(); }, 250); }
+  el.querySelector('.co-x').onclick = close; el.querySelector('.co-bg').onclick = close;
+  requestAnimationFrame(function () { el.classList.add('on'); }); el.querySelector('.co-x').focus();
+  return { el: el, close: close };
+}
+/* placeholder checkout with order bumps until a Whop plan id is in CONFIG */
+function checkout(item, key, after, done) {
+  if (!CONFIG.preview && item.whopPlan) return whopSheet(item.whopPlan, key, after, done);
+  var bumps = item.bumps || [], full = item.price > 0 && bumps.every(function (b) { return b.price > 0; });
+  var s = sheet('<div class="co-due"><span>' + val(item.name, 'OFFER NAME') + '</span><b>' + cash(item.price) + '</b></div>' +
+    (bumps.length ? '<p class="bump-h">Add to your order</p>' : '') + bumps.map(function (b, i) { return '<label class="bump"><input type="checkbox" data-i="' + i + '" id="bump' + i + '" /><span class="bump-b"><b>' + val(b.name, 'ORDER BUMP ' + (i + 1)) + '</b><span>' + val(b.line, 'One sentence: why they want it') + '</span></span><span class="bump-p">+' + cash(b.price) + '</span></label>'; }).join('') +
+    '<div class="co-due tot"><span>Total today</span><b id="coTotal"></b></div><div class="co-ph">' + ICON.lock + 'The Whop payment form goes here</div>' + cta('Continue (no payment)', 'coGo') + '<p class="co-fine">Preview checkout. Nothing is charged.</p>');
+  function total() { var t = item.price, n = 0; Array.prototype.forEach.call(s.el.querySelectorAll('.bump input'), function (x) { if (x.checked) { n++; t += bumps[+x.getAttribute('data-i')].price; } }); document.getElementById('coTotal').innerHTML = full ? money(t) : ph('$XX') + (n ? ' <small>+ ' + n + ' bump' + (n > 1 ? 's' : '') + '</small>' : ''); }
+  s.el.addEventListener('change', function () { SFX.coin(); total(); }); total();
+  document.getElementById('coGo').onclick = function () { s.close(); done(); };
+}
+/* real checkout. Needs a test purchase before launch. */
+function whopSheet(plan, key, after, done) {
+  var s = sheet('<div class="co-embed"><div id="whopEmbed"></div><div class="co-load">' + ICON.lock + 'Loading secure checkout&hellip;</div></div><a class="co-alt" href="https://whop.com/checkout/' + plan + '/">Checkout not loading? Continue securely on Whop &rarr;</a><p class="co-pw">Powered by <b>Whop</b></p>');
+  function mount() {
+    try {
+      window.WhopElements().checkout.create({ plan: plan, returnUrl: location.origin + location.pathname + '?bought=' + key, appearance: { theme: 'light' }, onComplete: function (r) { if (r && r.result === 'payment') { s.close(); done(); } } })
+        .create('checkout', S.lead && S.lead.email ? { buyerEmail: S.lead.email } : {}).mount('#whopEmbed');
+    } catch (err) { s.el.querySelector('.co-load').textContent = 'Checkout could not load. Use the link below.'; }
+  }
+  if (window.WhopElements) return mount();
+  var sc = document.createElement('script'); sc.src = 'https://cdn.whop.com/elements/amber/elements.js'; sc.setAttribute('data-whop-elements', ''); sc.onload = mount; document.head.appendChild(sc);
+}
+function bought(key, value) { S.bought = S.bought || {}; if (S.bought[key]) return; S.bought[key] = Date.now(); save(); pxStd('Purchase', { value: value, currency: 'USD', content_name: key }); }
+
+/* ================================================================ UPSELLS */
+function upsellPage(u, n, t, visual, nextPage) {
+  var col = function (cls, title, list, mark, tg) { return '<div class="ot-c ' + cls + '">' + (tg ? '<span class="ot-tag">' + tg + '</span>' : '') + '<h4>' + title + '</h4>' + list.map(function (x) { return '<div><b>' + mark + '</b><span>' + x + '</span></div>'; }).join('') + '</div>'; };
+  $main.innerHTML = '<div class="screen ot"><div class="ot-steps"><div class="ot-st ok"><i>&#10003;</i>Order</div><span class="ot-ln ok"></span><div class="ot-st on"><i>2</i>Upgrade</div><span class="ot-ln"></span><div class="ot-st"><i>3</i>Get hired</div></div>' +
+    '<span class="pill">' + t.pill + '</span><h2>' + t.head + '</h2><p class="ot-sub">' + t.sub + '</p><div class="ot-vis">' + visual + '</div>' +
+    '<div class="ot-cmp">' + col('bad', t.badTitle, t.bad, '&#10005;') + col('good', val(u.name, 'UPSELL ' + n), u.good.map(function (g, i) { return val(g, 'BENEFIT ' + (i + 1)); }), '&#10003;', 'Upgrade') + '</div>' +
+    '<div class="ot-price"><s>' + cash(u.compare) + '</s>Only <span>' + cash(u.price) + '</span></div><div class="ot-btnw"><button class="ot-btn" id="acc">' + t.cta + '<span class="kn">&rarr;</span></button></div><p class="ot-fine">One-time payment</p><button class="ot-no" id="no">' + t.no + ' &rarr;</button></div>';
+  document.getElementById('no').onclick = function () { go(nextPage); };
+  document.getElementById('acc').onclick = function () { checkout(u, 'upsell' + n, nextPage, function () { S['up' + n] = true; save(); bought('upsell' + n, u.price); go(nextPage); }); };
+}
+function upsell1() {
+  var p = role(), nt = function (d, cls, ic, h, t) { return '<div class="ot-n d' + d + '"><div class="ot-ic ' + cls + '">' + ic + '</div><div class="ot-nb"><div class="ot-nh"><b>' + h + '</b><span>now</span></div><div class="ot-nt">' + t + '</div></div></div>'; };
+  upsellPage(CONFIG.upsell1, 1, { pill: 'One-time offer &middot; Get the reply', head: 'Your Message Is Ready. <span class="hl">Now Get The Interview.</span>', sub: 'Most people send one message and quit. This is the next problem you hit: getting a hiring manager to answer and say yes to a call.', badTitle: 'On your own', bad: ['Send once, then wait', 'Freeze when they reply', 'Guess in the interview'], cta: 'Yes! Add This', no: 'No thanks, I\'ll handle replies on my own' },
+    '<div class="ot-phone"><span class="ot-chip">What you\'re aiming for</span><div class="ot-clock">9:41</div><div class="ot-date">HIRING MANAGERS</div>' + nt(1, 'sms', ICON.chat, 'Hiring manager', 'Just watched your video. Are you free tomorrow?') + nt(2, 'mail', ICON.mail, 'Interview invite', esc(p.name) + ' interview, 3:00 PM on Zoom') + nt(3, 'sms', ICON.check, 'Hiring manager', '<em>When can you start?</em>') + '</div>', 'upsell-2');
+}
+function upsell2() {
+  var ch = [['Set the frame', 'Start'], ['Ask better questions', 'Discover'], ['Go deep, not wide', 'Discover'], ['Build the gap', 'Discover'], ['Pitch it simply', 'Close'], ['"It\'s too expensive"', 'Objection'], ['"Let me think about it"', 'Objection'], ['Follow up', 'Close'], ['Raise your show rate', 'Scale']];
+  var co = [['#5c8dff', '#1f4de4'], ['#101a33', '#1a3170'], ['#f59e0b', '#b45309'], ['#16a34a', '#0f6b34'], ['#0ea5e9', '#0369a1'], ['#e5484d', '#9f1d22'], ['#8b5cf6', '#5b21b6'], ['#14b8a6', '#0f766e'], ['#2c69f7', '#0c2fa8']];
+  var cards = ch.map(function (c, i) { return '<div class="ot-ch" style="background:linear-gradient(160deg,' + co[i][0] + ',' + co[i][1] + ')"><span class="n">' + (i + 1) + '</span><span class="t">' + esc(c[0]) + '</span><span class="k">' + c[1] + '</span></div>'; });
+  var a = cards.slice(0, 5).join(''), b = cards.slice(5).join(''); a += a; b += b;
+  upsellPage(CONFIG.upsell2, 2, { pill: 'Final offer &middot; Your first calls', head: 'First You Get The Role. <span class="hl">Then You Close Deals.</span>', sub: 'Getting hired is step one. Staying hired means knowing what to say when a real buyer is on the line.', badTitle: 'Winging it', bad: ['Run out of questions', 'Fold at the first objection', 'Lose the seat to a better rep'], cta: 'Yes! Teach Me To Close', no: 'No thanks, I\'ll figure out calls on my own' },
+    '<div class="ot-wall"><div class="ot-row">' + a + a + '</div><div class="ot-row r2">' + b + b + '</div><span class="ot-wallchip">First hello to payment</span></div>', 'confirmed');
+}
+/* confirmation */
+function confirmed() {
+  var p = role(), name = S.lead && S.lead.firstName ? ', ' + esc(S.lead.firstName) : '', li = function (t, s, c) { return '<li><span>' + t + '</span><em class="' + (c || 'ok') + '">' + s + '</em></li>'; };
+  var st = function (n, l) { return '<div class="s ' + (n < 3 ? 'ok' : 'on') + '"><span class="d">' + (n < 3 ? '&#10003;' : n) + '</span>' + l + '</div>'; };
+  screen('<div class="steps3">' + st(1, 'Order') + '<span class="ln"></span>' + st(2, 'Upgrade') + '<span class="ln"></span>' + st(3, 'Set up') + '</div>' +
+    '<div class="callbox mt20"><div style="font-size:24px">&#128222;</div><div><div class="t">Answer the call from Aaron\'s team</div><div class="s">In the next <b>5 to 10 minutes</b> a coach will call and text you from a number you don\'t recognize (it could come up as spam), make sure to pick up. On that call, we get you set up and map out your next steps to land a role.</div></div></div>' +
+    '<div class="center mt20"><span class="pill green">' + (CONFIG.preview ? 'Payment confirmed (preview)' : 'Payment confirmed') + '</span><h2 class="mt12">You\'re In' + name + '.</h2></div><div class="mt20">' + planPreview(p, true) + '</div>' +
+    '<div class="card mt20"><ul class="checks">' + li('Role matched: ' + p.name, 'DONE') + li('First message written', 'DONE') + li(offerName(), 'PAID') + (S.up1 ? li(val(CONFIG.upsell1.name, 'UPSELL 1'), 'ADDED') : '') + (S.up2 ? li(val(CONFIG.upsell2.name, 'UPSELL 2'), 'ADDED') : '') + li('Pick up the call from the team', 'YOUR TURN', 'you') + '</ul></div>' +
+    '<p class="sub center mt20">One more step. Everything you bought is waiting in your portal. Log in while you wait for the call.</p><div class="mt16">' + cta('Open My Portal', 'portal') + '</div>');
+  document.getElementById('portal').onclick = function () { if (CONFIG.nextStepUrl) location.href = CONFIG.nextStepUrl; else toast('&#128279;', 'PLACEHOLDER', 'The portal link goes here'); };
+  bindCopy(); confetti(); SFX.jackpot();
+}
+
+/* ================================================================ preview page picker */
+function pager() {
+  if (!CONFIG.preview) return;
+  var el = document.getElementById('pager');
+  if (!el) {
+    el = document.createElement('nav'); el.id = 'pager'; el.setAttribute('aria-label', 'Preview pages'); document.body.classList.add('has-pager');
+    el.innerHTML = '<button id="pgPrev" aria-label="Previous page">&larr;</button><select id="pgSel" aria-label="Jump to a page">' + ALL.map(function (s, i) { return '<option value="' + s + '">' + (i + 1) + ' of ' + ALL.length + ': ' + TITLES[s] + '</option>'; }).join('') + '</select><button id="pgNext" aria-label="Next page">&rarr;</button>';
+    document.body.appendChild(el);
+    var mv = function (d) { var i = ALL.indexOf(step) + d; if (i >= 0 && i < ALL.length) go(ALL[i]); };
+    document.getElementById('pgPrev').onclick = function () { mv(-1); }; document.getElementById('pgNext').onclick = function () { mv(1); };
+    document.getElementById('pgSel').onchange = function (e) { go(e.target.value); };
+  }
+  document.getElementById('pgSel').value = step;
+}
+
+/* start: a returning lead goes back to their plan, a paid buyer to their confirmation */
+(function () {
+  var b = qs.get('bought'), st = qs.get('status'), h = location.hash.slice(1);
+  if (b && (!st || st === 'succeeded') && !CONFIG.preview) {
+    if (b === 'offer') { S.paid = true; bought('offer', CONFIG.offer.price); step = CONFIG.upsellsLive ? 'upsell-1' : 'confirmed'; }
+    else { S['up' + b.slice(-1)] = true; bought(b, (CONFIG[b] || {}).price); step = b === 'upsell1' ? 'upsell-2' : 'confirmed'; }
+    save();
+  } else if (CONFIG.preview) step = ALL.indexOf(h) >= 0 ? h : 'hero';
+  else if (S.paid) step = AFTER.indexOf(h) >= 0 ? h : 'confirmed';
+  else if (S.lead && S.roleId) step = 'reveal';
+  render();
+})();
+})();
+</script>
+</body>
+</html>
