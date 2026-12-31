@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Get Hired Quiz Funnel</title>
-<meta name="claude:search" content="A tap-through game quiz funnel for remote sales with XP, levels and sounds. It matches a visitor to a remote sales role, writes their first outreach message, then shows an offer, checkout with order bumps, two upsells and a confirmation page. The offer is a placeholder. White and blue arcade look, with a page picker at the bottom." />
+<meta name="claude:search" content="A tap-through game quiz funnel for remote sales with XP, levels and sounds. It matches a visitor to a remote sales role, builds their role playbook, then shows an offer, checkout with order bumps, two upsells and a confirmation page. The offer is a placeholder. White and blue arcade look, with a page picker at the bottom." />
 <meta name="robots" content="noindex, nofollow" />
-<meta name="description" content="Answer a few quick questions. The AI matches you with a remote sales role and writes the first message you send to get hired." />
+<meta name="description" content="Answer a few quick questions. The AI matches you with a remote sales role and builds the playbook for landing it." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Lilita+One&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -569,6 +569,10 @@ footer{color:#5f6a85}
 .copy{display:block;margin:8px 0 0 auto;min-height:44px;padding:0 14px;border-radius:12px;font-size:13px;font-weight:700;color:#1d4fd0;background:#eaf1ff}
 .msg-l{position:relative;padding:4px 14px 18px;min-height:150px}.blur{display:flex;flex-direction:column;align-items:flex-end;gap:9px;filter:blur(5px);opacity:.6}.blur u{height:26px;border-radius:14px;background:#9db9f6}
 .lockcard{position:absolute;left:24px;right:24px;top:18px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;background:#fff;border:1.5px solid #c9d8fa;border-radius:16px;padding:14px;box-shadow:0 14px 30px -14px rgba(16,40,110,.5)}.lockcard b{font-size:15px}.lockcard span:not(.ph){font-size:12.5px;color:#5a6c96}.msg-l.open .lockcard{border-color:#8ad9a8}.msg-l.open .lic{color:#16a34a}
+/* role playbook */
+.pb-h{padding:16px;text-align:center;background:var(--blue);color:#fff}.pb-h span{display:block;font-size:12px;font-weight:700}.pb-h b{display:block;font-family:'Lilita One',sans-serif;font-weight:400;font-size:25px;line-height:1.15;margin:3px 0}.pb-h em{font-style:normal;font-size:13px}
+.pb-s{display:flex;gap:11px;padding:14px 14px 0}.pb-s>i{width:32px;height:32px;flex:none;border-radius:10px;display:grid;place-items:center;background:#e6eeff}.pb-s>i svg{width:17px;height:17px}.pb-s>div{flex:1;min-width:0}.pb-s b{display:block;font-size:14.5px;line-height:1.3}.pb-s p{font-size:14px;line-height:1.5;color:#41527c;margin-top:3px}.pb-s .pb-a{background:#eef4ff;border-radius:12px;color:#0b1a3c;padding:11px 12px;margin-top:8px}
+.pb-k{margin:16px 14px;padding:12px 14px;border:1.5px dashed #9db9f6;border-radius:14px;background:#f5f8ff}.pb-kh{font-weight:800;font-size:13px;margin-bottom:4px}.pb-l{display:flex;gap:9px;align-items:center;padding:7px 0;font-size:14px;font-weight:600;color:#41527c}.pb-l .lic{width:16px;height:16px;flex:none}.pb-k.open{border:1.5px solid #8ad9a8;background:#f1fcf5}.pb-k.open .lic{color:#16a34a}
 /* checkout bumps */
 .bump-h{font-weight:800;font-size:14px;margin:4px 0 8px}.bump{display:flex;gap:12px;align-items:center;border:2px dashed #9db9f6;background:#f5f8ff;border-radius:14px;padding:12px;margin-bottom:9px;cursor:pointer}.bump:has(:checked){border-style:solid;border-color:var(--blue);background:#e8f0ff}.bump input{width:22px;height:22px;flex:none;accent-color:var(--blue)}.bump-b{flex:1;min-width:0;display:grid;gap:4px;font-size:13px;color:var(--muted);justify-items:start}.bump-b b{font-size:15px;color:var(--text)}.bump-p{font-weight:800;font-size:15px;flex:none}
 .co-due.tot{margin-top:12px}.co-due small{font-family:Montserrat,sans-serif;font-size:13px}.co-ph{display:flex;align-items:center;justify-content:center;gap:8px;min-height:84px;margin-bottom:14px;border:2px dashed #d99a1c;border-radius:14px;background:#fff9e6;color:#7a4a00;font-weight:700;font-size:14px}.co-ph .lic{width:17px;height:17px;color:#7a4a00}
@@ -597,7 +601,7 @@ footer{color:#5f6a85}
   </header>
   <main id="main"></main>
   <footer>
-    &copy; <span id="yr"></span> Aaron Thomas &middot; <a href="https://remotesaleshq.io/terms">Terms</a> &middot; <a href="https://remotesaleshq.io/privacy">Privacy Policy</a><br />
+    &copy; <span id="yr"></span> Aaron Thomas &middot; <a href="https://remotesaleshq.io/terms">Terms</a> &middot; <a href="https://remotesaleshq.io/privacy">Privacy Policy</a> &middot; <a href="https://remotesaleshq.io/refunds">Refund Policy</a><br />
     INCOME DISCLAIMER: Results mentioned are not typical. Results vary based on effort, experience and market conditions. This is educational training, not a job offer or a guarantee of income.
   </footer>
 </div>
@@ -608,7 +612,7 @@ footer{color:#5f6a85}
 
 /* =====================================================================
    CONFIG - edit this block
-   THE OFFER IS A PLACEHOLDER. Anything left '' or 0 shows on the page as a
+   Anything left '' or 0 shows on the page as a
    dashed [PLACEHOLDER] tag. Fill it in here and every page updates.
      whopPlan : Whop plan id (plan_...). Empty = checkout says "opens soon", nobody can pay or move on.
      bumps    : shown on the placeholder checkout. Add or remove rows freely.
@@ -618,21 +622,34 @@ footer{color:#5f6a85}
 var CONFIG = {
   preview: false,
   offer: {
-    name: '', price: 20, value: 0, whopPlan: '',
-    line: '',                                   /* one line under the name on the cost page */
-    includes: [                                 /* "What's Included" on the reveal page: [title, line, value] */
-      ['', '', 0], ['', '', 0], ['', '', 0], ['', '', 0]
+    name: 'The Remote Role Playbook', price: 20, value: 2847, whopPlan: '',
+    line: 'Find the role that fits you, and how to get it',
+    includes: [                                 /* "What's Included" on the reveal page: [title, line, value]. 0 = "Included" */
+      ['Your AI-Matched Role Playbook', 'The role that fits you, and how to land it.', 450],
+      ['The Hiring List', 'Know where companies look for remote reps.', 350],
+      ['Get Hired Interview Guide', 'Know what to say, even with no experience.', 350],
+      ['The Complete Remote Sales Program', 'Step-by-step, from zero to your first commission.', 1200],
+      ['Onboarding Call With Designated Coach', 'Go over your role and plan your next step, together.', 0],
+      ['Support From Aaron\'s Team', 'Get answers so you never get stuck.', 300]
     ],
-    bonuses: [['', ''], ['', '']],              /* cost page bonus rows: [title, line] */
-    bumps: [{ name: '', price: 0, line: '' }, { name: '', price: 0, line: '' }, { name: '', price: 0, line: '' }]
+    revealBonus: ['First Week Game Plan', 'Know what to do from day one in your new role.', 197],
+    bonuses: [                                  /* cost page bonus rows: [title, line] */
+      ['Complete remote sales program', 'Step-by-step, from zero to your first commission'],
+      ['Onboarding call with designated coach', 'Go over your role and plan your next step, together']
+    ],
+    bumps: [
+      { name: 'Good Company Checklist', price: 14, line: 'Know which companies are worth working for before you say yes.' },
+      { name: 'First Call Script', price: 17, line: 'Know exactly what to say on your first calls with leads.' },
+      { name: '60-Second Intro Video Script', price: 17, line: 'Companies ask for a short video. Read this and hit record.' }
+    ]
   },
   upsellsLive: true,                            /* false = checkout goes straight to the confirmation page */
-  upsell1: { name: '', price: 29, compare: 0, whopPlan: '', good: ['', '', ''] },
-  upsell2: { name: '', price: 49, compare: 0, whopPlan: '', good: ['', '', ''] },
-  guaranteeDays: 30,                            /* same as Bronson's /ai. The site terms must allow it before sales open */
+  upsell1: { name: 'Commission Crush', price: 29, compare: 0, whopPlan: '', good: ['Hit your numbers in your first 30 days', 'Get more people to show up', 'Become the rep they never let go'] },
+  upsell2: { name: 'One-Call Close', price: 49, compare: 0, whopPlan: '', good: ['Know what to ask next', 'Answer every objection', 'Move up to closing roles'] },
+  guaranteeDays: 30,                            /* same as Bronson's /ai. Backed by /refunds */
   showGuarantee: true,
   nextStepUrl: '',                              /* button on the confirmation page (portal login) */
-  leadEndpoint: '',                             /* n8n webhook for opt-ins */
+  leadEndpoint: 'https://kauaoliveira06.app.n8n.cloud/webhook/aaron-remote-quiz-optin',                             /* n8n webhook for opt-ins */
   pixelId: '',                                  /* Meta pixel, loaded only when preview is false */
   deal: { price: 4000, rate: 0.10 }             /* example used in the reality math */
 };
@@ -678,7 +695,7 @@ var JOBS = {
   retail: { t: 'Retail or store', ic: '&#128717;&#65039;', msg: 'I work in retail, so helping people figure out what they actually need is my whole day' },
   server: { t: 'Server or bartender', ic: '&#127869;&#65039;', msg: 'I work in a restaurant, so reading people fast and staying calm when it gets busy is my whole job' },
   warehouse: { t: 'Warehouse or driving', ic: '&#128230;', msg: 'I work in a warehouse, so showing up on time and hitting a number every shift is normal for me' },
-  office: { t: 'Office or admin', ic: '&#128188;', msg: 'I work in an office, so staying organized and following up with people is what I do all day' },
+  office: { t: 'Office or admin', ic: '&#128188;', msg: 'I work in an office, so staying organized and keeping things moving is what I do all day' },
   health: { t: 'Healthcare', ic: '&#129658;', msg: 'I work in healthcare, so listening to people when it matters is what I do every day' },
   trades: { t: 'Trades or construction', ic: '&#128119;', msg: 'I work in construction, so I am used to hard days and talking straight with people' },
   student: { t: 'Student', ic: '&#127891;', msg: 'I am a student, so I learn fast and I take feedback well' },
@@ -693,7 +710,7 @@ var Q = [
       { ic: ICON.palm, t: 'Location freedom', s: 'Make \uD83D\uDCB0 from anywhere on earth', tag: 'Freedom' },
       { ic: ICON.crown, t: 'Uncapped income', s: 'Get paid for what I close, not my hours', tag: 'Uncapped' }
     ] },
-  { key: 'job', pill: 'Question 2 of 5', title: 'What Do You Do <span class="hl">Right Now</span>?', sub: 'Every job counts. The AI turns it into your first message.',
+  { key: 'job', pill: 'Question 2 of 5', title: 'What Do You Do <span class="hl">Right Now</span>?', sub: 'Every job counts. The AI finds the skill you already have.',
     opts: Object.keys(JOBS).map(function (k) { return { ic: JOBS[k].ic, t: JOBS[k].t, s: '', tag: JOBS[k].t, job: k }; }) },
   { key: 'time', pill: 'Question 3 of 5', title: 'When Could You <span class="hl">Take Calls</span>?', sub: 'Companies need reps at all hours, because their buyers have jobs too.',
     opts: [
@@ -745,11 +762,11 @@ var GOAL_LINE = {
 
 /* ---------------------------------------------------------------- roles x industries */
 var ROLES = [
-  { id: 'dm', name: 'DM Setter', cat: 'Chat role', how: 'Instagram DMs', start: 'No experience needed', job: 'Book the call', time: 'Flexible hours', ease: 3, eve: 1, why: 'People message the company. You reply, ask a few questions and book them a call.' },
-  { id: 'phone', name: 'Phone Setter', cat: 'Phone role', how: 'Short phone calls', start: 'No experience needed', job: 'Book the call', time: 'Set shifts', ease: 3, eve: 1, why: 'Someone fills out a form. You call them back, hear them out and book them with a closer.' },
-  { id: 'follow', name: 'Follow-Up Setter', cat: 'Text role', how: 'Texts and calls', start: 'No experience needed', job: 'Bring leads back', time: 'Evenings work well', ease: 3, eve: 2, why: 'Old leads went quiet. You check in, find out what changed and get them back on the calendar.' },
-  { id: 'renew', name: 'Renewals Rep', cat: 'Client role', how: 'Chat and calls', start: 'People skills first', job: 'Keep clients going', time: 'Daytime hours', ease: 2, eve: 0, why: 'You check in with happy clients and help them pick their next step with the company.' },
-  { id: 'closer', name: 'High-Ticket Closer', cat: 'Video role', how: 'Booked video calls', start: 'Some sales helps', job: 'Close the sale', time: 'Booked calls only', ease: 1, eve: 1, why: 'The call is already booked. You find out if the program fits, answer questions and take the payment.' }
+  { id: 'phone', name: 'Appointment Setter', cat: 'Phone role', how: 'Short phone calls', start: 'No experience needed', job: 'Book the call', time: 'Set shifts', ease: 3, eve: 1, why: 'Someone asks the company for help. You call them back, hear them out and book them with a closer.' },
+  { id: 'coord', name: 'Appointment Coordinator', cat: 'Calendar role', how: 'Quick calls', start: 'No experience needed', job: 'Get people ready', time: 'Evenings work well', ease: 3, eve: 1, why: 'People already booked a call. You confirm the time, answer questions and get them ready for it.' },
+  { id: 'closer', name: 'High-Ticket Closer', cat: 'Video role', how: 'Booked video calls', start: 'Some sales helps', job: 'Close the sale', time: 'Booked calls only', ease: 1, eve: 1, why: 'The call is already booked. You find out if the program fits, answer questions and take the payment.' },
+  { id: 'renew', name: 'Renewals Rep', cat: 'Client role', how: 'Client calls', start: 'People skills first', job: 'Keep clients going', time: 'Daytime hours', ease: 2, eve: 0, why: 'You check in with happy clients and help them pick their next step with the company.' },
+  { id: 'dm', name: 'Inbound Chat Rep', cat: 'Chat role', how: 'Live chat', start: 'No experience needed', job: 'Answer and book', time: 'Flexible hours', ease: 3, eve: 1, why: 'People write to the company first. You answer their questions and book them a call.' }
 ];
 var INDS = [
   { id: 'fitness', label: 'Fitness & health', co: 'fitness coaching', lead: 'I\'ve tried 3 diets and nothing sticks', ask: 'That\'s frustrating. What usually makes it fall apart?', win: 'down 12 lbs' },
@@ -768,20 +785,30 @@ ROLES.forEach(function (r) { INDS.forEach(function (n) { P.push({ id: r.id + '-'
 function workScreen(p) {
   var n = p.ind, r = p.role.id;
   var head = function (ic, t, s) { return '<div class="ws-h"><i>' + ic + '</i><div><b>' + t + '</b><span>' + s + '</span></div></div>'; };
-  if (r === 'dm') return '<div class="ws">' + head(ICON.chat, 'New message', n.label) + '<div class="ws-c"><p class="in">' + n.lead + '</p><p class="out">' + n.ask + '</p><p class="in">Honestly, I need help with it</p><p class="out">Want to hop on a quick call with the team?</p></div><div class="ws-f ok">&#10003; Call booked, Thursday 6 PM</div></div>';
+  if (r === 'dm') return '<div class="ws">' + head(ICON.chat, 'Live chat', n.label) + '<div class="ws-c"><p class="in">' + n.lead + '</p><p class="out">' + n.ask + '</p><p class="in">Honestly, I need help with it</p><p class="out">Want to hop on a quick call with the team?</p></div><div class="ws-f ok">&#10003; Call booked, Thursday 6 PM</div></div>';
   if (r === 'phone') return '<div class="ws dark"><div class="ws-call"><i>' + ICON.phoneline + '</i><b>Inbound lead</b><span>' + n.label + ' &middot; filled out the form 2 min ago</span></div><div class="ws-note"><em>What they wrote</em>&ldquo;' + n.lead + '&rdquo;</div><div class="ws-btns"><u class="no"></u><u class="yes"></u></div></div>';
-  if (r === 'follow') return '<div class="ws">' + head(ICON.retry, 'Follow-ups today', n.label) + '<div class="ws-l"><div><b>Marcus</b><span>Day 2 &middot; replied</span><em class="g">Warm</em></div><div><b>Dana</b><span>Day 4 &middot; asked about price</span><em class="g">Warm</em></div><div><b>Chris</b><span>Day 7 &middot; check in tonight</span><em>To do</em></div></div><div class="ws-f ok">&#10003; Dana is back on the calendar</div></div>';
+  if (r === 'coord') return '<div class="ws">' + head(ICON.clock2, 'Today\'s calendar', n.label) + '<div class="ws-l"><div><b>Marcus</b><span>5:30 PM</span><em class="g">Confirmed</em></div><div><b>Dana</b><span>6:15 PM</span><em class="g">Confirmed</em></div><div><b>Chris</b><span>7:00 PM</span><em>Call next</em></div></div><div class="ws-f ok">&#10003; 3 people booked tonight</div></div>';
   if (r === 'renew') return '<div class="ws">' + head(ICON.heart, 'Client check-in', n.label) + '<div class="ws-c"><p class="in">Update: ' + n.win + '!</p><p class="out">Love that. What do you want to go after next?</p><p class="in">I don\'t want to stop now</p><p class="out">Let\'s map out the next 90 days</p></div><div class="ws-f ok">&#10003; Client renewed</div></div>';
   return '<div class="ws dark"><div class="ws-v"><div><i>J</i><span>Jordan, buyer</span></div><div class="me"><i>You</i><span>At home</span></div></div><div class="ws-note"><em>On the call</em>&ldquo;' + n.lead + '&rdquo;</div><div class="ws-f ok">&#10003; Payment link sent</div></div>';
 }
 
-/* the free message: written from their job, role and industry */
-function firstMessage(p) {
-  var a = (S.answers || [])[1], k = a == null ? 'other' : Q[1].opts[a].job;
-  var me = (S.lead && S.lead.firstName) || 'Alex', n = p.ind.co, art = /^[aeiou]/i.test(n) ? 'an ' : 'a ';
-  return 'Hey [Name], I saw you run ' + art + n + ' company and I\'d love to be your next ' + p.role.name.toLowerCase().replace('dm', 'DM') + '. I\'m ' + me + '. ' + JOBS[k].msg + '.' +
-    (k === 'sales' ? ' ' : ' I\'m new to remote sales, but I\'m coachable and I follow up. ') +
-    'I recorded a 60-second video on why I\'d be a good fit. Can I send it over?';
+/* the free part of the playbook: why they fit, and one interview answer built from their job */
+var FIT = {
+  retail: 'You already help people decide what to buy.',
+  server: 'You already read people fast and stay calm under pressure.',
+  warehouse: 'You already show up on time and hit a number every shift.',
+  office: 'You already stay organized and keep things moving.',
+  health: 'You already listen to people when it matters most.',
+  trades: 'You already work hard and talk straight with people.',
+  student: 'You already learn fast and take feedback well.',
+  sales: 'You already know how to run a call and track your numbers.',
+  other: 'You already know how to talk to people.'
+};
+function jobKey() { var a = (S.answers || [])[1]; return a == null ? 'other' : Q[1].opts[a].job; }
+function interviewAnswer(p) {
+  var k = jobKey();
+  return JOBS[k].msg + '. ' + (k === 'sales' ? 'I want to bring that to a company whose offer I believe in. ' : 'I\'m new to remote sales, but I learn fast and I like being coached. ') +
+    'I picked ' + p.ind.co + ' because I want to help people with something real.';
 }
 
 /* ---------------------------------------------------------------- state */
@@ -918,8 +945,8 @@ function checkEmail(raw) {
   var s = String(raw || '').trim().toLowerCase();
   var m = /^([a-z0-9._%+'\-]+)@((?:[a-z0-9](?:[a-z0-9\-]*[a-z0-9])?\.)+[a-z]{2,})$/.exec(s);
   if (!m) return { ok: false, error: 'That email doesn\'t look right. Check it and try again.' };
-  if (/^(test|testing|asdf|qwerty|fake|none|noemail|1234|12345|123456)\d*$/.test(m[1])) return { ok: false, error: 'Use your real email so we can send your message.' };
-  if (DISPOSABLE.indexOf(m[2]) >= 0) return { ok: false, error: 'Use your real email so we can send your message.' };
+  if (/^(test|testing|asdf|qwerty|fake|none|noemail|1234|12345|123456)\d*$/.test(m[1])) return { ok: false, error: 'Use your real email so we can save your playbook.' };
+  if (DISPOSABLE.indexOf(m[2]) >= 0) return { ok: false, error: 'Use your real email so we can save your playbook.' };
   return { ok: true, value: s };
 }
 function checkPhone(raw, cc) {
@@ -997,7 +1024,7 @@ function ranked() {
 }
 function role() { for (var i = 0; i < P.length; i++) if (P[i].id === S.roleId) return P[i]; return ranked()[0].p; }
 
-var ACH = { q1: ['&#127919;', 'Goal Locked In'], dayinlife: ['&#9889;', 'Speed Runner'], howpaid: ['&#129517;', 'Industry Chosen'], reality: ['&#128176;', 'Big Dreamer'], scan: ['&#129504;', 'Profile Complete'], email: ['&#128737;&#65039;', 'Role Locked In'], reveal: ['&#127942;', 'First Message Unlocked'] };
+var ACH = { q1: ['&#127919;', 'Goal Locked In'], dayinlife: ['&#9889;', 'Speed Runner'], howpaid: ['&#129517;', 'Industry Chosen'], reality: ['&#128176;', 'Big Dreamer'], scan: ['&#129504;', 'Profile Complete'], email: ['&#128737;&#65039;', 'Role Locked In'], reveal: ['&#127942;', 'Role Playbook Unlocked'] };
 var lastI = -1, lastXp = 0, lastLvl = 1;
 function game(i, answered) {
   var xp = answered * 100 + i * 25, lvl = 1 + Math.floor(i / 4);
@@ -1034,14 +1061,14 @@ function byAaron(small) { return '<div class="by' + (small ? ' sm' : '') + '"><i
 
 /* 1 */
 function hero() {
-  var pick = ['dm-fitness', 'closer-business', 'follow-realestate', 'phone-recovery', 'renew-creator', 'dm-agency', 'closer-dating'].map(function (id) { return P.filter(function (p) { return p.id === id; })[0]; });
+  var pick = ['closer-business', 'coord-fitness', 'renew-creator', 'phone-recovery', 'closer-realestate', 'dm-agency', 'coord-dating'].map(function (id) { return P.filter(function (p) { return p.id === id; })[0]; });
   screen('<div class="center">' + byAaron() + '<div class="mt16"><span class="pill">Get Hired With AI</span></div>' +
-    '<h1 class="mt16">AI Builds Your <span class="hl">Remote Sales Plan</span> <span class="nw">(Before You Pay)</span></h1>' +
-    '<p class="sub">Answer a few quick questions. The AI matches you with a remote sales role that <b>fits your life</b>, and writes the first message you send to get hired. <span class="hlt">Read it before you pay a single cent.</span></p>' +
+    '<h1 class="mt16">AI Finds Your <span class="hl">Remote Sales Role</span> <span class="nw">(Before You Pay)</span></h1>' +
+    '<p class="sub">Answer a few quick questions. The AI matches you with a remote sales role that <b>fits your life</b>, and builds your playbook for landing it. <span class="hlt">See your match before you pay a single cent.</span></p>' +
     '<div class="cf" id="cf"><div class="cf-stage">' + pick.map(function (p, k) { return '<button class="cf-card" data-k="' + k + '" aria-label="' + p.name + ', ' + esc(p.ind.label) + '"><span class="cf-frame"><span class="cf-ws">' + workScreen(p) + '<span class="cf-cap">' + p.name + '</span></span></span></button>'; }).join('') + '</div><div class="cf-dots">' + pick.map(function (p, k) { return '<button class="cf-dot" data-k="' + k + '" aria-label="Show role ' + (k + 1) + '"></button>'; }).join('') + '</div></div>' +
-    '<div class="mt24">' + cta('Build My Plan') + '</div>' +
+    '<div class="mt24">' + cta('Find My Role') + '</div>' +
     '<div class="trust"><span>' + ICON.laptopT + 'Work from anywhere</span><span>' + ICON.star + 'No experience needed</span><span>' + ICON.clock + 'About 2 minutes</span></div>' +
-    '<p class="fine">No card needed to see your plan</p></div>');
+    '<p class="fine">No card needed to see your match</p></div>');
   bindNext(); coverflow();
 }
 function coverflow() {
@@ -1073,7 +1100,7 @@ function coverflow() {
 
 /* 2 */
 function calibrate() {
-  screen('<div class="center"><span class="pill">Quick matching</span><h2 class="mt16">Before The AI Starts <span class="hl">Building Your Plan</span></h2>' +
+  screen('<div class="center"><span class="pill">Quick matching</span><h2 class="mt16">Before The AI Starts <span class="hl">Finding Your Role</span></h2>' +
     '<p class="sub">It needs <b>a few quick answers</b> about your goals and your situation. No typing. Just tap.</p>' +
     '<div class="circles"><span class="c1">GOALS</span><span class="c2">SKILLS</span><span class="c3">TIME</span><span class="c4">INTERESTS</span><div class="you">YOU</div></div>' + cta('Start The Quiz') + '</div>');
   bindNext();
@@ -1110,7 +1137,7 @@ function howpaid() {
   var d = CONFIG.deal, c = d.price * d.rate;
   screen('<div class="center"><span class="pill">How do I earn?</span><h2 class="mt16">How Remote Sales Works, <span class="hl">In Plain English</span></h2></div><div class="stack mt20">' +
     '<div class="card"><div class="row"><div class="num">1</div><div><div class="t">Someone asks for help</div><div class="s">They see a company\'s ad and fill out a form. No cold calling. They came to you.</div></div></div></div>' +
-    '<div class="card"><div class="row"><div class="num">2</div><div><div class="t">You talk to them</div><div class="s">By chat, phone or video. You ask questions and find out if the program is right for them.</div></div></div></div>' +
+    '<div class="card"><div class="row"><div class="num">2</div><div><div class="t">You talk to them</div><div class="s">By phone or video. You ask questions and find out if the program is right for them.</div></div></div></div>' +
     '<div class="card"><div class="row"><div class="num">3</div><div><div class="t">They join, you get paid</div><div class="s">Example math: a ' + money(d.price) + ' program at ' + Math.round(d.rate * 100) + '% commission is ' + money(c) + ' for you from one sale.</div></div></div></div>' +
     '</div><div class="spn-l mt20">What a commission notification looks like</div><div class="spn"><div class="spn-ic">' + ICON.dollar + '</div><div class="spn-b"><div class="spn-h"><b>Deal closed</b><span>now</span></div><div class="spn-t">' + money(d.price) + ' coaching program &middot; your commission: ' + money(c) + '</div></div></div><div class="mt20">' + cta('Got It') + '</div>');
   bindNext();
@@ -1163,9 +1190,9 @@ function didyouknow() {
 function plan() {
   screen('<div class="center"><span class="pill">Your game plan</span><h2 class="mt16">Your <span class="hl">Exact Path</span> To A Remote Sales Role</h2><p class="sub">Three steps. AI does the hard one.</p></div><div class="stack mt20">' +
     '<div class="card"><div class="row"><div class="num">1</div><div><div class="t">Pick your role</div><div class="s">The AI shows roles that match your answers. Tap the one you like.</div><span class="tag you">You do this</span></div></div></div>' +
-    '<div class="card"><div class="row"><div class="num">2</div><div><div class="t">AI writes your first message</div><div class="s">Built from your job and your answers, even if you\'ve never sold anything.</div><span class="tag ai">AI does this</span></div></div></div>' +
-    '<div class="card"><div class="row"><div class="num">3</div><div><div class="t">Unlock ' + offerName() + ' &amp; start applying</div><div class="s">' + cash(CONFIG.offer.price) + ' one-time. Use it to land your first role.</div><span class="tag you">You do this</span></div><span class="gp-ic">' + ICON.rocket + '</span></div></div>' +
-    '</div><div class="card mt16 center" style="border-color:rgba(47,212,128,.5)"><b style="color:#15803d">You read your message first.</b> <span style="color:var(--muted)">Only pay if you want the rest.</span></div><div class="mt20">' + cta('Okay, What\'s It Cost?') + '</div>');
+    '<div class="card"><div class="row"><div class="num">2</div><div><div class="t">AI builds your role playbook</div><div class="s">What the job is, why you fit, and what to say in the interview.</div><span class="tag ai">AI does this</span></div></div></div>' +
+    '<div class="card"><div class="row"><div class="num">3</div><div><div class="t">Unlock it &amp; get hired</div><div class="s">' + cash(CONFIG.offer.price) + ' one-time. Follow the steps to land your first role.</div><span class="tag you">You do this</span></div><span class="gp-ic">' + ICON.rocket + '</span></div></div>' +
+    '</div><div class="card mt16 center" style="border-color:rgba(47,212,128,.5)"><b style="color:#15803d">You see your match first.</b> <span style="color:var(--muted)">Only pay if you want the rest.</span></div><div class="mt20">' + cta('Okay, What\'s It Cost?') + '</div>');
   bindNext();
 }
 /* cost */
@@ -1176,13 +1203,13 @@ function cost() {
     row(ICON.zap, offerName(), val(o.line, 'One line: what it does'), '<b>' + cash(o.price) + '</b>', 'one-time') +
     o.bonuses.map(function (b, i) { return row(i ? ICON.phoneline : ICON.sprout, val(b[0], 'BONUS ' + (i + 1)), val(b[1], 'One line about it'), '<b class="free">FREE</b>', 'included', true); }).join('') +
     row(ICON.laptop, 'Laptop, wifi, quiet room', 'That\'s the whole office', '<b>$0</b>', 'you have it') +
-    '</div><div class="fc-total"><div class="fc-tl">Total to start</div><div class="fc-tn">' + cash(o.price) + '<svg viewBox="0 0 160 70" preserveAspectRatio="none" aria-hidden="true"><path d="M14 40 C 10 14, 80 4, 130 10 C 160 16, 158 56, 100 62 C 50 67, 4 58, 18 30" fill="none" stroke="#22c55e" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="fc-ts">No inventory. No ads. No store.</div></div><div class="mt16">' + cta('Let\'s Find My Role') + '</div>');
+    '</div><div class="fc-total"><div class="fc-tl">Total to start</div><div class="fc-tn">' + cash(o.price) + '<svg viewBox="0 0 160 70" preserveAspectRatio="none" aria-hidden="true"><path d="M14 40 C 10 14, 80 4, 130 10 C 160 16, 158 56, 100 62 C 50 67, 4 58, 18 30" fill="none" stroke="#22c55e" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="fc-ts">Less than a takeout dinner.</div></div><div class="mt16">' + cta(cash(o.price) + '? Let\'s Find My Role') + '</div>');
   bindNext();
 }
 /* guarantee */
 function guarantee() {
   var d = days(), dd = CONFIG.guaranteeDays > 0 ? d : ph('XX');
-  screen('<div class="center"><span class="pill">Risk-free &middot; ' + d + '-day guarantee</span><h2 class="mt16">Your Purchase Is Backed By Our <span class="hl">Unconditional ' + d + '-Day Guarantee.</span></h2><p class="sub">If you don\'t like it for <b>any</b> reason and want your money back, send us a <b>one-line email</b> any time in the first ' + dd + ' days and we\'ll refund you.</p></div>' +
+  screen('<div class="center"><span class="pill">Risk-free &middot; ' + d + '-day guarantee</span><h2 class="mt16">Your Purchase Is Backed By Our <span class="hl">Unconditional ' + d + '-Day Guarantee.</span></h2><p class="sub">If you don\'t like your playbook for <b>any</b> reason and want your money back, send us a <b>one-line email</b> any time in the first ' + dd + ' days and we\'ll refund you.</p></div>' +
     '<div class="gs">' + '<svg class="gs-seal" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="gsg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset=".55" stop-color="#ffa63d"/><stop offset="1" stop-color="#2c6cf7"/></linearGradient><path id="gst" d="M 40 100 A 60 60 0 0 1 160 100"/><path id="gsb" d="M 34 100 A 66 66 0 0 0 166 100"/></defs><g fill="url(#gsg)"><circle cx="186.0" cy="100.0" r="11"/><circle cx="184.1" cy="117.9" r="11"/><circle cx="178.6" cy="135.0" r="11"/><circle cx="169.6" cy="150.5" r="11"/><circle cx="157.5" cy="163.9" r="11"/><circle cx="143.0" cy="174.5" r="11"/><circle cx="126.6" cy="181.8" r="11"/><circle cx="109.0" cy="185.5" r="11"/><circle cx="91.0" cy="185.5" r="11"/><circle cx="73.4" cy="181.8" r="11"/><circle cx="57.0" cy="174.5" r="11"/><circle cx="42.5" cy="163.9" r="11"/><circle cx="30.4" cy="150.5" r="11"/><circle cx="21.4" cy="135.0" r="11"/><circle cx="15.9" cy="117.9" r="11"/><circle cx="14.0" cy="100.0" r="11"/><circle cx="15.9" cy="82.1" r="11"/><circle cx="21.4" cy="65.0" r="11"/><circle cx="30.4" cy="49.5" r="11"/><circle cx="42.5" cy="36.1" r="11"/><circle cx="57.0" cy="25.5" r="11"/><circle cx="73.4" cy="18.2" r="11"/><circle cx="91.0" cy="14.5" r="11"/><circle cx="109.0" cy="14.5" r="11"/><circle cx="126.6" cy="18.2" r="11"/><circle cx="143.0" cy="25.5" r="11"/><circle cx="157.5" cy="36.1" r="11"/><circle cx="169.6" cy="49.5" r="11"/><circle cx="178.6" cy="65.0" r="11"/><circle cx="184.1" cy="82.1" r="11"/><circle cx="100" cy="100" r="88"/></g><circle cx="100" cy="100" r="76" fill="#fff8ef" stroke="#2c6cf7" stroke-width="2"/><circle cx="100" cy="100" r="50" fill="none" stroke="#7d9ff2" stroke-width="1" stroke-dasharray="2 3"/><text font-family="Bungee,sans-serif" font-size="12" fill="#1e4ab0" letter-spacing="2"><textPath href="#gst" startOffset="50%" text-anchor="middle">UNCONDITIONAL</textPath></text><text font-family="Bungee,sans-serif" font-size="12" fill="#1e4ab0" letter-spacing="2"><textPath href="#gsb" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">MONEY BACK</textPath></text><text x="100" y="104" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="46" fill="#2c6cf7">'+d+'</text><text x="100" y="120" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="700" font-size="10" letter-spacing="3" fill="#11141c">DAY</text><text x="100" y="134" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="600" font-size="7.5" letter-spacing="2.5" fill="#5f6a85">GUARANTEE</text></svg>' + '<span class="gs-chip c1">' + ICON.mail + 'One email</span><span class="gs-chip c2">' + ICON.clock2 + d + ' days</span><span class="gs-chip c3">' + ICON.lock + 'Secure</span><span class="gs-chip c4">' + ICON.heart + 'No questions</span><span class="gs-dot c5">' + ICON.spark + '</span><span class="gs-dot c6">' + ICON.check + '</span></div>' + cta('I\'m Reassured!') + '<p class="gs-fine">No forms. No questions. No hoops. One email.</p>');
   bindNext();
 }
@@ -1215,22 +1242,22 @@ function roles() {
   var list = ranked(), i = pIndex % list.length, cur = list[i], p = cur.p, r = p.role;
   var rar = cur.match && i === 0 ? 'legendary' : cur.match && cur.score >= list[0].score - 12 ? 'epic' : 'rare';
   var lab = { legendary: 'BEST FIT', epic: 'GREAT FIT', rare: cur.match ? 'GOOD FIT' : 'WORTH A LOOK' }[rar];
-  screen('<div class="center"><span class="pill green">Matched to your answers</span><h2 class="mt12">Your <span class="hl">Top Roles</span> Are Ready</h2><p class="sub" style="font-size:13px">Tap "Next" to see more. Tap the blue button to write your message.</p></div>' +
+  screen('<div class="center"><span class="pill green">Matched to your answers</span><h2 class="mt12">Your <span class="hl">Top Roles</span> Are Ready</h2><p class="sub" style="font-size:13px">Tap "Next" to see more. Tap the blue button to build your playbook.</p></div>' +
     '<div class="pcard mt16 ' + rar + '"><div class="stage">' + workScreen(p) + '</div><div class="info"><div class="statrow"><span class="st-rar ' + rar + '">&#9733; ' + lab + '</span><span class="st-t">' + esc(p.ind.label) + '</span></div><div class="cat">' + r.cat + '</div><div class="nm">' + r.name + '</div><div class="bl">' + r.why + '</div>' +
     '<div class="kv"><div><div class="k">How you talk</div><div class="v">' + r.how + '</div></div><div><div class="k">Your job</div><div class="v">' + r.job + '</div></div><div><div class="k">Experience</div><div class="v">' + r.start + '</div></div><div><div class="k">Schedule</div><div class="v">' + r.time + '</div></div></div>' +
     '<div class="mtags">' + (cur.why.length ? cur.why.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join('') : '<span class="alt">Outside your pick, still a real path in</span>') + '</div></div></div>' +
-    '<div class="stack mt16">' + cta('Write My Message For This', 'pick') + '<button class="btn2" id="nextp">Next role &rarr;</button></div>');
+    '<div class="stack mt16">' + cta('Build My Playbook For This', 'pick') + '<button class="btn2" id="nextp">Next role &rarr;</button></div>');
   document.getElementById('pick').onclick = function () { S.roleId = p.id; save(); px('SalesRolePicked', { role: p.id }); next(); };
   document.getElementById('nextp').onclick = function () { SFX.spin(420); pIndex++; roles(); };
 }
 /* opt-in */
 function email() {
   var p = role(), L = S.draft || S.lead || {};
-  screen('<div class="center"><span class="pill">Role saved for you</span><h2 class="mt16"><span class="hl">Great Pick.</span> Where Should We Send Your Message?</h2></div>' +
-    '<div class="mini mt20"><span class="mini-ic">' + ICON.chat + '</span><div><div style="font-weight:800;font-size:14px">' + p.name + '</div><div style="color:var(--muted);font-size:12px">' + esc(p.ind.label) + '</div></div><span class="lock">&#10003; Locked</span></div>' +
+  screen('<div class="center"><span class="pill">Role saved for you</span><h2 class="mt16"><span class="hl">Great Pick.</span> Who Is This Playbook For?</h2></div>' +
+    '<div class="mini mt20"><span class="mini-ic">' + ICON.check + '</span><div><div style="font-weight:800;font-size:14px">' + p.name + '</div><div style="color:var(--muted);font-size:12px">' + esc(p.ind.label) + '</div></div><span class="lock">&#10003; Locked</span></div>' +
     '<form id="f" class="stack mt16" novalidate><label class="field"><span>&#128100;</span><input id="fn" autocomplete="given-name" aria-label="First name" placeholder="First name" value="' + esc(L.firstName || '') + '" /></label>' +
     '<label class="field"><span>&#9993;&#65039;</span><input id="em" type="email" inputmode="email" autocomplete="email" aria-label="Email address" placeholder="Email address" value="' + esc(L.email || '') + '" /></label><div class="err" id="eme"></div>' +
-    '<div class="field"><select id="cc" aria-label="Country code"><option value="+1">&#127482;&#127480; +1</option><option value="+44">&#127468;&#127463; +44</option><option value="+61">&#127462;&#127482; +61</option><option value="+">Other +</option></select><input id="ph" type="tel" inputmode="tel" autocomplete="tel-national" aria-label="Mobile number" placeholder="Mobile number" value="' + esc(L.phoneRaw || '') + '" /></div><div class="err" id="phe"></div>' + cta('Write My Message', 'sub') +
+    '<div class="field"><select id="cc" aria-label="Country code"><option value="+1">&#127482;&#127480; +1</option><option value="+44">&#127468;&#127463; +44</option><option value="+61">&#127462;&#127482; +61</option><option value="+">Other +</option></select><input id="ph" type="tel" inputmode="tel" autocomplete="tel-national" aria-label="Mobile number" placeholder="Mobile number" value="' + esc(L.phoneRaw || '') + '" /></div><div class="err" id="phe"></div>' + cta('Build My Playbook', 'sub') +
     '</form><p class="fine">By continuing you agree to be contacted by Aaron\'s team by call, text or email. Unsubscribe anytime. <a href="https://remotesaleshq.io/privacy">Privacy Policy</a></p>' + (CONFIG.preview ? '<button class="link" id="sample">Test only: skip with a sample name</button>' : ''));
   var $ = function (i) { return document.getElementById(i); }, fn = $('fn'), em = $('em'), pn = $('ph'), cc = $('cc'), btn = $('sub');
   if (L.cc) cc.value = L.cc;
@@ -1245,49 +1272,63 @@ function email() {
     showErr('eme', er.ok ? '' : er.error); showErr('phe', pr.ok ? '' : pr.error);
     if (!fn.value.trim() || !er.ok || !pr.ok) return;
     S.lead = { firstName: fn.value.trim(), email: er.value, phone: pr.value, phoneRaw: pn.value.trim(), cc: cc.value };
-    S.roleId = p.id; S.leadAt = S.leadAt || Date.now(); delete S.draft; save(); sendLead(); pxStd('Lead', { content_name: 'Remote Sales Plan', content_category: p.id }); next();
+    S.roleId = p.id; S.leadAt = S.leadAt || Date.now(); save(); btn.disabled = true;
+    sendLead(function (bad) {
+      if (bad) { delete S.lead; delete S.leadAt; save(); btn.disabled = false; showErr(bad.field === 'phone' ? 'phe' : 'eme', bad.error || 'Check your details and try again.'); return; }
+      delete S.draft; save(); pxStd('Lead', { content_name: 'Remote Role Playbook', content_category: p.id }); if (step === 'email') next();
+    });
   };
   if ($('sample')) $('sample').onclick = function () { S.lead = { firstName: 'Alex', email: '', phone: '' }; S.roleId = p.id; S.leadAt = Date.now(); delete S.draft; save(); next(); };
 }
-function sendLead() {
-  if (CONFIG.preview || !CONFIG.leadEndpoint) return;
-  var L = S.lead, p = role(), ans = {}; Q.forEach(function (q, i) { var a = S.answers[i]; if (a != null) ans[q.key] = q.opts[a].tag; });
-  var body = JSON.stringify({ name: L.firstName, email: L.email, phone: L.phone, source: 'sales-quiz', role: p.name, industry: p.ind.label, answers: ans, utm: S.utm || null, pageUrl: location.href });
+/* done(bad): bad = the checker's answer when it refuses the email or phone. A network problem never blocks the visitor. */
+function sendLead(done) {
+  if (CONFIG.preview || !CONFIG.leadEndpoint) return done();
+  var L = S.lead, p = role(), ans = {}, over = false; Q.forEach(function (q, i) { var a = S.answers[i]; if (a != null) ans[q.key] = q.opts[a].tag; });
+  var body = JSON.stringify({ first_name: L.firstName, email: L.email, phone: L.phone, role: p.name, industry: p.ind.label, answers: ans, utm: S.utm || null });
+  function finish(bad) { if (over) return; over = true; done(bad); }
+  setTimeout(finish, 7000);
   (function attempt(n) {
-    var again = function () { if (n < 2) setTimeout(function () { attempt(n + 1); }, 1500); };
-    fetch(CONFIG.leadEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true }).then(function (r) { if (!r.ok) again(); }).catch(again);
+    var again = function () { if (n < 2) setTimeout(function () { attempt(n + 1); }, 1500); else finish(); };
+    fetch(CONFIG.leadEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true }).then(function (r) {
+      if (r.ok) return finish();
+      if (r.status === 400) return r.json().then(finish);
+      again();
+    }).catch(again);
   })(1);
 }
 /* AI writing */
 function build() {
-  var p = role(), items = ['Reading your background', 'Finding the skill your job already taught you', 'Picking the right opening line', 'Writing your first message', 'Checking it sounds like you'];
-  screen('<div class="center"><span class="pill">Writing your message</span><h2 class="mt16">Building Your <span class="hl">' + p.name + '</span> Plan</h2><p class="sub">Your job. Your answers. Watch it come together.</p></div><div class="typing mt20" aria-hidden="true"><i></i><i></i><i></i></div><ul class="scan card mt16">' +
+  var p = role(), items = ['Reading your background', 'Finding the skill your job already taught you', 'Mapping out the role', 'Writing your interview answer', 'Putting your playbook together'];
+  screen('<div class="center"><span class="pill">Building your playbook</span><h2 class="mt16">Building Your <span class="hl">' + p.name + '</span> Playbook</h2><p class="sub">Your job. Your answers. Watch it come together.</p></div><div class="typing mt20" aria-hidden="true"><i></i><i></i><i></i></div><ul class="scan card mt16">' +
     items.map(function (it, k) { return '<li id="bi' + k + '"><span class="ck">&#10003;</span>' + it + '</li>'; }).join('') + '</ul><div class="prog mt16"><i id="bp"></i></div>');
   runList('bi', items.length, 'bp', 1200, function (k) { SFX[['levelUp', 'tap', 'coin', 'tick', 'tap'][k]](); }, function (done) { SFX.coin(); setTimeout(done, 600); });
 }
-/* the phone with their free message and the locked rest */
+/* the playbook: free part open, the rest locked */
 function planPreview(p, open) {
-  var bar = function (w) { return '<u style="width:' + w + '%"></u>'; };
-  return '<div class="phone"><div class="url">Your ' + p.name + ' plan</div><div class="msg-to"><i>' + ICON.chat + '</i><div><b>Hiring manager</b><span>' + esc(p.ind.label) + ' company</span></div></div><div class="msg-b"><p id="msg">' + esc(firstMessage(p)) + '</p><button class="copy" id="copy">Copy my message</button></div>' +
-    '<div class="msg-l' + (open ? ' open' : '') + '"><div class="blur" aria-hidden="true">' + bar(92) + bar(78) + bar(86) + bar(54) + '</div><div class="lockcard">' + (open ? ICON.check : ICON.lock) + '<b>' + offerName() + '</b><span>' + (open ? 'Unlocked. It\'s inside your portal.' : 'Unlocks everything after your first message') + '</span></div></div></div>';
+  var sec = function (ic, h, b) { return '<div class="pb-s"><i>' + ic + '</i><div><b>' + h + '</b>' + b + '</div></div>'; };
+  var lk = function (x) { return '<div class="pb-l">' + (open ? ICON.check : ICON.lock) + '<span>' + x + '</span></div>'; };
+  return '<div class="phone"><div class="url">Your role playbook</div><div class="pb-h"><span>Your match</span><b>' + p.name + '</b><em>' + esc(p.ind.label) + '</em></div>' +
+    sec(ICON.star, 'Why you fit', '<p>' + FIT[jobKey()] + '</p>') + sec(ICON.laptop, 'What you do', '<p>' + p.role.why + '</p>') +
+    sec(ICON.chat, 'When they ask "Why should we hire you?"', '<p class="pb-a" id="msg">' + esc(interviewAnswer(p)) + '</p><button class="copy" id="copy">Copy my answer</button>') +
+    '<div class="pb-k' + (open ? ' open' : '') + '"><div class="pb-kh">' + (open ? 'Unlocked in your portal' : 'Locked') + '</div>' + ['Where this role is hiring', 'The interview, question by question', 'Your steps to get hired', 'Your first week game plan'].map(lk).join('') + '</div></div>';
 }
 function bindCopy() {
   var b = document.getElementById('copy'); if (!b) return;
   b.onclick = function () {
     var ok = function () { b.textContent = 'Copied'; }, no = function () { var r = document.createRange(); r.selectNodeContents(document.getElementById('msg')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected, now copy it'; };
     try { navigator.clipboard.writeText(document.getElementById('msg').textContent).then(ok, no); } catch (e) { no(); }
-    setTimeout(function () { b.textContent = 'Copy my message'; }, 2200);
+    setTimeout(function () { b.textContent = 'Copy my answer'; }, 2200);
   };
 }
 /* reveal + offer */
 function reveal() {
   var p = role(), o = CONFIG.offer; if (!S.leadAt) { S.leadAt = Date.now(); save(); }
   pxStd('ViewContent', { content_name: 'Sales Plan Reveal', value: o.price, currency: 'USD' });
-  screen('<div class="timer">&#9201;&#65039; Your plan is saved for <b id="tmr">72:00:00</b></div><div class="center mt16">' + byAaron(true) + '<div class="mt12"><span class="pill green">First message written</span></div><h2 class="mt12">Your First Message Is <span class="hl">Ready</span>. Now Let\'s Get You Hired.</h2></div>' +
+  screen('<div class="timer">&#9201;&#65039; Your playbook is saved for <b id="tmr">72:00:00</b></div><div class="center mt16">' + byAaron(true) + '<div class="mt12"><span class="pill green">Playbook built</span></div><h2 class="mt12">Your Role Is <span class="hl">Matched</span>. Now Let\'s Get You Hired.</h2></div>' +
     '<div class="mt20">' + planPreview(p) + '</div><h3 class="wi-h mt24">What\'s Included:</h3><div class="wi">' +
-    o.includes.map(function (r, i) { return '<div class="wi-row"><span class="wi-ck">&#10003;</span><div class="wi-b"><div class="wi-t">' + val(r[0], 'INCLUDED ITEM ' + (i + 1)) + '</div><div class="wi-s">' + val(r[1], 'What it does for them') + '</div></div><div class="wi-p"><s>' + cash(r[2]) + '</s></div></div>'; }).join('') +
-    o.bonuses.map(function (b, i) { return '<div class="wi-row bonus"><span class="wi-ck">' + ICON.gift + '</span><div class="wi-b"><div class="wi-t">' + val(b[0], 'BONUS ' + (i + 1)) + ' <em>Bonus</em></div><div class="wi-s">' + val(b[1], 'One line about it') + '</div></div><div class="wi-p"><b>FREE</b></div></div>'; }).join('') +
-    '</div><div class="wi-total"><span>Total value <s>' + cash(o.value) + '</s></span><b><small>Only </small>' + cash(o.price) + '</b></div><div class="mt16">' + cta('Unlock My Full Plan', 'claim') + '</div><p class="fine">One-time payment of ' + cash(o.price) + '.' + (CONFIG.showGuarantee ? ' ' + days() + '-day money-back guarantee.' : '') + '</p>');
+    o.includes.map(function (r, i) { return '<div class="wi-row"><span class="wi-ck">&#10003;</span><div class="wi-b"><div class="wi-t">' + val(r[0], 'INCLUDED ITEM ' + (i + 1)) + '</div><div class="wi-s">' + val(r[1], 'What it does for them') + '</div></div><div class="wi-p">' + (r[2] ? '<s>' + cash(r[2]) + '</s>' : '<span>Included</span>') + '</div></div>'; }).join('') +
+    '<div class="wi-row bonus"><span class="wi-ck">' + ICON.gift + '</span><div class="wi-b"><div class="wi-t">' + val(o.revealBonus[0], 'BONUS') + ' <em>Bonus</em></div><div class="wi-s">' + val(o.revealBonus[1], 'One line about it') + '</div></div><div class="wi-p"><b>FREE</b><span><s>' + cash(o.revealBonus[2]) + '</s> &middot; included</span></div></div>' +
+    '</div><div class="wi-total"><span>Total value <s>' + cash(o.value) + '</s></span><b><small>Only </small>' + cash(o.price) + '</b></div><div class="mt16">' + cta('Claim My Playbook - ' + cash(o.price), 'claim') + '</div><p class="fine">One-time payment.' + (CONFIG.showGuarantee ? ' ' + days() + '-day money-back guarantee.' : '') + '</p>');
   confetti(); SFX.jackpot(); bindCopy();
   (function tick() {
     var el = document.getElementById('tmr'); if (!el) return;
@@ -1348,9 +1389,9 @@ function upsellPage(u, n, t, visual, nextPage) {
   document.getElementById('acc').onclick = function () { checkout(u, 'upsell' + n, nextPage, function () { S['up' + n] = true; save(); bought('upsell' + n, u.price); go(nextPage); }); };
 }
 function upsell1() {
-  var p = role(), nt = function (d, cls, ic, h, t) { return '<div class="ot-n d' + d + '"><div class="ot-ic ' + cls + '">' + ic + '</div><div class="ot-nb"><div class="ot-nh"><b>' + h + '</b><span>now</span></div><div class="ot-nt">' + t + '</div></div></div>'; };
-  upsellPage(CONFIG.upsell1, 1, { pill: 'One-time offer &middot; Get the reply', head: 'Your Message Is Ready. <span class="hl">Now Get The Interview.</span>', sub: 'Most people send one message and quit. This is the next problem you hit: getting a hiring manager to answer and say yes to a call.', badTitle: 'On your own', bad: ['Send once, then wait', 'Freeze when they reply', 'Guess in the interview'], cta: 'Yes! Add This', no: 'No thanks, I\'ll handle replies on my own' },
-    '<div class="ot-phone"><span class="ot-chip">What you\'re aiming for</span><div class="ot-clock">9:41</div><div class="ot-date">HIRING MANAGERS</div>' + nt(1, 'sms', ICON.chat, 'Hiring manager', 'Just watched your video. Are you free tomorrow?') + nt(2, 'mail', ICON.mail, 'Interview invite', esc(p.name) + ' interview, 3:00 PM on Zoom') + nt(3, 'sms', ICON.check, 'Hiring manager', '<em>When can you start?</em>') + '</div>', 'upsell-2');
+  var c = money(CONFIG.deal.price * CONFIG.deal.rate), nt = function (d, cls, ic, h, x) { return '<div class="ot-n d' + d + '"><div class="ot-ic ' + cls + '">' + ic + '</div><div class="ot-nb"><div class="ot-nh"><b>' + h + '</b><span>now</span></div><div class="ot-nt">' + x + '</div></div></div>'; };
+  upsellPage(CONFIG.upsell1, 1, { pill: 'One-time offer &middot; Keep the role', head: 'Getting Hired Is Step One. <span class="hl">Now Become A Top Rep.</span>', sub: 'New reps get compared to the whole team from week one. This shows you how to hit your numbers early, keep the role and get paid more.', badTitle: 'On your own', bad: ['Learn by losing sales', 'Guess why people don\'t show up', 'Get replaced by a better rep'], cta: 'Yes! Add This', no: 'No thanks, I\'ll figure it out on the job' },
+    '<div class="ot-phone"><span class="ot-chip">What you\'re aiming for</span><div class="ot-clock">9:41</div><div class="ot-date">YOUR FIRST 30 DAYS</div>' + nt(1, 'sms', ICON.dollar, 'Deal closed', 'Your commission: ' + c) + nt(2, 'mail', ICON.crown, 'Team leaderboard', 'You moved up to #1 this week') + nt(3, 'sms', ICON.check, 'Sales manager', '<em>Want to take more calls next week?</em>') + '</div>', 'upsell-2');
 }
 function upsell2() {
   var ch = [['Set the frame', 'Start'], ['Ask better questions', 'Discover'], ['Go deep, not wide', 'Discover'], ['Build the gap', 'Discover'], ['Pitch it simply', 'Close'], ['"It\'s too expensive"', 'Objection'], ['"Let me think about it"', 'Objection'], ['Follow up', 'Close'], ['Raise your show rate', 'Scale']];
@@ -1367,7 +1408,7 @@ function confirmed() {
   screen('<div class="steps3">' + st(1, 'Order') + '<span class="ln"></span>' + st(2, 'Upgrade') + '<span class="ln"></span>' + st(3, 'Set up') + '</div>' +
     '<div class="callbox mt20"><div style="font-size:24px">&#128222;</div><div><div class="t">Answer the call from Aaron\'s team</div><div class="s">In the next <b>5 to 10 minutes</b> a coach will call and text you from a number you don\'t recognize (it could come up as spam), make sure to pick up. On that call, we get you set up and map out your next steps to land a role.</div></div></div>' +
     '<div class="center mt20"><span class="pill green">' + (CONFIG.preview ? 'Payment confirmed (test)' : 'Payment confirmed') + '</span><h2 class="mt12">You\'re In' + name + '.</h2></div><div class="mt20">' + planPreview(p, true) + '</div>' +
-    '<div class="card mt20"><ul class="checks">' + li('Role matched: ' + p.name, 'DONE') + li('First message written', 'DONE') + li(offerName(), 'PAID') + (S.up1 ? li(val(CONFIG.upsell1.name, 'UPSELL 1'), 'ADDED') : '') + (S.up2 ? li(val(CONFIG.upsell2.name, 'UPSELL 2'), 'ADDED') : '') + li('Pick up the call from the team', 'YOUR TURN', 'you') + '</ul></div>' +
+    '<div class="card mt20"><ul class="checks">' + li('Role matched: ' + p.name, 'DONE') + li('Role playbook built', 'DONE') + li(offerName(), 'PAID') + (S.up1 ? li(val(CONFIG.upsell1.name, 'UPSELL 1'), 'ADDED') : '') + (S.up2 ? li(val(CONFIG.upsell2.name, 'UPSELL 2'), 'ADDED') : '') + li('Pick up the call from the team', 'YOUR TURN', 'you') + '</ul></div>' +
     '<p class="sub center mt20">One more step. Everything you bought is waiting in your portal. Log in while you wait for the call.</p><div class="mt16">' + cta('Open My Portal', 'portal') + '</div>');
   document.getElementById('portal').onclick = function () { if (CONFIG.nextStepUrl) location.href = CONFIG.nextStepUrl; else toast('&#128279;', 'PLACEHOLDER', 'The portal link goes here'); };
   bindCopy(); confetti(); SFX.jackpot();
