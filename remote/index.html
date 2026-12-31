@@ -625,7 +625,7 @@ footer{color:#5f6a85}
 var CONFIG = {
   preview: false,
   offer: {
-    name: 'The Remote Sales Playbook', price: 20, value: 2847, whopPlan: '',
+    name: 'The Remote Sales Playbook', price: 20, value: 2847, whopPlan: 'plan_soEqaajSzN48W',
     line: 'Find your role, get hired, and know what to do in week one',
     includes: [                                 /* "What's Included" on the reveal page: [title, line, value]. 0 = "Included" */
       ['The Remote Sales Playbook', 'Step-by-step, from no experience to your first role.', 450],
@@ -643,13 +643,12 @@ var CONFIG = {
     bumps: []
   },
   upsellsLive: true,                            /* false = checkout goes straight to the confirmation page */
-  upsell1: { name: 'The Read-It-Off-Your-Screen Scripts', price: 29, compare: 0, whopPlan: '', good: ['Read it right off your screen', 'Beginner, intermediate and advanced', 'Bonus: Pre-Call Confidence Checklist'] },
-  upsell2: { name: 'The Objection Crusher', price: 49, compare: 0, whopPlan: '', good: ['Know what they really mean', 'Read the exact words to say', 'Keep it open while you talk'] },
+  upsell1: { name: 'The Read-It-Off-Your-Screen Scripts', price: 29, compare: 0, whopPlan: 'plan_v3x5ycK7woShO', good: ['Read it right off your screen', 'Beginner, intermediate and advanced', 'Bonus: Pre-Call Confidence Checklist'] },
+  upsell2: { name: 'The Objection Crusher', price: 49, compare: 0, whopPlan: 'plan_lZ3WQg5C5lR38', good: ['Know what they really mean', 'Read the exact words to say', 'Keep it open while you talk'] },
   guaranteeDays: 30,                            /* same as Bronson's /ai. Backed by /refunds */
   showGuarantee: true,
-  nextStepUrl: '',                              /* button on the confirmation page (portal login) */
   leadEndpoint: 'https://kauaoliveira06.app.n8n.cloud/webhook/aaron-remote-quiz-optin',                             /* n8n webhook for opt-ins */
-  pixelId: '',                                  /* Meta pixel, loaded only when preview is false */
+  pixelId: '1279918600891348',                                  /* Meta pixel, loaded only when preview is false */
   deal: { price: 4000, rate: 0.10 }             /* example used in the reality math */
 };
 var IMG = /^\/remote/.test(location.pathname) ? '/assets/remote/' : 'img/';
@@ -1315,7 +1314,7 @@ function planPreview(p, open) {
   return '<div class="phone"><div class="url">Your sales playbook</div><div class="pb-h"><span>Your match</span><b>' + p.name + '</b><em>' + esc(p.ind.label) + '</em></div>' +
     sec(ICON.star, 'Why you fit', '<p>' + FIT[jobKey()] + '</p>') + sec(ICON.laptop, 'What you do', '<p>' + p.role.why + '</p>') +
     sec(ICON.chat, 'When they ask "Why should we hire you?"', '<p class="pb-a" id="msg">' + esc(interviewAnswer(p)) + '</p><button class="copy" id="copy">Copy my answer</button>') +
-    '<div class="pb-k' + (open ? ' open' : '') + '"><div class="pb-kh">' + (open ? 'Unlocked in your portal' : 'Locked') + '</div>' + ['Where companies are hiring', 'The interview, question by question', 'Your 60-second intro video, word for word', 'Your first week game plan'].map(lk).join('') + '</div></div>';
+    '<div class="pb-k' + (open ? ' open' : '') + '"><div class="pb-kh">' + (open ? 'Unlocked' : 'Locked') + '</div>' + ['Where companies are hiring', 'The interview, question by question', 'Your 60-second intro video, word for word', 'Your first week game plan'].map(lk).join('') + '</div></div>';
 }
 function bindCopy() {
   var b = document.getElementById('copy'); if (!b) return;
@@ -1414,8 +1413,7 @@ function confirmed() {
     '<div class="callbox mt20"><div style="font-size:24px">&#128222;</div><div><div class="t">Answer the call from Aaron\'s team</div><div class="s">In the next <b>5 to 10 minutes</b> a coach will call and text you from a number you don\'t recognize (it could come up as spam), make sure to pick up. On that call, we get you set up and map out your next steps to land a role.</div></div></div>' +
     '<div class="center mt20"><span class="pill green">' + (CONFIG.preview ? 'Payment confirmed (test)' : 'Payment confirmed') + '</span><h2 class="mt12">You\'re In' + name + '.</h2></div><div class="mt20">' + planPreview(p, true) + '</div>' +
     '<div class="card mt20"><ul class="checks">' + li('Role matched: ' + p.name, 'DONE') + li('Playbook built', 'DONE') + li(offerName(), 'PAID') + (S.up1 ? li(val(CONFIG.upsell1.name, 'UPSELL 1'), 'ADDED') : '') + (S.up2 ? li(val(CONFIG.upsell2.name, 'UPSELL 2'), 'ADDED') : '') + li('Pick up the call from the team', 'YOUR TURN', 'you') + '</ul></div>' +
-    '<p class="sub center mt20">One more step. Everything you bought is waiting in your portal. Log in while you wait for the call.</p><div class="mt16">' + cta('Open My Portal', 'portal') + '</div>');
-  document.getElementById('portal').onclick = function () { if (CONFIG.nextStepUrl) location.href = CONFIG.nextStepUrl; else toast('&#128279;', 'PLACEHOLDER', 'The portal link goes here'); };
+    '<p class="sub center mt20">Keep your phone close. A coach from Aaron\'s team will call you and set you up with everything you bought.</p>');
   bindCopy(); confetti(); SFX.jackpot();
 }
 
