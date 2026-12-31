@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Get Hired Quiz Funnel</title>
-<meta name="claude:search" content="A tap-through game quiz funnel for remote sales with XP, levels and sounds. It matches a visitor to a remote sales role, shows them how to get hired, then shows an offer, checkout with order bumps, two upsells and a confirmation page. The offer is a placeholder. White and blue arcade look, with a page picker at the bottom." />
+<title>Get Hired In Remote Sales | Remote Sales HQ</title>
 <meta name="robots" content="noindex, nofollow" />
 <meta name="description" content="Answer a few quick questions. The AI matches you with a remote sales role and builds the playbook for landing it." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -582,10 +581,6 @@ footer{color:#5f6a85}
 .ot-c div span{min-width:0}.ot-ic .lic{color:#fff;width:18px;height:18px}.ot-no{background:none;border:0;min-height:44px}
 .checks li{gap:12px;align-items:center}.checks li em{flex:none}.checks .ok{color:#15803d}.checks .you{color:#a16207}
 .num,.hud .lvl,.tag.ai{color:#fff}.tag.ai{background:var(--blue)}
-/* preview picker */
-#pager{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;gap:8px;justify-content:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#0b1a45}
-#pager button{width:48px;height:44px;border-radius:10px;background:#2c69f7;color:#fff;font-size:18px;font-weight:800}#pager select{flex:1;max-width:340px;min-width:0;height:44px;border-radius:10px;border:0;padding:0 10px;font:700 16px Montserrat,sans-serif;background:#fff;color:#0b1a3c}
-.has-pager .app{padding-bottom:64px}.has-pager .toast{bottom:82px}.has-pager .co{margin-bottom:60px;max-height:calc(92dvh - 60px)}
 :focus-visible{outline:3px solid #0b1a45;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.typing i,.ot-row,.ot-btn,.scan li.on .ck{animation:none}.ot-n{animation:none;opacity:1;transform:none}}
 </style>
@@ -618,12 +613,8 @@ footer{color:#5f6a85}
    Anything left '' or 0 shows on the page as a
    dashed [PLACEHOLDER] tag. Fill it in here and every page updates.
      whopPlan : Whop plan id (plan_...). Empty = checkout says "opens soon", nobody can pay or move on.
-     bumps    : shown on the placeholder checkout. Add or remove rows freely.
-   preview  : false = real visitors. Add ?test=1 to the link for test mode: page picker,
-              click-through checkout, no tracking, no leads sent.
    ===================================================================== */
 var CONFIG = {
-  preview: false,
   offer: {
     name: 'The Remote Sales Playbook', price: 20, value: 2847, whopPlan: 'plan_soEqaajSzN48W',
     line: 'Find your role, get hired, and know what to do in week one',
@@ -649,7 +640,7 @@ var CONFIG = {
   showGuarantee: true,
   leadEndpoint: 'https://kauaoliveira06.app.n8n.cloud/webhook/aaron-remote-quiz-optin',                             /* n8n webhook for opt-ins */
   crmTrialUrl: 'https://affiliates.express/3ql1nlhoji', /* Aaron's GoHighLevel affiliate link, last step on the confirmation page */
-  pixelId: '1279918600891348',                                  /* Meta pixel, loaded only when preview is false */
+  pixelId: '1279918600891348',                                  /* Meta pixel, Aaron's, same as his other pages */
   deal: { price: 4000, rate: 0.10 }             /* example used in the reality math */
 };
 var IMG = /^\/remote/.test(location.pathname) ? '/assets/remote/' : 'img/';
@@ -817,15 +808,14 @@ function interviewAnswer(p) {
 }
 
 /* ---------------------------------------------------------------- state */
-if (/[?&]test=1(&|$)/.test(location.search)) CONFIG.preview = true;
-var LS = CONFIG.preview ? 'rshq_get_hired_test' : 'rshq_get_hired_v2', S = load(), HOLD_MS = 72 * 60 * 60 * 1000;
+var LS = 'rshq_get_hired_v2', S = load(), HOLD_MS = 72 * 60 * 60 * 1000;
 function load() { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } }
 function save() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} }
-var qs = new URLSearchParams(location.search), TEST = CONFIG.preview;
+var qs = new URLSearchParams(location.search);
 (function () { var got = {}, any = false; ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'fbclid'].forEach(function (k) { var v = qs.get(k); if (v) { got[k] = v; any = true; } }); if (any) { S.utm = got; save(); } })();
 document.getElementById('yr').textContent = new Date().getFullYear();
 document.getElementById('owl').src = IMG + 'owl.png';
-if (!CONFIG.preview && CONFIG.pixelId) {
+if (CONFIG.pixelId) {
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', CONFIG.pixelId); fbq('track', 'PageView');
 }
@@ -833,8 +823,8 @@ if (!CONFIG.preview && CONFIG.pixelId) {
 function pad(n) { return (n < 10 ? '0' : '') + n; }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function money(n) { return '$' + Number(n).toLocaleString('en-US'); }
-function px(ev, data) { try { if (window.fbq && !TEST) fbq('trackCustom', ev, data || {}); } catch (e) {} }
-function pxStd(ev, data) { try { if (window.fbq && !TEST) fbq('track', ev, data || {}); } catch (e) {} }
+function px(ev, data) { try { if (window.fbq) fbq('trackCustom', ev, data || {}); } catch (e) {} }
+function pxStd(ev, data) { try { if (window.fbq) fbq('track', ev, data || {}); } catch (e) {} }
 
 
 var $main = document.getElementById('main');
@@ -987,7 +977,6 @@ var STEPS = ['hero', 'calibrate', 'q0', 'q1', 'q2', 'dayinlife', 'q3', 'howpaid'
 if (!CONFIG.showGuarantee) STEPS.splice(STEPS.indexOf('guarantee'), 1);
 var AFTER = ['upsell-1', 'upsell-2', 'confirmed'];
 var ALL = STEPS.concat(AFTER);
-var TITLES = { hero: 'Start page', calibrate: 'Quiz intro', q0: 'Q1 Goal', q1: 'Q2 Current job', q2: 'Q3 Time', dayinlife: 'Day in the life', q3: 'Q4 Industry', howpaid: 'How reps get paid', advantage: 'Business vs remote sales', network: 'Student wins', q4: 'Q5 Income goal', q5: 'Big why', q6: 'Reward', reality: 'Reality check math', didyouknow: 'Did you know', plan: 'Game plan', cost: 'Full cost', guarantee: 'Guarantee', scan: 'AI matching', roles: 'Role cards', email: 'Opt-in', build: 'AI writing', reveal: 'Reveal + offer', 'upsell-1': 'Upsell 1', 'upsell-2': 'Upsell 2', confirmed: 'Confirmation' };
 var NOBACK = { hero: 1, scan: 1, build: 1, reveal: 1 };
 
 /* a plan not claimed by its deadline is wiped and the quiz starts over */
@@ -999,12 +988,12 @@ var step = 'hero', pIndex = 0;
 
 function go(s) {
   step = s;
-  if (CONFIG.preview || AFTER.indexOf(s) >= 0) { try { history.replaceState(null, '', '#' + s); } catch (e) {} }
+  if (AFTER.indexOf(s) >= 0) { try { history.replaceState(null, '', '#' + s); } catch (e) {} }
   render(); window.scrollTo(0, 0);
 }
 function next() { go(STEPS[STEPS.indexOf(step) + 1]); }
 $back.onclick = function () { var i = STEPS.indexOf(step); if (i > 0 && !NOBACK[step]) go(STEPS[i - 1]); };
-window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (ALL.indexOf(h) >= 0 && h !== step && (CONFIG.preview || S.paid)) go(h); });
+window.addEventListener('hashchange', function () { var h = location.hash.slice(1); if (ALL.indexOf(h) >= 0 && h !== step && S.paid) go(h); });
 
 function goal() { var a = S.answers[4]; return a == null ? 5000 : Q[4].opts[a].goal; }
 function tag(i) { var a = S.answers[i]; return a == null ? null : Q[i].opts[a].tag; }
@@ -1057,7 +1046,6 @@ function render() {
   if (!after) game(i, streak);
   px('SalesQuizStep', { step: step, n: ALL.indexOf(step) + 1 });
   if (/^q\d$/.test(step)) renderQ(Number(step.slice(1))); else SCREENS[step]();
-  pager();
 }
 function screen(html) { $main.innerHTML = '<div class="screen">' + html + '</div>'; }
 function cta(label, id) { return '<button class="cta" id="' + (id || 'next') + '">' + label + ' <span class="arr">&rarr;</span></button>'; }
@@ -1263,7 +1251,7 @@ function email() {
     '<form id="f" class="stack mt16" novalidate><label class="field"><span>&#128100;</span><input id="fn" autocomplete="given-name" aria-label="First name" placeholder="First name" value="' + esc(L.firstName || '') + '" /></label>' +
     '<label class="field"><span>&#9993;&#65039;</span><input id="em" type="email" inputmode="email" autocomplete="email" aria-label="Email address" placeholder="Email address" value="' + esc(L.email || '') + '" /></label><div class="err" id="eme"></div>' +
     '<div class="field"><select id="cc" aria-label="Country code"><option value="+1">&#127482;&#127480; +1</option><option value="+44">&#127468;&#127463; +44</option><option value="+61">&#127462;&#127482; +61</option><option value="+">Other +</option></select><input id="ph" type="tel" inputmode="tel" autocomplete="tel-national" aria-label="Mobile number" placeholder="Mobile number" value="' + esc(L.phoneRaw || '') + '" /></div><div class="err" id="phe"></div>' + cta('Build My Playbook', 'sub') +
-    '</form><p class="fine">By continuing you agree to be contacted by Aaron\'s team by call, text or email. Unsubscribe anytime. <a href="https://remotesaleshq.io/privacy">Privacy Policy</a></p>' + (CONFIG.preview ? '<button class="link" id="sample">Test only: skip with a sample name</button>' : ''));
+    '</form><p class="fine">By continuing you agree to be contacted by Aaron\'s team by call, text or email. Unsubscribe anytime. <a href="https://remotesaleshq.io/privacy">Privacy Policy</a></p>');
   var $ = function (i) { return document.getElementById(i); }, fn = $('fn'), em = $('em'), pn = $('ph'), cc = $('cc'), btn = $('sub');
   if (L.cc) cc.value = L.cc;
   function upd() { btn.disabled = !(fn.value.trim() && checkEmail(em.value).ok && checkPhone(pn.value, cc.value).ok); S.draft = { firstName: fn.value, email: em.value, phoneRaw: pn.value, cc: cc.value }; save(); }
@@ -1283,11 +1271,10 @@ function email() {
       delete S.draft; save(); pxStd('Lead', { content_name: 'Remote Sales Playbook', content_category: p.id }); if (step === 'email') next();
     });
   };
-  if ($('sample')) $('sample').onclick = function () { S.lead = { firstName: 'Alex', email: '', phone: '' }; S.roleId = p.id; S.leadAt = Date.now(); delete S.draft; save(); next(); };
 }
 /* done(bad): bad = the checker's answer when it refuses the email or phone. A network problem never blocks the visitor. */
 function sendLead(done) {
-  if (CONFIG.preview || !CONFIG.leadEndpoint) return done();
+  if (!CONFIG.leadEndpoint) return done();
   var L = S.lead, p = role(), ans = {}, over = false; Q.forEach(function (q, i) { var a = S.answers[i]; if (a != null) ans[q.key] = q.opts[a].tag; });
   var body = JSON.stringify({ first_name: L.firstName, email: L.email, phone: L.phone, role: p.name, industry: p.ind.label, answers: ans, utm: S.utm || null });
   function finish(bad) { if (over) return; over = true; done(bad); }
@@ -1358,17 +1345,7 @@ function sheet(inner) {
   requestAnimationFrame(function () { el.classList.add('on'); }); el.querySelector('.co-x').focus();
   return { el: el, close: close };
 }
-/* placeholder checkout with order bumps until a Whop plan id is in CONFIG */
-function checkout(item, key, after, done) {
-  if (!CONFIG.preview && item.whopPlan) return whopSheet(item.whopPlan, key, after, done);
-  var bumps = item.bumps || [], full;
-  var s = sheet('<div class="co-due"><span>' + val(item.name, 'OFFER NAME') + '</span><b>' + cash(item.price) + '</b></div>' +
-    (bumps.length ? '<p class="bump-h">Add to your order</p>' : '') + bumps.map(function (b, i) { return '<label class="bump"><input type="checkbox" data-i="' + i + '" id="bump' + i + '" /><span class="bump-b"><b>' + val(b.name, 'ORDER BUMP ' + (i + 1)) + '</b><span>' + val(b.line, 'One sentence: why they want it') + '</span></span><span class="bump-p">+' + cash(b.price) + '</span></label>'; }).join('') +
-    '<div class="co-due tot"><span>Total today</span><b id="coTotal"></b></div>' + (CONFIG.preview ? '<div class="co-ph">' + ICON.lock + 'The Whop payment form goes here</div>' + cta('Continue (no payment)', 'coGo') + '<p class="co-fine">Test checkout. Nothing is charged.</p>' : '<div class="co-ph">' + ICON.lock + 'Checkout opens soon</div>'));
-  function total() { var t = item.price, n = 0; full = item.price > 0; Array.prototype.forEach.call(s.el.querySelectorAll('.bump input'), function (x) { if (x.checked) { var bp = bumps[+x.getAttribute('data-i')].price; n++; t += bp; if (!bp) full = false; } }); document.getElementById('coTotal').innerHTML = full ? money(t) : ph('$XX') + (n ? ' <small>+ ' + n + ' bump' + (n > 1 ? 's' : '') + '</small>' : ''); }
-  s.el.addEventListener('change', function () { SFX.coin(); total(); }); total();
-  var g = document.getElementById('coGo'); if (g) g.onclick = function () { s.close(); done(); };
-}
+function checkout(item, key, after, done) { whopSheet(item.whopPlan, key, after, done); }
 /* real checkout. Needs a test purchase before launch. */
 function whopSheet(plan, key, after, done) {
   var s = sheet('<div class="co-embed"><div id="whopEmbed"></div><div class="co-load">' + ICON.lock + 'Loading secure checkout&hellip;</div></div><a class="co-alt" href="https://whop.com/checkout/' + plan + '/">Checkout not loading? Continue securely on Whop &rarr;</a><p class="co-pw">Powered by <b>Whop</b></p>');
@@ -1412,7 +1389,7 @@ function confirmed() {
   var st = function (n, l) { return '<div class="s ' + (n < 3 ? 'ok' : 'on') + '"><span class="d">' + (n < 3 ? '&#10003;' : n) + '</span>' + l + '</div>'; };
   screen('<div class="steps3">' + st(1, 'Order') + '<span class="ln"></span>' + st(2, 'Upgrade') + '<span class="ln"></span>' + st(3, 'Set up') + '</div>' +
     '<div class="callbox mt20"><div style="font-size:24px">&#128222;</div><div><div class="t">Answer the call from Aaron\'s team</div><div class="s">In the next <b>5 to 10 minutes</b> a coach will call and text you from a number you don\'t recognize (it could come up as spam), make sure to pick up. On that call, we set you up with everything you bought and map out your next steps to land a role.</div></div></div>' +
-    '<div class="center mt20"><span class="pill green">' + (CONFIG.preview ? 'Payment confirmed (test)' : 'Payment confirmed') + '</span><h2 class="mt12">You\'re In' + name + '.</h2></div><div class="mt20">' + planPreview(p, true) + '</div>' +
+    '<div class="center mt20"><span class="pill green">' + 'Payment confirmed' + '</span><h2 class="mt12">You\'re In' + name + '.</h2></div><div class="mt20">' + planPreview(p, true) + '</div>' +
     '<div class="card mt20"><ul class="checks">' + li('Role matched: ' + p.name, 'DONE') + li('Playbook built', 'DONE') + li(offerName(), 'PAID') + (S.up1 ? li(val(CONFIG.upsell1.name, 'UPSELL 1'), 'ADDED') : '') + (S.up2 ? li(val(CONFIG.upsell2.name, 'UPSELL 2'), 'ADDED') : '') + li('Pick up the call from the team', 'YOUR TURN', 'you') + '</ul></div>' +
     '<div class="center mt24"><span class="pill">Last step</span><h2 class="mt12">Practice Being A <span class="hl">Sales Rep</span> Before You Start</h2><p class="sub mt12">This is GoHighLevel, the kind of tool sales reps work in every day. Get in there now, so you already know your way around on day one.</p></div>' +
     '<div class="card mt16"><ul class="checks">' + li('Add a lead and write notes', 'PRACTICE') + li('Book a call on the calendar', 'PRACTICE') + li('Move a lead from new to paid', 'PRACTICE') + '</ul></div>' +
@@ -1421,30 +1398,14 @@ function confirmed() {
   bindCopy(); confetti(); SFX.jackpot();
 }
 
-/* ================================================================ preview page picker */
-function pager() {
-  if (!CONFIG.preview) return;
-  var el = document.getElementById('pager');
-  if (!el) {
-    el = document.createElement('nav'); el.id = 'pager'; el.setAttribute('aria-label', 'Preview pages'); document.body.classList.add('has-pager');
-    el.innerHTML = '<button id="pgPrev" aria-label="Previous page">&larr;</button><select id="pgSel" aria-label="Jump to a page">' + ALL.map(function (s, i) { return '<option value="' + s + '">' + (i + 1) + ' of ' + ALL.length + ': ' + TITLES[s] + '</option>'; }).join('') + '</select><button id="pgNext" aria-label="Next page">&rarr;</button>';
-    document.body.appendChild(el);
-    var mv = function (d) { var i = ALL.indexOf(step) + d; if (i >= 0 && i < ALL.length) go(ALL[i]); };
-    document.getElementById('pgPrev').onclick = function () { mv(-1); }; document.getElementById('pgNext').onclick = function () { mv(1); };
-    document.getElementById('pgSel').onchange = function (e) { go(e.target.value); };
-  }
-  document.getElementById('pgSel').value = step;
-}
-
 /* start: a returning lead goes back to their plan, a paid buyer to their confirmation */
 (function () {
   var b = qs.get('bought'), st = qs.get('status'), h = location.hash.slice(1);
-  if (b && (!st || st === 'succeeded') && !CONFIG.preview) {
+  if (b && (!st || st === 'succeeded')) {
     if (b === 'offer') { S.paid = true; bought('offer', CONFIG.offer.price); step = CONFIG.upsellsLive ? 'upsell-1' : 'confirmed'; }
     else { S['up' + b.slice(-1)] = true; bought(b, (CONFIG[b] || {}).price); step = b === 'upsell1' ? 'upsell-2' : 'confirmed'; }
     save();
-  } else if (CONFIG.preview) step = ALL.indexOf(h) >= 0 ? h : 'hero';
-  else if (S.paid) step = AFTER.indexOf(h) >= 0 ? h : 'confirmed';
+  } else if (S.paid) step = AFTER.indexOf(h) >= 0 ? h : 'confirmed';
   else if (S.lead && S.roleId) step = 'reveal';
   render();
 })();
