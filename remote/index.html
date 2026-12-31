@@ -610,15 +610,15 @@ footer{color:#5f6a85}
    CONFIG - edit this block
    THE OFFER IS A PLACEHOLDER. Anything left '' or 0 shows on the page as a
    dashed [PLACEHOLDER] tag. Fill it in here and every page updates.
-     whopPlan : Whop plan id (plan_...). Empty = placeholder checkout, no payment.
+     whopPlan : Whop plan id (plan_...). Empty = checkout says "opens soon", nobody can pay or move on.
      bumps    : shown on the placeholder checkout. Add or remove rows freely.
-   preview  : true = page picker at the bottom, no tracking, no leads sent.
-              Set to false only when the offer, checkout and lead webhook are in.
+   preview  : false = real visitors. Add ?test=1 to the link for test mode: page picker,
+              click-through checkout, no tracking, no leads sent.
    ===================================================================== */
 var CONFIG = {
-  preview: true,
+  preview: false,
   offer: {
-    name: '', price: 0, value: 0, whopPlan: '',
+    name: '', price: 20, value: 0, whopPlan: '',
     line: '',                                   /* one line under the name on the cost page */
     includes: [                                 /* "What's Included" on the reveal page: [title, line, value] */
       ['', '', 0], ['', '', 0], ['', '', 0], ['', '', 0]
@@ -627,9 +627,9 @@ var CONFIG = {
     bumps: [{ name: '', price: 0, line: '' }, { name: '', price: 0, line: '' }, { name: '', price: 0, line: '' }]
   },
   upsellsLive: true,                            /* false = checkout goes straight to the confirmation page */
-  upsell1: { name: '', price: 0, compare: 0, whopPlan: '', good: ['', '', ''] },
-  upsell2: { name: '', price: 0, compare: 0, whopPlan: '', good: ['', '', ''] },
-  guaranteeDays: 0,                             /* 0 = placeholder. The site terms say no refunds today: change them before setting this */
+  upsell1: { name: '', price: 29, compare: 0, whopPlan: '', good: ['', '', ''] },
+  upsell2: { name: '', price: 49, compare: 0, whopPlan: '', good: ['', '', ''] },
+  guaranteeDays: 30,                            /* same as Bronson's /ai. The site terms must allow it before sales open */
   showGuarantee: true,
   nextStepUrl: '',                              /* button on the confirmation page (portal login) */
   leadEndpoint: '',                             /* n8n webhook for opt-ins */
@@ -785,7 +785,8 @@ function firstMessage(p) {
 }
 
 /* ---------------------------------------------------------------- state */
-var LS = 'rshq_get_hired_v1', S = load(), HOLD_MS = 72 * 60 * 60 * 1000;
+if (/[?&]test=1(&|$)/.test(location.search)) CONFIG.preview = true;
+var LS = CONFIG.preview ? 'rshq_get_hired_test' : 'rshq_get_hired_v2', S = load(), HOLD_MS = 72 * 60 * 60 * 1000;
 function load() { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } }
 function save() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} }
 var qs = new URLSearchParams(location.search), TEST = CONFIG.preview;
@@ -1230,7 +1231,7 @@ function email() {
     '<form id="f" class="stack mt16" novalidate><label class="field"><span>&#128100;</span><input id="fn" autocomplete="given-name" aria-label="First name" placeholder="First name" value="' + esc(L.firstName || '') + '" /></label>' +
     '<label class="field"><span>&#9993;&#65039;</span><input id="em" type="email" inputmode="email" autocomplete="email" aria-label="Email address" placeholder="Email address" value="' + esc(L.email || '') + '" /></label><div class="err" id="eme"></div>' +
     '<div class="field"><select id="cc" aria-label="Country code"><option value="+1">&#127482;&#127480; +1</option><option value="+44">&#127468;&#127463; +44</option><option value="+61">&#127462;&#127482; +61</option><option value="+">Other +</option></select><input id="ph" type="tel" inputmode="tel" autocomplete="tel-national" aria-label="Mobile number" placeholder="Mobile number" value="' + esc(L.phoneRaw || '') + '" /></div><div class="err" id="phe"></div>' + cta('Write My Message', 'sub') +
-    '</form><p class="fine">By continuing you agree to be contacted by Aaron\'s team by call, text or email. Unsubscribe anytime. <a href="https://remotesaleshq.io/privacy">Privacy Policy</a></p>' + (CONFIG.preview ? '<button class="link" id="sample">Preview only: skip with a sample name</button>' : ''));
+    '</form><p class="fine">By continuing you agree to be contacted by Aaron\'s team by call, text or email. Unsubscribe anytime. <a href="https://remotesaleshq.io/privacy">Privacy Policy</a></p>' + (CONFIG.preview ? '<button class="link" id="sample">Test only: skip with a sample name</button>' : ''));
   var $ = function (i) { return document.getElementById(i); }, fn = $('fn'), em = $('em'), pn = $('ph'), cc = $('cc'), btn = $('sub');
   if (L.cc) cc.value = L.cc;
   function upd() { btn.disabled = !(fn.value.trim() && checkEmail(em.value).ok && checkPhone(pn.value, cc.value).ok); S.draft = { firstName: fn.value, email: em.value, phoneRaw: pn.value, cc: cc.value }; save(); }
@@ -1314,13 +1315,13 @@ function sheet(inner) {
 /* placeholder checkout with order bumps until a Whop plan id is in CONFIG */
 function checkout(item, key, after, done) {
   if (!CONFIG.preview && item.whopPlan) return whopSheet(item.whopPlan, key, after, done);
-  var bumps = item.bumps || [], full = item.price > 0 && bumps.every(function (b) { return b.price > 0; });
+  var bumps = item.bumps || [], full;
   var s = sheet('<div class="co-due"><span>' + val(item.name, 'OFFER NAME') + '</span><b>' + cash(item.price) + '</b></div>' +
     (bumps.length ? '<p class="bump-h">Add to your order</p>' : '') + bumps.map(function (b, i) { return '<label class="bump"><input type="checkbox" data-i="' + i + '" id="bump' + i + '" /><span class="bump-b"><b>' + val(b.name, 'ORDER BUMP ' + (i + 1)) + '</b><span>' + val(b.line, 'One sentence: why they want it') + '</span></span><span class="bump-p">+' + cash(b.price) + '</span></label>'; }).join('') +
-    '<div class="co-due tot"><span>Total today</span><b id="coTotal"></b></div><div class="co-ph">' + ICON.lock + 'The Whop payment form goes here</div>' + cta('Continue (no payment)', 'coGo') + '<p class="co-fine">Preview checkout. Nothing is charged.</p>');
-  function total() { var t = item.price, n = 0; Array.prototype.forEach.call(s.el.querySelectorAll('.bump input'), function (x) { if (x.checked) { n++; t += bumps[+x.getAttribute('data-i')].price; } }); document.getElementById('coTotal').innerHTML = full ? money(t) : ph('$XX') + (n ? ' <small>+ ' + n + ' bump' + (n > 1 ? 's' : '') + '</small>' : ''); }
+    '<div class="co-due tot"><span>Total today</span><b id="coTotal"></b></div>' + (CONFIG.preview ? '<div class="co-ph">' + ICON.lock + 'The Whop payment form goes here</div>' + cta('Continue (no payment)', 'coGo') + '<p class="co-fine">Test checkout. Nothing is charged.</p>' : '<div class="co-ph">' + ICON.lock + 'Checkout opens soon</div>'));
+  function total() { var t = item.price, n = 0; full = item.price > 0; Array.prototype.forEach.call(s.el.querySelectorAll('.bump input'), function (x) { if (x.checked) { var bp = bumps[+x.getAttribute('data-i')].price; n++; t += bp; if (!bp) full = false; } }); document.getElementById('coTotal').innerHTML = full ? money(t) : ph('$XX') + (n ? ' <small>+ ' + n + ' bump' + (n > 1 ? 's' : '') + '</small>' : ''); }
   s.el.addEventListener('change', function () { SFX.coin(); total(); }); total();
-  document.getElementById('coGo').onclick = function () { s.close(); done(); };
+  var g = document.getElementById('coGo'); if (g) g.onclick = function () { s.close(); done(); };
 }
 /* real checkout. Needs a test purchase before launch. */
 function whopSheet(plan, key, after, done) {
@@ -1342,7 +1343,7 @@ function upsellPage(u, n, t, visual, nextPage) {
   $main.innerHTML = '<div class="screen ot"><div class="ot-steps"><div class="ot-st ok"><i>&#10003;</i>Order</div><span class="ot-ln ok"></span><div class="ot-st on"><i>2</i>Upgrade</div><span class="ot-ln"></span><div class="ot-st"><i>3</i>Get hired</div></div>' +
     '<span class="pill">' + t.pill + '</span><h2>' + t.head + '</h2><p class="ot-sub">' + t.sub + '</p><div class="ot-vis">' + visual + '</div>' +
     '<div class="ot-cmp">' + col('bad', t.badTitle, t.bad, '&#10005;') + col('good', val(u.name, 'UPSELL ' + n), u.good.map(function (g, i) { return val(g, 'BENEFIT ' + (i + 1)); }), '&#10003;', 'Upgrade') + '</div>' +
-    '<div class="ot-price"><s>' + cash(u.compare) + '</s>Only <span>' + cash(u.price) + '</span></div><div class="ot-btnw"><button class="ot-btn" id="acc">' + t.cta + '<span class="kn">&rarr;</span></button></div><p class="ot-fine">One-time payment</p><button class="ot-no" id="no">' + t.no + ' &rarr;</button></div>';
+    '<div class="ot-price">' + (u.compare ? '<s>' + cash(u.compare) + '</s>' : '') + 'Only <span>' + cash(u.price) + '</span></div><div class="ot-btnw"><button class="ot-btn" id="acc">' + t.cta + '<span class="kn">&rarr;</span></button></div><p class="ot-fine">One-time payment</p><button class="ot-no" id="no">' + t.no + ' &rarr;</button></div>';
   document.getElementById('no').onclick = function () { go(nextPage); };
   document.getElementById('acc').onclick = function () { checkout(u, 'upsell' + n, nextPage, function () { S['up' + n] = true; save(); bought('upsell' + n, u.price); go(nextPage); }); };
 }
@@ -1365,7 +1366,7 @@ function confirmed() {
   var st = function (n, l) { return '<div class="s ' + (n < 3 ? 'ok' : 'on') + '"><span class="d">' + (n < 3 ? '&#10003;' : n) + '</span>' + l + '</div>'; };
   screen('<div class="steps3">' + st(1, 'Order') + '<span class="ln"></span>' + st(2, 'Upgrade') + '<span class="ln"></span>' + st(3, 'Set up') + '</div>' +
     '<div class="callbox mt20"><div style="font-size:24px">&#128222;</div><div><div class="t">Answer the call from Aaron\'s team</div><div class="s">In the next <b>5 to 10 minutes</b> a coach will call and text you from a number you don\'t recognize (it could come up as spam), make sure to pick up. On that call, we get you set up and map out your next steps to land a role.</div></div></div>' +
-    '<div class="center mt20"><span class="pill green">' + (CONFIG.preview ? 'Payment confirmed (preview)' : 'Payment confirmed') + '</span><h2 class="mt12">You\'re In' + name + '.</h2></div><div class="mt20">' + planPreview(p, true) + '</div>' +
+    '<div class="center mt20"><span class="pill green">' + (CONFIG.preview ? 'Payment confirmed (test)' : 'Payment confirmed') + '</span><h2 class="mt12">You\'re In' + name + '.</h2></div><div class="mt20">' + planPreview(p, true) + '</div>' +
     '<div class="card mt20"><ul class="checks">' + li('Role matched: ' + p.name, 'DONE') + li('First message written', 'DONE') + li(offerName(), 'PAID') + (S.up1 ? li(val(CONFIG.upsell1.name, 'UPSELL 1'), 'ADDED') : '') + (S.up2 ? li(val(CONFIG.upsell2.name, 'UPSELL 2'), 'ADDED') : '') + li('Pick up the call from the team', 'YOUR TURN', 'you') + '</ul></div>' +
     '<p class="sub center mt20">One more step. Everything you bought is waiting in your portal. Log in while you wait for the call.</p><div class="mt16">' + cta('Open My Portal', 'portal') + '</div>');
   document.getElementById('portal').onclick = function () { if (CONFIG.nextStepUrl) location.href = CONFIG.nextStepUrl; else toast('&#128279;', 'PLACEHOLDER', 'The portal link goes here'); };
