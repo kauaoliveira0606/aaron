@@ -1056,9 +1056,9 @@ function byAaron(small) { return '<div class="by' + (small ? ' sm' : '') + '"><i
 /* 1 */
 function hero() {
   var pick = ['closer-business', 'coord-fitness', 'renew-creator', 'phone-recovery', 'closer-realestate', 'dm-agency', 'coord-dating'].map(function (id) { return P.filter(function (p) { return p.id === id; })[0]; });
-  screen('<div class="center">' + byAaron() + '<div class="mt16"><span class="pill">Work From Home</span></div>' +
+  screen('<div class="center">' + byAaron() + '<div class="mt16"><span class="pill">Part Time, From Anywhere</span></div>' +
     '<h1 class="mt16">Companies Are <span class="hl">Hiring Regular People</span> To Take Their Sales Calls</h1>' +
-    '<p class="sub">Answer a few quick questions. The AI finds the remote sales role that <b>fits you</b> and shows you how to get hired. No sales experience needed. <span class="hlt">See your match before you pay a single cent.</span></p>' +
+    '<p class="sub">Answer a few quick questions. The AI finds the remote sales role that <b>fits you</b> and shows you how to get hired. <b>Work part time, from anywhere in the world.</b> No sales experience needed. <span class="hlt">See your match before you pay a single cent.</span></p>' +
     '<div class="cf" id="cf"><div class="cf-stage">' + pick.map(function (p, k) { return '<button class="cf-card" data-k="' + k + '" aria-label="' + p.name + ', ' + esc(p.ind.label) + '"><span class="cf-frame"><span class="cf-ws">' + workScreen(p) + '<span class="cf-cap">' + p.name + '</span></span></span></button>'; }).join('') + '</div><div class="cf-dots">' + pick.map(function (p, k) { return '<button class="cf-dot" data-k="' + k + '" aria-label="Show role ' + (k + 1) + '"></button>'; }).join('') + '</div></div>' +
     '<div class="mt24">' + cta('Find My Role') + '</div>' +
     '<div class="trust"><span>' + ICON.laptopT + 'Work from anywhere</span><span>' + ICON.star + 'No experience needed</span><span>' + ICON.clock + 'About 2 minutes</span></div>' +
