@@ -636,7 +636,7 @@ var CONFIG = {
   },
   upsellsLive: true,                            /* false = checkout goes straight to the confirmation page */
   upsell1: { name: 'The Read-It-Off-Your-Screen Scripts', price: 29, compare: 0, whopPlan: 'plan_v3x5ycK7woShO', good: ['Read it right off your screen', 'Beginner, intermediate and advanced', 'Bonus: Pre-Call Confidence Checklist'] },
-  upsell2: { name: 'The Objection Crusher', price: 49, compare: 0, whopPlan: 'plan_lZ3WQg5C5lR38', good: ['Know what they really mean', 'Read the exact words to say', 'Keep it open while you talk'] },
+  upsell2: { name: 'The 39-Objection Crusher', price: 49, compare: 0, whopPlan: 'plan_lZ3WQg5C5lR38', good: ['Know what they really mean', 'Read the exact words to say', 'Keep it open while you talk'] },
   guaranteeDays: 30,                            /* same as Bronson's /ai. Backed by /refunds */
   showGuarantee: true,
   leadEndpoint: 'https://kauaoliveira06.app.n8n.cloud/webhook/aaron-remote-quiz-optin',                             /* n8n webhook for opt-ins */
@@ -1381,8 +1381,8 @@ function upsell2() {
   var co = [['#5c8dff', '#1f4de4'], ['#101a33', '#1a3170'], ['#f59e0b', '#b45309'], ['#16a34a', '#0f6b34'], ['#0ea5e9', '#0369a1'], ['#e5484d', '#9f1d22'], ['#8b5cf6', '#5b21b6'], ['#14b8a6', '#0f766e'], ['#2c69f7', '#0c2fa8']];
   var cards = ch.map(function (c, i) { return '<div class="ot-ch" style="background:linear-gradient(160deg,' + co[i][0] + ',' + co[i][1] + ')"><span class="t">' + esc(c[0]) + '</span><span class="k">' + c[1] + '</span></div>'; });
   var a = cards.slice(0, 5).join(''), b = cards.slice(5).join(''); a += a; b += b;
-  upsellPage(CONFIG.upsell2, 2, { pill: 'Final offer &middot; Handle any objection', head: 'What Do You Say When They Say <span class="hl">"I Need To Think About It"?</span>', sub: 'Most sales are lost right here. The Objection Crusher gives you the words for every reason people give for not buying.', badTitle: 'Winging it', bad: ['Go quiet', 'Drop the price', 'Lose the sale'], cta: 'Yes! Give Me The Answers', no: 'No thanks, I\'ll handle objections on my own' },
-    '<div class="ot-wall"><div class="ot-row">' + a + a + '</div><div class="ot-row r2">' + b + b + '</div><span class="ot-wallchip">32 objections, answered</span></div>', 'confirmed');
+  upsellPage(CONFIG.upsell2, 2, { pill: 'Final offer &middot; Handle any objection', head: 'What Do You Say When They Say <span class="hl">"I Need To Think About It"?</span>', sub: 'Most sales are lost right here. The 39-Objection Crusher gives you the words for every reason people give for not buying.', badTitle: 'Winging it', bad: ['Go quiet', 'Drop the price', 'Lose the sale'], cta: 'Yes! Give Me The Answers', no: 'No thanks, I\'ll handle objections on my own' },
+    '<div class="ot-wall"><div class="ot-row">' + a + a + '</div><div class="ot-row r2">' + b + b + '</div><span class="ot-wallchip">39 objections, answered</span></div>', 'confirmed');
 }
 /* confirmation */
 function confirmed() {
