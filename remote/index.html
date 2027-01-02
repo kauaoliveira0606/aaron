@@ -986,10 +986,16 @@ if (S.lead && !S.paid && S.leadAt && Date.now() >= S.leadAt + HOLD_MS) {
 }
 S.answers = S.answers || [null, null, null, null, null, null, null];
 var step = 'hero', pIndex = 0;
+/* each upsell has its own address, and works for a visitor who opens it directly */
+var URLS = { 'upsell-1': '/remote/scripts', 'upsell-2': '/remote/objections', confirmed: '/remote#confirmed' };
+function pathStep() { var p = location.pathname.replace(/\/+$/, ''); for (var k in URLS) if (URLS[k] === p) return k; return null; }
+function anyBought() { return !!(S.paid || S.up1 || S.up2); }
+function syncUrl() { try { history.replaceState(null, '', URLS[step] || '/remote'); } catch (e) {} }
 
 function go(s) {
-  step = s;
-  if (AFTER.indexOf(s) >= 0) { try { history.replaceState(null, '', '#' + s); } catch (e) {} }
+  if (s === 'confirmed' && !anyBought()) s = S.lead && S.roleId ? 'reveal' : 'hero';   /* bought nothing: to the quiz */
+  var was = step; step = s;
+  if (AFTER.indexOf(s) >= 0 || AFTER.indexOf(was) >= 0) syncUrl();
   render(); window.scrollTo(0, 0);
 }
 function next() { go(STEPS[STEPS.indexOf(step) + 1]); }
@@ -1352,7 +1358,7 @@ function whopSheet(plan, key, after, done) {
   var s = sheet('<div class="co-embed"><div id="whopEmbed"></div><div class="co-load">' + ICON.lock + 'Loading secure checkout&hellip;</div></div><a class="co-alt" href="https://whop.com/checkout/' + plan + '/">Checkout not loading? Continue securely on Whop &rarr;</a><p class="co-pw">Powered by <b>Whop</b></p>');
   function mount() {
     try {
-      window.WhopElements().checkout.create({ plan: plan, returnUrl: location.origin + location.pathname + '?bought=' + key, appearance: { theme: 'light' }, onComplete: function (r) { if (r && r.result === 'payment') { s.close(); done(); } } })
+      window.WhopElements().checkout.create({ plan: plan, returnUrl: location.origin + '/remote?bought=' + key, appearance: { theme: 'light' }, onComplete: function (r) { if (r && r.result === 'payment') { s.close(); done(); } } })
         .create('checkout', S.lead && S.lead.email ? { buyerEmail: S.lead.email } : {}).mount('#whopEmbed');
     } catch (err) { s.el.querySelector('.co-load').textContent = 'Checkout could not load. Use the link below.'; }
   }
@@ -1364,7 +1370,7 @@ function bought(key, value) { S.bought = S.bought || {}; if (S.bought[key]) retu
 /* ================================================================ UPSELLS */
 function upsellPage(u, n, t, visual, nextPage) {
   var col = function (cls, title, list, mark, tg) { return '<div class="ot-c ' + cls + '">' + (tg ? '<span class="ot-tag">' + tg + '</span>' : '') + '<h4>' + title + '</h4>' + list.map(function (x) { return '<div><b>' + mark + '</b><span>' + x + '</span></div>'; }).join('') + '</div>'; };
-  $main.innerHTML = '<div class="screen ot"><div class="ot-steps"><div class="ot-st ok"><i>&#10003;</i>Order</div><span class="ot-ln ok"></span><div class="ot-st on"><i>2</i>Upgrade</div><span class="ot-ln"></span><div class="ot-st"><i>3</i>Get hired</div></div>' +
+  $main.innerHTML = '<div class="screen ot">' + (!S.paid ? '' : '<div class="ot-steps"><div class="ot-st ok"><i>&#10003;</i>Order</div><span class="ot-ln ok"></span><div class="ot-st on"><i>2</i>Upgrade</div><span class="ot-ln"></span><div class="ot-st"><i>3</i>Get hired</div></div>') +
     '<span class="pill">' + t.pill + '</span><h2>' + t.head + '</h2><p class="ot-sub">' + t.sub + '</p><div class="ot-vis">' + visual + '</div>' +
     '<div class="ot-cmp">' + col('bad', t.badTitle, t.bad, '&#10005;') + col('good', val(u.name, 'UPSELL ' + n), u.good.map(function (g, i) { return val(g, 'BENEFIT ' + (i + 1)); }), '&#10003;', 'Upgrade') + '</div>' +
     '<div class="ot-price">' + (u.compare ? '<s>' + cash(u.compare) + '</s>' : '') + 'Only <span>' + cash(u.price) + '</span></div><div class="ot-btnw"><button class="ot-btn" id="acc">' + t.cta + '<span class="kn">&rarr;</span></button></div><p class="ot-fine">One-time payment</p><button class="ot-no" id="no">' + t.no + ' &rarr;</button></div>';
@@ -1390,8 +1396,8 @@ function confirmed() {
   var st = function (n, l) { return '<div class="s ' + (n < 3 ? 'ok' : 'on') + '"><span class="d">' + (n < 3 ? '&#10003;' : n) + '</span>' + l + '</div>'; };
   screen('<div class="steps3">' + st(1, 'Order') + '<span class="ln"></span>' + st(2, 'Upgrade') + '<span class="ln"></span>' + st(3, 'Set up') + '</div>' +
     '<div class="callbox mt20"><div style="font-size:24px">&#128222;</div><div><div class="t">Answer the call from Aaron\'s team</div><div class="s">In the next <b>5 to 10 minutes</b> a coach will call and text you from a number you don\'t recognize (it could come up as spam), make sure to pick up. On that call, we set you up with everything you bought and map out your next steps to land a role.</div></div></div>' +
-    '<div class="center mt20"><span class="pill green">' + 'Payment confirmed' + '</span><h2 class="mt12">You\'re In' + name + '.</h2></div><div class="mt20">' + planPreview(p, true) + '</div>' +
-    '<div class="card mt20"><ul class="checks">' + li('Role matched: ' + p.name, 'DONE') + li('Playbook built', 'DONE') + li(offerName(), 'PAID') + (S.up1 ? li(val(CONFIG.upsell1.name, 'UPSELL 1'), 'ADDED') : '') + (S.up2 ? li(val(CONFIG.upsell2.name, 'UPSELL 2'), 'ADDED') : '') + li('Pick up the call from the team', 'YOUR TURN', 'you') + '</ul></div>' +
+    '<div class="center mt20"><span class="pill green">' + 'Payment confirmed' + '</span><h2 class="mt12">You\'re In' + name + '.</h2></div>' + (S.paid ? '<div class="mt20">' + planPreview(p, true) + '</div>' : '') +
+    '<div class="card mt20"><ul class="checks">' + (S.paid ? li('Role matched: ' + p.name, 'DONE') + li('Playbook built', 'DONE') + li(offerName(), 'PAID') : '') + (S.up1 ? li(val(CONFIG.upsell1.name, 'UPSELL 1'), 'ADDED') : '') + (S.up2 ? li(val(CONFIG.upsell2.name, 'UPSELL 2'), 'ADDED') : '') + li('Pick up the call from the team', 'YOUR TURN', 'you') + '</ul></div>' +
     '<div class="center mt24"><span class="pill">Last step</span><h2 class="mt12">Practice Being A <span class="hl">Sales Rep</span> Before You Start</h2><p class="sub mt12">This is GoHighLevel, the kind of tool sales reps work in every day. Get in there now, so you already know your way around on day one.</p></div>' +
     '<div class="card mt16"><ul class="checks">' + li('Add a lead and write notes', 'PRACTICE') + li('Book a call on the calendar', 'PRACTICE') + li('Move a lead from new to paid', 'PRACTICE') + '</ul></div>' +
     '<div class="mt16"><a class="cta" id="crm" style="text-decoration:none" href="' + CONFIG.crmTrialUrl + '" target="_blank" rel="noopener">Start My Free Trial <span class="arr">&rarr;</span></a></div><p class="fine">Free for 14 days, then paid unless you cancel.</p>');
@@ -1406,8 +1412,11 @@ function confirmed() {
     if (b === 'offer') { S.paid = true; bought('offer', CONFIG.offer.price); step = CONFIG.upsellsLive ? 'upsell-1' : 'confirmed'; }
     else { S['up' + b.slice(-1)] = true; bought(b, (CONFIG[b] || {}).price); step = b === 'upsell1' ? 'upsell-2' : 'confirmed'; }
     save();
-  } else if (S.paid) step = AFTER.indexOf(h) >= 0 ? h : 'confirmed';
+  } else if (pathStep()) step = pathStep();
+  else if (h === 'confirmed' && anyBought()) step = 'confirmed';
+  else if (S.paid) step = AFTER.indexOf(h) >= 0 ? h : 'confirmed';
   else if (S.lead && S.roleId) step = 'reveal';
+  if (AFTER.indexOf(step) >= 0) syncUrl();
   render();
 })();
 })();
