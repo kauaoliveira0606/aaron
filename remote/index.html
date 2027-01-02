@@ -987,8 +987,8 @@ if (S.lead && !S.paid && S.leadAt && Date.now() >= S.leadAt + HOLD_MS) {
 }
 S.answers = S.answers || [null, null, null, null, null, null, null];
 var step = 'hero', pIndex = 0;
-/* each upsell has its own address, and works for a visitor who opens it directly */
-var URLS = { 'upsell-1': '/remote/scripts', 'upsell-2': '/remote/objections', confirmed: '/remote#confirmed' };
+/* the upsells and the confirmation have their own address: the pixel sends a PageView for each one. Opened directly they show, but only a real payment sends Purchase. */
+var URLS = { 'upsell-1': '/remote/scripts', 'upsell-2': '/remote/objections', confirmed: '/remote/confirmed' };
 function pathStep() { var p = location.pathname.replace(/\/+$/, ''); for (var k in URLS) if (URLS[k] === p) return k; return null; }
 function anyBought() { return !!(S.paid || S.up1 || S.up2); }
 function syncUrl() { try { history.replaceState(null, '', URLS[step] || '/remote'); } catch (e) {} }
@@ -1338,7 +1338,7 @@ function reveal() {
   document.getElementById('claim').onclick = function () {
     pxStd('InitiateCheckout', { value: o.price, currency: 'USD' }); countDay('remote_checkout_day', '?step=checkout');
     var after = CONFIG.upsellsLive ? 'upsell-1' : 'confirmed';
-    checkout(o, 'offer', after, function () { S.paid = true; save(); bought('offer', o.price); go(after); });
+    checkout(o, 'offer', after, function () { S.paid = true; save(); go(after); bought('offer', o.price); });
   };
 }
 
@@ -1376,7 +1376,7 @@ function upsellPage(u, n, t, visual, nextPage) {
     '<div class="ot-cmp">' + col('bad', t.badTitle, t.bad, '&#10005;') + col('good', val(u.name, 'UPSELL ' + n), u.good.map(function (g, i) { return val(g, 'BENEFIT ' + (i + 1)); }), '&#10003;', 'Upgrade') + '</div>' +
     '<div class="ot-price">' + (u.compare ? '<s>' + cash(u.compare) + '</s>' : '') + 'Only <span>' + cash(u.price) + '</span></div><div class="ot-btnw"><button class="ot-btn" id="acc">' + t.cta + '<span class="kn">&rarr;</span></button></div><p class="ot-fine">One-time payment</p><button class="ot-no" id="no">' + t.no + ' &rarr;</button></div>';
   document.getElementById('no').onclick = function () { go(nextPage); };
-  document.getElementById('acc').onclick = function () { checkout(u, 'upsell' + n, nextPage, function () { S['up' + n] = true; save(); bought('upsell' + n, u.price); go(nextPage); }); };
+  document.getElementById('acc').onclick = function () { checkout(u, 'upsell' + n, nextPage, function () { S['up' + n] = true; save(); go(nextPage); bought('upsell' + n, u.price); }); };
 }
 function upsell1() {
   var ln = function (c, x) { return '<p class="' + c + '">' + x + '</p>'; };

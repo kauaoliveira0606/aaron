@@ -9,6 +9,10 @@
       "destination": "/remote/index.html"
     },
     {
+      "source": "/remote/confirmed",
+      "destination": "/remote/index.html"
+    },
+    {
       "source": "/home/opt-in",
       "destination": "/home/index.html"
     },
