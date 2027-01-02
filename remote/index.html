@@ -129,6 +129,7 @@ h2{font-size:clamp(25px,6.6vw,34px)}
 .field input,.field select{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:16px;padding:14px 0}
 .field select{flex:0 0 auto;color:var(--muted);font-size:14px}
 .err{color:var(--red);font-size:12.5px;margin:-4px 2px 0;display:none}
+.phnote{color:var(--muted);font-size:13px;line-height:1.45;margin:-2px 2px 0;text-align:left}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:11.5px;line-height:1.5;color:var(--quiet);text-align:left}
 .consent input{margin-top:2px;width:18px;height:18px;accent-color:var(--blue);flex:0 0 18px}
 .mini{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
@@ -1257,7 +1258,7 @@ function email() {
     '<div class="mini mt20"><span class="mini-ic">' + ICON.check + '</span><div><div style="font-weight:800;font-size:14px">' + p.name + '</div><div style="color:var(--muted);font-size:12px">' + esc(p.ind.label) + '</div></div><span class="lock">&#10003; Locked</span></div>' +
     '<form id="f" class="stack mt16" novalidate><label class="field"><span>&#128100;</span><input id="fn" autocomplete="given-name" aria-label="First name" placeholder="First name" value="' + esc(L.firstName || '') + '" /></label>' +
     '<label class="field"><span>&#9993;&#65039;</span><input id="em" type="email" inputmode="email" autocomplete="email" aria-label="Email address" placeholder="Email address" value="' + esc(L.email || '') + '" /></label><div class="err" id="eme"></div>' +
-    '<div class="field"><select id="cc" aria-label="Country code"><option value="+1">&#127482;&#127480; +1</option><option value="+44">&#127468;&#127463; +44</option><option value="+61">&#127462;&#127482; +61</option><option value="+">Other +</option></select><input id="ph" type="tel" inputmode="tel" autocomplete="tel-national" aria-label="Mobile number" placeholder="Mobile number" value="' + esc(L.phoneRaw || '') + '" /></div><div class="err" id="phe"></div>' + cta('Build My Playbook', 'sub') +
+    '<div class="field"><select id="cc" aria-label="Country code"><option value="+1">&#127482;&#127480; +1</option><option value="+44">&#127468;&#127463; +44</option><option value="+61">&#127462;&#127482; +61</option><option value="+">Other +</option></select><input id="ph" type="tel" inputmode="tel" autocomplete="tel-national" aria-label="Mobile number" placeholder="Mobile number" value="' + esc(L.phoneRaw || '') + '" /></div><div class="err" id="phe"></div><p class="phnote">Make sure this is the correct number. It\'s how you get access to the support team.</p>' + cta('Build My Playbook', 'sub') +
     '</form><p class="fine">By continuing you agree to be contacted by Aaron\'s team by call, text or email. Unsubscribe anytime. <a href="https://remotesaleshq.io/privacy">Privacy Policy</a></p>');
   var $ = function (i) { return document.getElementById(i); }, fn = $('fn'), em = $('em'), pn = $('ph'), cc = $('cc'), btn = $('sub');
   if (L.cc) cc.value = L.cc;
@@ -1335,7 +1336,7 @@ function reveal() {
     el.textContent = pad(Math.floor(left / 3600)) + ':' + pad(Math.floor(left / 60) % 60) + ':' + pad(left % 60); if (left > 0) setTimeout(tick, 500);
   })();
   document.getElementById('claim').onclick = function () {
-    pxStd('InitiateCheckout', { value: o.price, currency: 'USD' });
+    pxStd('InitiateCheckout', { value: o.price, currency: 'USD' }); countDay('remote_checkout_day', '?step=checkout');
     var after = CONFIG.upsellsLive ? 'upsell-1' : 'confirmed';
     checkout(o, 'offer', after, function () { S.paid = true; save(); bought('offer', o.price); go(after); });
   };
@@ -1404,6 +1405,17 @@ function confirmed() {
   document.getElementById('crm').onclick = function () { px('SalesCrmTrialClick'); };
   bindCopy(); confetti(); SFX.jackpot();
 }
+
+/* Dashboard counts (Front End and Checkout Conversion Rate): once per browser per day each, a count only. */
+function countDay(key, step) {
+  try {
+    var day = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+    if (localStorage.getItem(key) === day) return;
+    localStorage.setItem(key, day);
+    fetch('https://www.koconsultings.com/api/front-end-visit' + step, { method: 'POST', mode: 'no-cors', keepalive: true }).catch(function () {});
+  } catch (e) {}
+}
+countDay('remote_seen_day', '');
 
 /* start: a returning lead goes back to their plan, a paid buyer to their confirmation */
 (function () {
